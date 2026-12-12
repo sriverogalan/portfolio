@@ -17,14 +17,14 @@
     "@fontsource-variable/geist": "^5.2.9",
     "@fontsource-variable/inter": "^5.2.8",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^6.4.6",
+    "astro": "^7.5.1",
     "gsap": "^3.15.0",
     "lenis": "^1.3.23",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.9",
-    "@astrojs/sitemap": "^3.7.3",
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/sitemap": "^3.7.8",
     "@tabler/icons": "^3.44.0",
     "playwright": "^1.60.0",
     "sharp": "^0.35.6",
@@ -36,8 +36,7 @@
       "esbuild"
     ],
     "overrides": {
-      "esbuild@>=0.27.3 <0.28.1": "^0.28.1",
-      "sharp@<0.35.5": "^0.35.6"
+      "esbuild@>=0.27.3 <0.28.1": "^0.28.1"
     }
   }
 }
