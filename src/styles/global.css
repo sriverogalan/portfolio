@@ -51,7 +51,7 @@
     --color-surface-soft: #1d1d20;
     --color-ink: #fafaf9;
     --color-ink-soft: #a1a1aa;
-    --color-ink-faint: #71717a;
+    --color-ink-faint: #8a8a93;
     --color-border: #232326;
     --color-border-strong: #2e2e33;
     --color-accent: #3b82f6;
@@ -118,11 +118,11 @@
 
   .section-pad {
     padding-block: var(--spacing-section);
-    min-height: 100svh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
   }
+}
+
+main [id] {
+  scroll-margin-top: 5.5rem;
 }
 
 /* Pre-animation states: applied only when motion is enabled (.motion on <html>).

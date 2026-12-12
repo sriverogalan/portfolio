@@ -28,7 +28,7 @@ const en: Experience[] = [
     period: "2022 - Present",
     location: "Mallorca",
     summary:
-      "End-to-end product ownership for clients in education, booking, ERP and e-commerce.",
+      "From the need to a product in production, one person, across booking, ERP and e-commerce.",
     areas: ["Discovery to delivery", "Spring Boot", "Redis", "Docker + CI/CD"],
     current: true,
   },
@@ -64,7 +64,7 @@ const en: Experience[] = [
 const es: Experience[] = [
   {
     company: "Next Digital",
-    role: "Senior Software Engineer",
+    role: "Ingeniero de software senior",
     period: "Oct 2025 - Presente",
     location: "Remoto",
     summary:
@@ -74,17 +74,17 @@ const es: Experience[] = [
   },
   {
     company: "SolveWe (Freelance)",
-    role: "Product Engineer",
+    role: "Ingeniero de producto",
     period: "2022 - Presente",
     location: "Mallorca",
     summary:
-      "Propiedad de producto de principio a fin para clientes en educación, reservas, ERP y comercio electrónico.",
+      "De la necesidad al producto en producción, una sola persona, en reservas, ERP y comercio electrónico.",
     areas: ["Del discovery a la entrega", "Spring Boot", "Redis", "Docker + CI/CD"],
     current: true,
   },
   {
     company: "Air Europa",
-    role: "Senior Software Engineer",
+    role: "Ingeniero de software senior",
     period: "Jun 2024 - Oct 2025",
     location: "Remoto",
     summary:
@@ -93,7 +93,7 @@ const es: Experience[] = [
   },
   {
     company: "Límit Technologies",
-    role: "Software Engineer",
+    role: "Ingeniero de software",
     period: "Mar 2023 - Jun 2024",
     location: "Híbrido",
     summary:
@@ -102,7 +102,7 @@ const es: Experience[] = [
   },
   {
     company: "ClickToTravel",
-    role: "Frontend Developer",
+    role: "Desarrollador frontend",
     period: "Jun 2020 - Dic 2021",
     location: "Híbrido",
     summary:

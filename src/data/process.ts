@@ -17,7 +17,7 @@ const en: ProcessStep[] = [
   {
     title: "Ship something usable early",
     detail:
-      "Production is my feedback loop. I cut scope, put a real surface in front of users, then harden what they use.",
+      "I cut scope so you are not paying for a six-month build. I put a real surface in front of users, then harden what they actually use.",
   },
   {
     title: "Measure and leave it cleaner",
@@ -40,7 +40,7 @@ const es: ProcessStep[] = [
   {
     title: "Lanzar algo usable pronto",
     detail:
-      "Producción es mi feedback. Recorto alcance, pongo una superficie real delante de usuarios y endurezco lo que usan.",
+      "Recorto alcance para que no pagues un desarrollo de seis meses. Pongo una superficie real delante de usuarios y endurezco lo que de verdad usan.",
   },
   {
     title: "Medir y dejarlo más limpio",

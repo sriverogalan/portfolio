@@ -18,4 +18,5 @@ const { value, prefix = "", suffix = "", label } = metric;
       data-count-suffix={suffix}>{prefix}{value}{suffix}</span>
   </p>
   <p class="text-sm leading-snug text-ink-soft">{label}</p>
+  <p class="text-xs font-medium tracking-wide text-ink-faint">{metric.source}</p>
 </div>

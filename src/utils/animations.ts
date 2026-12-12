@@ -16,15 +16,6 @@ function initReveals(): void {
         stagger: 0.08,
         overwrite: true,
       }),
-    onLeaveBack: (elements) =>
-      gsap.to(elements, {
-        opacity: 0,
-        y: 24,
-        duration: 0.5,
-        ease: EASE,
-        stagger: 0.05,
-        overwrite: true,
-      }),
   });
 }
 
@@ -43,15 +34,6 @@ function initSplitHeadings(): void {
           duration: 0.9,
           ease: EASE,
           stagger: 0.05,
-          overwrite: true,
-        });
-      },
-      onLeaveBack: () => {
-        gsap.to(words, {
-          y: "110%",
-          duration: 0.5,
-          ease: EASE,
-          stagger: 0.03,
           overwrite: true,
         });
       },
@@ -84,7 +66,10 @@ function initCounters(): void {
     ScrollTrigger.create({
       trigger: el,
       start: "top 90%",
+      once: true,
       onEnter: () => {
+        if (el.dataset.countDone === "true") return;
+        el.dataset.countDone = "true";
         const obj = { value: 0 };
         gsap.to(obj, {
           value: to,
@@ -94,9 +79,6 @@ function initCounters(): void {
             el.textContent = `${prefix}${Math.round(obj.value)}${suffix}`;
           },
         });
-      },
-      onLeaveBack: () => {
-        el.textContent = `${prefix}0${suffix}`;
       },
     });
   });

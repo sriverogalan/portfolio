@@ -61,6 +61,7 @@ const targetUrl = lang === "en" ? `/es/` : `/`;
     <div class="flex items-center gap-2">
       <a 
         href={targetUrl}
+        data-lang-switch
         class="inline-flex size-10 items-center justify-center rounded-full text-xs font-medium text-ink-soft hover:bg-surface-soft hover:text-ink transition-colors"
         aria-label={t("nav.changeLanguage")}
       >
@@ -69,9 +70,11 @@ const targetUrl = lang === "en" ? `/es/` : `/`;
       
       <ThemeToggle />
 
-      <Button href="#contact" variant="primary" size="md" class="hidden sm:inline-flex">
-        {t("hero.getInTouch")}
-      </Button>
+      <div class="hidden sm:flex sm:items-center">
+        <Button href="#contact" variant="primary" size="md">
+          {t("hero.getInTouch")}
+        </Button>
+      </div>
 
       <button
         type="button"
@@ -383,5 +386,19 @@ const targetUrl = lang === "en" ? `/es/` : `/`;
     });
   }
 
+  function initLanguageSwitch(): void {
+    const link = document.querySelector<HTMLAnchorElement>("[data-lang-switch]");
+    if (!link) return;
+    link.addEventListener("click", (event) => {
+      const hash = window.location.hash;
+      if (!hash) return;
+      event.preventDefault();
+      const url = new URL(link.href, window.location.origin);
+      url.hash = hash;
+      window.location.assign(url.toString());
+    });
+  }
+
   initMobileNav();
+  initLanguageSwitch();
 </script>

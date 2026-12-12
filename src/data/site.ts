@@ -17,40 +17,40 @@ const en: SiteMeta = {
   name: "Sergi Rivero Galán",
   shortName: "Sergi Rivero",
   role: "Senior Software Engineer",
-  tagline: "I turn business bottlenecks into products that ship.",
+  tagline: "I solve what's costing you money and ship it to production.",
   url: "https://sergirivero.dev",
   description:
-    "Sergi Rivero, Senior Software Engineer focused on Java, Spring Boot and product-minded full-stack delivery. 6+ years turning business bottlenecks into products in production.",
+    "Sergi Rivero, Senior Software Engineer. I solve what's costing you money and ship it to production. Java and Spring Boot, from the bottleneck to production.",
   ogImage: "/og.png",
   email: "sriverogalan@gmail.com",
   location: "Mallorca, Spain",
   locale: "en",
   about: [
-    "I start from the problem, not the framework. Map the bottleneck, design the smallest architecture that holds, and ship software that survives contact with real users.",
-    "I own the path end to end: architecture, performance and delivery. I also ship my own products, like Better Screenshoot on macOS.",
+    "I start from what the problem costs the business: a manual process, a launch that would take six months, demand lost in peak season. I design the smallest system that removes it and put it in front of real users.",
+    "AI speeds up analysis, implementation and iteration. Architecture, performance and delivery stay mine. The same on client work and on my own products, like Better Screenshoot.",
   ],
   heroText:
-    "6+ years of Java and Spring Boot at the core, product-minded full-stack delivery, and indie apps of my own.",
+    "Java and Spring Boot, from the bottleneck to production. AI shortens the build. The decisions stay mine.",
 };
 
 const es: SiteMeta = {
   name: "Sergi Rivero Galán",
   shortName: "Sergi Rivero",
   role: "Senior Software Engineer",
-  tagline: "Convierto cuellos de botella de negocio en productos que llegan a producción.",
+  tagline: "Resuelvo lo que te cuesta dinero y lo dejo en producción.",
   url: "https://sergirivero.dev",
   description:
-    "Sergi Rivero, Senior Software Engineer especializado en Java, Spring Boot y desarrollo full-stack orientado a producto. Más de 6 años convirtiendo cuellos de botella de negocio en productos en producción.",
+    "Sergi Rivero, Senior Software Engineer. Resuelvo lo que te cuesta dinero y lo dejo en producción. Java y Spring Boot, del cuello de botella a producción.",
   ogImage: "/og.png",
   email: "sriverogalan@gmail.com",
   location: "Mallorca, España",
   locale: "es",
   about: [
-    "Empiezo por el problema, no por el framework. Mapeo el cuello de botella, diseño la arquitectura más pequeña que aguante y entrego software que aguanta el contacto con usuarios reales.",
-    "Asumo el camino de principio a fin: arquitectura, rendimiento y entrega. También lanzo productos propios, como Better Screenshoot en macOS.",
+    "Empiezo por lo que el problema le cuesta al negocio: un proceso manual, un lanzamiento que se iría a seis meses, demanda que se pierde en temporada. Diseño lo mínimo que lo quite y lo pongo delante de usuarios reales.",
+    "La IA acelera el análisis, la implementación y la iteración. La arquitectura, el rendimiento y la entrega siguen siendo míos. Igual en cliente que en producto propio, como Better Screenshoot.",
   ],
   heroText:
-    "Más de 6 años con Java y Spring Boot como base, full-stack orientado a producto y apps indie propias.",
+    "Java y Spring Boot, del cuello de botella a producción. La IA acorta el trabajo. Las decisiones siguen siendo mías.",
 };
 
 export function getSite(lang: string = "en"): SiteMeta {

@@ -18,9 +18,9 @@ const words: string[] = text.split(" ");
 
 {
   split ? (
-    <Tag class:list={[cn(className)]} data-split-heading>
+    <Tag class:list={[cn(className)]} data-split-heading aria-label={text}>
       {words.map((word: string, i: number) => (
-        <span class="mr-[0.25em] inline-block overflow-hidden pb-[0.08em] align-top">
+        <span class="mr-[0.25em] inline-block overflow-hidden pb-[0.08em] align-top" aria-hidden="true">
           <span class="inline-block will-change-transform" data-split-word style={`--word-index:${i}`}>
             {word}
           </span>

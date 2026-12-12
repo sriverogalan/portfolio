@@ -42,6 +42,8 @@ const initials = project.title
             <ParallaxImage
               src={project.image ?? ""}
               alt={`${project.title} interface preview`}
+              width={project.imageWidth}
+              height={project.imageHeight}
               class="absolute inset-0 h-[112%] w-full max-w-none object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
             />
           </div>
@@ -51,6 +53,8 @@ const initials = project.title
           <ParallaxImage
             src={project.image ?? ""}
             alt={`${project.title} interface preview`}
+            width={project.imageWidth}
+            height={project.imageHeight}
             class="absolute inset-0 h-[112%] w-full max-w-none object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
           />
         </div>
@@ -61,8 +65,8 @@ const initials = project.title
           src={project.image ?? ""}
           alt={`${project.title} icon`}
           class="pointer-events-none size-[7.5rem] shrink-0 object-contain rounded-[22%] shadow-[0_16px_40px_-18px_rgba(10,10,10,0.35)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
-          width="120"
-          height="120"
+          width={project.imageWidth ?? 120}
+          height={project.imageHeight ?? 120}
           loading="lazy"
           decoding="async"
         />
