@@ -48,6 +48,7 @@ const beats = caseStudy
 {
   featured ? (
     <article
+      id={project.slug}
       class:list={[
         cn(
           "group grid gap-8 border-t border-border py-10 md:gap-10 md:py-14 lg:grid-cols-12 lg:items-center lg:gap-x-10",
@@ -116,7 +117,13 @@ const beats = caseStudy
       </div>
 
       {beats.length > 0 && (
-        <div class="lg:col-span-12 lg:col-start-1">
+        <details class="case-details lg:col-span-12 lg:col-start-1">
+          <summary class="flex w-fit cursor-pointer list-none items-center gap-2 rounded-full text-sm font-medium text-ink-soft hover:text-ink">
+            <span>{t("caseStudy.toggle")}</span>
+            <svg class="case-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </summary>
           <dl class="grid gap-6 border-t border-border/80 pt-8 sm:grid-cols-3 sm:gap-8">
             {beats.map((beat) => (
               <div class="flex flex-col gap-2">
@@ -129,7 +136,7 @@ const beats = caseStudy
               </div>
             ))}
           </dl>
-        </div>
+        </details>
       )}
     </article>
   ) : compact ? (
@@ -188,7 +195,7 @@ const beats = caseStudy
     <article
       class:list={[
         cn(
-          "group flex flex-col gap-5 rounded-2xl border border-border bg-surface p-4 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-border-strong hover:shadow-[0_20px_50px_-28px_rgba(10,10,10,0.18)]",
+          "group flex flex-col gap-5 rounded-2xl border border-border bg-surface p-4 transition-[border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-border-strong hover:shadow-[0_20px_50px_-28px_rgba(10,10,10,0.18)]",
           className,
         ),
       ]}
@@ -228,6 +235,30 @@ const beats = caseStudy
 }
 
 <style>
+  .case-details {
+    margin-top: 0.25rem;
+  }
+
+  .case-details summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .case-details summary {
+    margin-bottom: 0;
+  }
+
+  .case-details[open] summary {
+    margin-bottom: 1.5rem;
+  }
+
+  .case-chevron {
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .case-details[open] .case-chevron {
+    transform: rotate(90deg);
+  }
+
   .project-mesh {
     background-image:
       radial-gradient(60% 80% at 20% 10%, color-mix(in srgb, var(--color-accent) 16%, transparent), transparent),

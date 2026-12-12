@@ -37,8 +37,8 @@ const en: SkillGroup[] = [
   },
   {
     area: "AI & Automation",
-    caption: "AI-assisted engineering, every day.",
-    skills: ["Claude Code", "Codex", "GitHub Copilot", "Cursor", "LLM API integration"],
+    caption: "The multiplier. The code and the decision stay mine.",
+    skills: ["LLM API integration"],
   },
 ];
 
@@ -75,8 +75,8 @@ const es: SkillGroup[] = [
   },
   {
     area: "IA y automatización",
-    caption: "Ingeniería asistida por IA, cada día.",
-    skills: ["Claude Code", "Codex", "GitHub Copilot", "Cursor", "Integración de APIs LLM"],
+    caption: "El multiplicador. El código y la decisión siguen siendo míos.",
+    skills: ["Integración de APIs LLM"],
   },
 ];
 

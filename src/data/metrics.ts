@@ -6,20 +6,20 @@ export type Metric = {
   /** Suffix shown after the number, e.g. "%". */
   suffix?: string;
   label: string;
+  /** Product the number comes from. */
+  source: string;
 };
 
 const en: Metric[] = [
-  { prefix: "-", value: 95, suffix: "%", label: "Frontend load times" },
-  { prefix: "+", value: 80, suffix: "%", label: "Dev velocity on a 5-person team" },
-  { prefix: "-", value: 40, suffix: "%", label: "Database response time" },
-  { prefix: "+", value: 60, suffix: "%", label: "Operational efficiency" },
+  { prefix: "+", value: 80, suffix: "%", label: "New customers in 12 months", source: "Bohemi40" },
+  { prefix: "+", value: 60, suffix: "%", label: "Operational efficiency", source: "Würth PPE" },
+  { prefix: "+", value: 40, suffix: "%", label: "Delivery speed", source: "Würth PPE" },
 ];
 
 const es: Metric[] = [
-  { prefix: "-", value: 95, suffix: "%", label: "Tiempos de carga del frontend" },
-  { prefix: "+", value: 80, suffix: "%", label: "Velocidad de desarrollo en un equipo de 5" },
-  { prefix: "-", value: 40, suffix: "%", label: "Tiempo de respuesta de base de datos" },
-  { prefix: "+", value: 60, suffix: "%", label: "Eficiencia operativa" },
+  { prefix: "+", value: 80, suffix: "%", label: "Clientes nuevos en 12 meses", source: "Bohemi40" },
+  { prefix: "+", value: 60, suffix: "%", label: "Eficiencia operativa", source: "Würth EPIs" },
+  { prefix: "+", value: 40, suffix: "%", label: "Velocidad de entrega", source: "Würth EPIs" },
 ];
 
 export function getMetrics(lang: string = "en"): Metric[] {

@@ -25,82 +25,16 @@ export type Project = {
   /** Headline outcome, e.g. "+80% new customers". */
   impact?: string;
   links?: ProjectLink[];
-  /** Image path under /public, e.g. /assets/work/formulacsf.png */
+  /** Image path under /public, e.g. /assets/work/wurth.png */
   image?: string;
+  imageWidth?: number;
+  imageHeight?: number;
   /** How the card renders its visual. */
   visual: "screenshot" | "abstract" | "icon";
   featured?: boolean;
 };
 
 const en: Project[] = [
-  {
-    title: "Better Screenshoot",
-    slug: "better-screenshoot",
-    shortDescription:
-      "Native macOS screenshot app with annotation editor, capture history and global shortcuts.",
-    description:
-      "Indie product built end to end with Tauri 2 and a Rust capture engine. Lives in the menu bar, annotates on capture, and ships via Homebrew plus a Raycast extension.",
-    caseStudy: {
-      problem:
-        "macOS capture tools either feel dated or lock basics like annotate, history and remappable shortcuts behind a subscription.",
-      approach:
-        "Built a menu-bar app with Tauri 2 and Vue, a Rust capture core, SQLite history and open distribution via Homebrew and Raycast.",
-      outcome:
-        "A shipped indie product you can install today. Capture, annotate and share without leaving the flow.",
-    },
-    role: "Creator",
-    year: "2026",
-    technologies: ["Tauri 2", "Vue 3", "Rust", "TypeScript", "SQLite"],
-    impact: "Shipped on Homebrew & Raycast",
-    links: [
-      { label: "GitHub", url: "https://github.com/sriverogalan/better-screenshoot" },
-      { label: "Raycast", url: "https://www.raycast.com/sriverogalan/better-screenshoot" },
-    ],
-    image: "/assets/work/better-screenshoot-icon.png",
-    visual: "icon",
-    featured: true,
-  },
-  {
-    title: "FormulaCSF",
-    slug: "formulacsf",
-    shortDescription: "Online education platform that onboarded 500+ students in under 90 days.",
-    caseStudy: {
-      problem:
-        "A growing education brand needed a production platform fast: content, auth and enrollments without a six-month build.",
-      approach:
-        "Owned the stack end to end. Spring Boot APIs, Nuxt frontend, Redis sessions and JWT auth tuned for launch speed.",
-      outcome: "From zero to 500+ students in under 90 days, with a codebase ready for the next cohort.",
-    },
-    role: "Product & Software Engineer",
-    year: "2025",
-    company: "SolveWe",
-    technologies: ["Java", "Spring Boot", "Nuxt", "Redis", "JWT"],
-    impact: "0 to 500+ students in under 90 days",
-    image: "/assets/work/formulacsf.png",
-    visual: "screenshot",
-    featured: true,
-  },
-  {
-    title: "Bohemi40",
-    slug: "bohemi40",
-    shortDescription: "Rent-a-car booking and fleet platform that grew the customer base by 80%.",
-    caseStudy: {
-      problem:
-        "Bookings and fleet ops lived in fragmented tools, which meant slow responses and lost demand in peak season.",
-      approach:
-        "Shipped a Spring Boot and Vue booking platform with fleet visibility, Dockerized delivery and a flow operators could trust.",
-      outcome: "80% more new customers in the 12 months after launch.",
-    },
-    role: "Product & Software Engineer",
-    year: "2023",
-    company: "SolveWe",
-    technologies: ["Java", "Spring Boot", "Vue", "MySQL", "Docker"],
-    impact: "+80% new customers in 12 months",
-    links: [{ label: "bohemi40rentacar.com", url: "https://www.bohemi40rentacar.com" }],
-    image: "/assets/work/bohemi40.png",
-    visual: "screenshot",
-    featured: true,
-  },
   {
     title: "Würth | PPE Platform",
     slug: "wurth-ppe",
@@ -125,6 +59,60 @@ const en: Project[] = [
       { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.wurth.gestionepis&hl=es_419" },
     ],
     image: "/assets/work/wurth.png",
+    imageWidth: 1024,
+    imageHeight: 827,
+    visual: "screenshot",
+    featured: true,
+  },
+  {
+    title: "Bohemi40",
+    slug: "bohemi40",
+    shortDescription: "Rent-a-car booking and fleet platform that grew the customer base by 80%.",
+    caseStudy: {
+      problem:
+        "Bookings and fleet ops lived in fragmented tools, which meant slow responses and lost demand in peak season.",
+      approach:
+        "Shipped a Spring Boot and Vue booking platform with fleet visibility, Dockerized delivery and a flow operators could trust.",
+      outcome: "80% more new customers in the 12 months after launch.",
+    },
+    role: "Product & Software Engineer",
+    year: "2023",
+    company: "SolveWe",
+    technologies: ["Java", "Spring Boot", "Vue", "MySQL", "Docker"],
+    impact: "+80% new customers in 12 months",
+    links: [{ label: "bohemi40rentacar.com", url: "https://www.bohemi40rentacar.com" }],
+    image: "/assets/work/bohemi40.png",
+    imageWidth: 1024,
+    imageHeight: 556,
+    visual: "screenshot",
+    featured: true,
+  },
+  {
+    title: "Better Screenshoot",
+    slug: "better-screenshoot",
+    shortDescription:
+      "Native macOS screenshot app with annotation editor, capture history and global shortcuts.",
+    description:
+      "Indie product built end to end with Tauri 2 and a Rust capture engine. Lives in the menu bar, annotates on capture, and ships via Homebrew plus a Raycast extension.",
+    caseStudy: {
+      problem:
+        "macOS capture tools either feel dated or lock basics like annotate, history and remappable shortcuts behind a subscription.",
+      approach:
+        "Built a menu-bar app with Tauri 2 and Vue, a Rust capture core, SQLite history and open distribution via Homebrew and Raycast.",
+      outcome:
+        "A shipped indie product you can install today. Capture, annotate and share without leaving the flow.",
+    },
+    role: "Creator",
+    year: "2026",
+    technologies: ["Tauri 2", "Vue 3", "Rust", "TypeScript", "SQLite"],
+    impact: "Shipped on Homebrew & Raycast",
+    links: [
+      { label: "GitHub", url: "https://github.com/sriverogalan/better-screenshoot" },
+      { label: "Raycast", url: "https://www.raycast.com/sriverogalan/better-screenshoot" },
+    ],
+    image: "/assets/work/better-screenshoot.png",
+    imageWidth: 1400,
+    imageHeight: 877,
     visual: "screenshot",
     featured: true,
   },
@@ -168,6 +156,60 @@ const en: Project[] = [
 
 const es: Project[] = [
   {
+    title: "Würth | Plataforma EPIs",
+    slug: "wurth-ppe",
+    shortDescription:
+      "Producto de gestión de EPIs de cero a MVP, sustituyendo un proceso manual de almacén a campo.",
+    description:
+      "Codiseñé el backend en Java y Spring Boot con DDD y Arquitectura Hexagonal, más una app móvil en Vue y Capacitor sobre un sistema Atomic Design. Añadí firmas digitales, trazabilidad en tiempo real e importaciones masivas en Excel.",
+    caseStudy: {
+      problem:
+        "El flujo de EPIs del almacén al campo era 100% manual: papel, retrasos y sin trazabilidad fiable de entregas.",
+      approach:
+        "De cero a MVP con Spring Boot DDD y hexagonal, móvil Vue y Capacitor, firmas digitales, trazabilidad en vivo e importaciones Excel.",
+      outcome:
+        "60% más eficiencia operativa y 40% más velocidad de entrega para el equipo de producto.",
+    },
+    role: "Ingeniero de software senior",
+    year: "2025",
+    company: "Next Digital",
+    technologies: ["Java 21", "Spring Boot", "DDD", "Vue", "Capacitor"],
+    impact: "+60% eficiencia operativa, +40% velocidad de entrega",
+    links: [
+      { label: "App Store", url: "https://apps.apple.com/es/app/gesti%C3%B3n-de-epis/id6759715115" },
+      { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.wurth.gestionepis&hl=es_419" },
+    ],
+    image: "/assets/work/wurth.png",
+    imageWidth: 1024,
+    imageHeight: 827,
+    visual: "screenshot",
+    featured: true,
+  },
+  {
+    title: "Bohemi40",
+    slug: "bohemi40",
+    shortDescription:
+      "Plataforma de reservas y flota para alquiler de coches que aumentó la base de clientes un 80%.",
+    caseStudy: {
+      problem:
+        "Reservas y flota vivían en herramientas fragmentadas, con respuestas lentas y demanda perdida en temporada alta.",
+      approach:
+        "Plataforma Spring Boot y Vue con visibilidad de flota, entrega con Docker y un flujo en el que los operadores podían confiar.",
+      outcome: "80% más clientes nuevos en los 12 meses posteriores al lanzamiento.",
+    },
+    role: "Ingeniero de producto",
+    year: "2023",
+    company: "SolveWe",
+    technologies: ["Java", "Spring Boot", "Vue", "MySQL", "Docker"],
+    impact: "+80% nuevos clientes en 12 meses",
+    links: [{ label: "bohemi40rentacar.com", url: "https://www.bohemi40rentacar.com" }],
+    image: "/assets/work/bohemi40.png",
+    imageWidth: 1024,
+    imageHeight: 556,
+    visual: "screenshot",
+    featured: true,
+  },
+  {
     title: "Better Screenshoot",
     slug: "better-screenshoot",
     shortDescription:
@@ -190,79 +232,9 @@ const es: Project[] = [
       { label: "GitHub", url: "https://github.com/sriverogalan/better-screenshoot" },
       { label: "Raycast", url: "https://www.raycast.com/sriverogalan/better-screenshoot" },
     ],
-    image: "/assets/work/better-screenshoot-icon.png",
-    visual: "icon",
-    featured: true,
-  },
-  {
-    title: "FormulaCSF",
-    slug: "formulacsf",
-    shortDescription:
-      "Plataforma de educación online que incorporó a más de 500 estudiantes en menos de 90 días.",
-    caseStudy: {
-      problem:
-        "Una marca educativa en crecimiento necesitaba una plataforma en producción con rapidez: contenido, autenticación e inscripciones, sin un desarrollo de seis meses.",
-      approach:
-        "Stack de punta a punta. APIs Spring Boot, frontend Nuxt, sesiones Redis y autenticación JWT pensados para velocidad de lanzamiento.",
-      outcome:
-        "De cero a más de 500 estudiantes en menos de 90 días, con una base lista para la siguiente cohorte.",
-    },
-    role: "Product & Software Engineer",
-    year: "2025",
-    company: "SolveWe",
-    technologies: ["Java", "Spring Boot", "Nuxt", "Redis", "JWT"],
-    impact: "0 a 500+ estudiantes en menos de 90 días",
-    image: "/assets/work/formulacsf.png",
-    visual: "screenshot",
-    featured: true,
-  },
-  {
-    title: "Bohemi40",
-    slug: "bohemi40",
-    shortDescription:
-      "Plataforma de reservas y flota para alquiler de coches que aumentó la base de clientes un 80%.",
-    caseStudy: {
-      problem:
-        "Reservas y flota vivían en herramientas fragmentadas, con respuestas lentas y demanda perdida en temporada alta.",
-      approach:
-        "Plataforma Spring Boot y Vue con visibilidad de flota, entrega con Docker y un flujo en el que los operadores podían confiar.",
-      outcome: "80% más clientes nuevos en los 12 meses posteriores al lanzamiento.",
-    },
-    role: "Product & Software Engineer",
-    year: "2023",
-    company: "SolveWe",
-    technologies: ["Java", "Spring Boot", "Vue", "MySQL", "Docker"],
-    impact: "+80% nuevos clientes en 12 meses",
-    links: [{ label: "bohemi40rentacar.com", url: "https://www.bohemi40rentacar.com" }],
-    image: "/assets/work/bohemi40.png",
-    visual: "screenshot",
-    featured: true,
-  },
-  {
-    title: "Würth | Plataforma EPIs",
-    slug: "wurth-ppe",
-    shortDescription:
-      "Producto de gestión de EPIs de cero a MVP, sustituyendo un proceso manual de almacén a campo.",
-    description:
-      "Codiseñé el backend en Java y Spring Boot con DDD y Arquitectura Hexagonal, más una app móvil en Vue y Capacitor sobre un sistema Atomic Design. Añadí firmas digitales, trazabilidad en tiempo real e importaciones masivas en Excel.",
-    caseStudy: {
-      problem:
-        "El flujo de EPIs del almacén al campo era 100% manual: papel, retrasos y sin trazabilidad fiable de entregas.",
-      approach:
-        "De cero a MVP con Spring Boot DDD y hexagonal, móvil Vue y Capacitor, firmas digitales, trazabilidad en vivo e importaciones Excel.",
-      outcome:
-        "60% más eficiencia operativa y 40% más velocidad de entrega para el equipo de producto.",
-    },
-    role: "Senior Software Engineer",
-    year: "2025",
-    company: "Next Digital",
-    technologies: ["Java 21", "Spring Boot", "DDD", "Vue", "Capacitor"],
-    impact: "+60% eficiencia operativa, +40% velocidad de entrega",
-    links: [
-      { label: "App Store", url: "https://apps.apple.com/es/app/gesti%C3%B3n-de-epis/id6759715115" },
-      { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.wurth.gestionepis&hl=es_419" },
-    ],
-    image: "/assets/work/wurth.png",
+    image: "/assets/work/better-screenshoot.png",
+    imageWidth: 1400,
+    imageHeight: 877,
     visual: "screenshot",
     featured: true,
   },
@@ -271,7 +243,7 @@ const es: Project[] = [
     slug: "ai-voice-agent",
     shortDescription:
       "Automatización de llamadas entrantes con un bot de voz impulsado por LLMs. Actualmente en desarrollo.",
-    role: "Product & Software Engineer",
+    role: "Ingeniero de producto",
     year: "2025",
     company: "SolveWe",
     technologies: ["Spring Boot", "Twilio", "LLM API", "REST"],
@@ -283,7 +255,7 @@ const es: Project[] = [
     title: "ERP de Construcción",
     slug: "construction-erp",
     shortDescription: "Digitalización de back-office en uso por 4 clientes empresariales activos.",
-    role: "Product & Software Engineer",
+    role: "Ingeniero de producto",
     year: "2024",
     company: "SolveWe",
     technologies: ["Spring Boot", "JWT", "MySQL", "CI/CD"],
@@ -296,7 +268,7 @@ const es: Project[] = [
     slug: "blanca-brand",
     shortDescription:
       "E-commerce a medida para una marca de moda mallorquina, diseñado y lanzado de principio a fin.",
-    role: "Product & Software Engineer",
+    role: "Ingeniero de producto",
     year: "2023",
     company: "SolveWe",
     technologies: ["Spring Boot", "JWT", "REST API", "CI/CD"],

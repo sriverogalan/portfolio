@@ -5,9 +5,10 @@ import "lenis/dist/lenis.css";
 import "../styles/global.css";
 import { getSite } from "../data/site";
 import { absoluteUrl, personSchema } from "../utils/seo";
-import { getLangFromUrl } from "../i18n/ui";
+import { getLangFromUrl, useTranslations } from "../i18n/ui";
 
 const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
 const siteData = getSite(lang);
 
 interface Props {
@@ -18,6 +19,9 @@ interface Props {
 
 const { title, description, ogImage = siteData.ogImage } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const isLocaleHome = Astro.url.pathname === "/" || Astro.url.pathname === "/es" || Astro.url.pathname === "/es/";
+const enHref = new URL("/", Astro.site).toString();
+const esHref = new URL("/es/", Astro.site).toString();
 const ogImageUrl = absoluteUrl(ogImage, lang);
 const schema = personSchema(lang);
 ---
@@ -33,6 +37,13 @@ const schema = personSchema(lang);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {isLocaleHome && (
+      <>
+        <link rel="alternate" hreflang="en" href={enHref} />
+        <link rel="alternate" hreflang="es" href={esHref} />
+        <link rel="alternate" hreflang="x-default" href={enHref} />
+      </>
+    )}
     <meta name="author" content={siteData.name} />
     <meta name="theme-color" content="#fafaf8" />
 
@@ -100,7 +111,7 @@ const schema = personSchema(lang);
       href="#main"
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-bg"
     >
-      Skip to content
+      {t("a11y.skip")}
     </a>
     <slot />
 

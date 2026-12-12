@@ -13,7 +13,7 @@ const metrics = getMetrics(lang);
     <p class="mb-10 max-w-md text-sm uppercase tracking-[0.2em] text-ink-faint" data-reveal>
       {t("metrics.label")}
     </p>
-    <dl class="grid grid-cols-2 gap-x-8 gap-y-12 md:grid-cols-4">
+    <dl class="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-3">
       {metrics.map((metric) => <MetricStat metric={metric} />)}
     </dl>
   </div>
