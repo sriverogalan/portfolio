@@ -1,7 +1,6 @@
 ---
 import "@fontsource-variable/geist/index.css";
-import "@fontsource-variable/inter/index.css";
-import "lenis/dist/lenis.css";
+import "@fontsource-variable/geist-mono/index.css";
 import "../styles/global.css";
 import { getSite } from "../data/site";
 import { absoluteUrl, personSchema } from "../utils/seo";
@@ -27,7 +26,7 @@ const schema = personSchema(lang);
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} class="bg-bg">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -45,7 +44,7 @@ const schema = personSchema(lang);
       </>
     )}
     <meta name="author" content={siteData.name} />
-    <meta name="theme-color" content="#fafaf8" />
+    <meta name="theme-color" content="#08090a" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -73,32 +72,6 @@ const schema = personSchema(lang);
 
     <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
 
-    <!-- Apply theme before paint to prevent FOUT -->
-    <script is:inline>
-      (() => {
-        const theme = (() => {
-          if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
-            return localStorage.getItem('theme');
-          }
-          if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-            return 'dark';
-          }
-          return 'light';
-        })();
-        
-        if (theme === 'dark') {
-          document.documentElement.classList.add('dark');
-          const meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute('content', '#09090b');
-        } else {
-          document.documentElement.classList.remove('dark');
-          const meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute('content', '#fafaf8');
-        }
-        window.localStorage.setItem('theme', theme);
-      })();
-    </script>
-
     <!-- Apply pre-animation states before paint, only when motion is allowed -->
     <script is:inline>
       if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
@@ -116,27 +89,8 @@ const schema = personSchema(lang);
     <slot />
 
     <script>
-      import { gsap } from "gsap";
-      import { ScrollTrigger } from "gsap/ScrollTrigger";
-      import { initSmoothScroll } from "../utils/lenis";
-      import { initAnimations, initInterface } from "../utils/animations";
-
-      // Header state + scroll-spy involve no movement; always on.
-      initInterface();
-
-      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-      if (!prefersReduced) {
-        gsap.registerPlugin(ScrollTrigger);
-
-        const lenis = initSmoothScroll();
-        (window as any).lenis = lenis;
-        lenis.on("scroll", ScrollTrigger.update);
-        gsap.ticker.add((time) => lenis.raf(time * 1000));
-        gsap.ticker.lagSmoothing(0);
-
-        initAnimations();
-      }
+      import { initSite } from "../utils/animations";
+      initSite();
     </script>
   </body>
 </html>

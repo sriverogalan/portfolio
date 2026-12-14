@@ -1,113 +1,111 @@
 @import "tailwindcss";
 
-/* Self-hosted variable fonts (loaded via BaseLayout imports) */
-
 @theme {
-  /* Color system: light, neutral, single controlled accent */
-  --color-bg: #fafaf8;
-  --color-surface: #ffffff;
-  --color-surface-soft: #f4f4f0;
-  --color-ink: #0a0a0a;
-  --color-ink-soft: #5c5c5c;
-  --color-ink-faint: #6b6b66;
-  --color-border: #e6e6e1;
-  --color-border-strong: #d8d8d2;
-  --color-accent: #2563eb;
-  --color-accent-soft: #dbe6ff;
+  /* Ground and surfaces: near-black, lifted by hairlines rather than shadow */
+  --color-bg: #08090a;
+  --color-surface: #0f1011;
+  --color-surface-2: #151618;
+  --color-surface-3: #1c1d20;
+  --color-line: rgb(255 255 255 / 0.07);
+  --color-line-strong: rgb(255 255 255 / 0.12);
 
-  /* Typography */
+  /* Ink */
+  --color-ink: #f7f8f8;
+  --color-ink-2: #a4a8b0;
+  --color-ink-3: #7d828a;
+
+  /* One cool accent, reserved for outcomes and focus */
+  --color-accent: #9aa9ff;
+  --color-accent-strong: #c2cbff;
+
+  /* Type */
   --font-display: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
 
-  /* Fluid display sizes */
-  --text-display: clamp(2.75rem, 7vw, 5.5rem);
+  --text-display: clamp(2.6rem, 6.2vw, 4.75rem);
   --text-display--line-height: 1.02;
-  --text-display--letter-spacing: -0.03em;
+  --text-display--letter-spacing: -0.038em;
 
-  --text-headline: clamp(2rem, 4.5vw, 3.25rem);
-  --text-headline--line-height: 1.08;
-  --text-headline--letter-spacing: -0.02em;
+  --text-headline: clamp(2rem, 4vw, 3rem);
+  --text-headline--line-height: 1.06;
+  --text-headline--letter-spacing: -0.032em;
 
-  --text-title: clamp(1.5rem, 2.5vw, 2rem);
+  --text-title: clamp(1.375rem, 2.2vw, 1.75rem);
   --text-title--line-height: 1.15;
-  --text-title--letter-spacing: -0.015em;
+  --text-title--letter-spacing: -0.022em;
 
-  /* Layout */
-  --spacing-section: clamp(5rem, 12vw, 9rem);
+  --spacing-section: clamp(4.5rem, 9vw, 7rem);
 
   /* Motion */
-  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 @layer base {
   :root {
-    color-scheme: light;
-  }
-
-  html.dark {
     color-scheme: dark;
-    --color-bg: #09090b;
-    --color-surface: #141416;
-    --color-surface-soft: #1d1d20;
-    --color-ink: #fafaf9;
-    --color-ink-soft: #a1a1aa;
-    --color-ink-faint: #8a8a93;
-    --color-border: #232326;
-    --color-border-strong: #2e2e33;
-    --color-accent: #3b82f6;
-    --color-accent-soft: #1d3557;
+    interpolate-size: allow-keywords;
   }
 
   html {
+    scroll-snap-type: y proximity;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     scroll-behavior: smooth;
+    background-color: var(--color-bg);
+    scrollbar-color: var(--color-surface-3) var(--color-bg);
   }
 
   body {
-    position: relative;
     background-color: var(--color-bg);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-feature-settings: "ss01", "cv01";
-    transition: background-color 0.5s var(--ease-out-soft),
-                color 0.5s var(--ease-out-soft);
+    font-feature-settings: "ss01", "ss03";
+    caret-color: var(--color-accent);
   }
 
-  body::before {
-    content: "";
-    pointer-events: none;
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    opacity: 0.035;
-    mix-blend-mode: multiply;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
   }
 
-  html.dark body::before {
-    opacity: 0.05;
-    mix-blend-mode: soft-light;
+  p {
+    text-wrap: pretty;
   }
 
   ::selection {
-    background-color: var(--color-accent);
-    color: #ffffff;
+    background-color: color-mix(in srgb, var(--color-accent) 35%, transparent);
+    color: var(--color-ink);
   }
 
   :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
-    border-radius: 4px;
+    border-radius: 6px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-bg);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-surface-3);
+    border-radius: 99px;
+    border: 3px solid var(--color-bg);
   }
 }
 
 @layer components {
   .container-page {
     width: 100%;
-    max-width: 75rem; /* 1200px */
+    max-width: 72rem;
     margin-inline: auto;
-    padding-inline: 1.5rem;
+    padding-inline: 1.25rem;
   }
 
   @media (min-width: 768px) {
@@ -119,135 +117,224 @@
   .section-pad {
     padding-block: var(--spacing-section);
   }
+
+  .slide {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-top: calc(4rem + clamp(1rem, 4vh, 3.5rem));
+    padding-bottom: clamp(2rem, 6vh, 4.5rem);
+    scroll-snap-align: start;
+  }
+
+  /* Hairline panel: surface lifted by a border and a faint top highlight */
+  .panel {
+    position: relative;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: 1.25rem;
+    box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.04);
+  }
+
+  .num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 2.75rem;
+    padding-inline: 1.25rem;
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    transition:
+      background-color 200ms var(--ease-out),
+      border-color 200ms var(--ease-out),
+      color 200ms var(--ease-out),
+      transform 120ms var(--ease-out);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn-sm {
+    height: 2.25rem;
+    padding-inline: 0.95rem;
+    font-size: 0.875rem;
+  }
+
+  .btn-primary {
+    background-color: var(--color-ink);
+    color: var(--color-bg);
+  }
+
+  .btn-primary:hover {
+    background-color: #ffffff;
+  }
+
+  .btn-ghost {
+    color: var(--color-ink);
+    background-color: rgb(255 255 255 / 0.03);
+    border: 1px solid var(--color-line-strong);
+  }
+
+  .btn-ghost:hover {
+    background-color: rgb(255 255 255 / 0.07);
+    border-color: rgb(255 255 255 / 0.18);
+  }
+
+  .btn .btn-arrow {
+    transition: transform 220ms var(--ease-out);
+  }
+
+  .btn:hover .btn-arrow {
+    transform: translateX(2px);
+  }
+
+  .btn:hover .btn-arrow-diag {
+    transform: translate(1.5px, -1.5px);
+  }
+
+  /* Inline list: items never break inside, separators never start a line */
+  .dot-list > li {
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .dot-list > li:not(:last-child)::after {
+    content: "·";
+    margin-inline: 0.45em;
+    color: var(--color-ink-3);
+  }
+
 }
 
 main [id] {
-  scroll-margin-top: 5.5rem;
+  scroll-margin-top: 6rem;
 }
 
-/* Pre-animation states: applied only when motion is enabled (.motion on <html>).
-   No-JS and reduced-motion users never get these, so content stays visible. */
-.motion [data-reveal],
-.motion [data-hero-item] {
-  opacity: 0;
-  transform: translateY(24px);
+/* ---------- Slides ---------------------------------------------------
+   Every section fills one screen and the page snaps between them.
+   Proximity snapping keeps slides taller than the screen freely
+   scrollable (long lists on phones, short landscape viewports). */
+
+main [id].slide {
+  scroll-margin-top: 0;
 }
 
-.motion [data-split-word] {
-  transform: translateY(110%);
-}
 
-/* Header background once scrolled and smooth transition properties */
-[data-header] {
-  --header-scroll-progress: 0;
-  background-color: transparent;
-  backdrop-filter: saturate(180%) blur(0px);
-  -webkit-backdrop-filter: saturate(180%) blur(0px);
-  border-bottom-color: transparent;
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0);
-  transition: box-shadow 0.3s var(--ease-out-soft),
-              background-color 0.5s var(--ease-out-soft),
-              backdrop-filter 0.5s var(--ease-out-soft),
-              border-bottom-color 0.5s var(--ease-out-soft);
-}
 
-[data-header].is-scrolled {
-  background-color: color-mix(in srgb, var(--color-bg) calc(var(--header-scroll-progress) * 90%), transparent);
-  backdrop-filter: saturate(180%) blur(calc(var(--header-scroll-progress) * 16px));
-  -webkit-backdrop-filter: saturate(180%) blur(calc(var(--header-scroll-progress) * 16px));
-  border-bottom-color: color-mix(in srgb, var(--color-border) calc(var(--header-scroll-progress) * 100%), transparent);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, calc(var(--header-scroll-progress) * 0.03));
-}
+/* ---------- Deck (large screens) ------------------------------------
+   Each slide sticks while the next one slides over it; the covered slide
+   sinks back, rounds its corners and dims. --cover (0..1) is set per frame
+   by the deck controller; --stick lets slides taller than the screen read
+   to their end before they stick. Wheel, keys and the HUD glide a whole
+   slide at a time; the deck controller owns the motion, so CSS snapping is off. */
 
-/* Active nav link indicator */
-[data-nav-link] {
+main.deck {
   position: relative;
 }
 
-[data-nav-link]::after {
+html[data-deck-on] [data-slide] {
+  scroll-snap-align: none;
+}
+
+/* Large screens: the deck controller settles scrolls between slides */
+html[data-deck-on] {
+  scroll-snap-type: none;
+}
+
+/* Leave room for the deck HUD at the bottom of each slide */
+html[data-deck-on] .slide {
+  padding-top: calc(4rem + clamp(1rem, 3vh, 2.5rem));
+  padding-bottom: 5rem;
+}
+
+html[data-deck-stack] [data-slide] {
+  position: sticky;
+  top: var(--stick, 0px);
+  overflow: clip;
+  background-color: var(--color-bg);
+  transform-origin: 50% 30%;
+  transform: scale(calc(1 - var(--cover, 0) * 0.06));
+  border-radius: calc(var(--cover, 0) * 1.75rem);
+  box-shadow: 0 -40px 80px -30px rgb(0 0 0 / 0.85);
+  will-change: transform;
+}
+
+html[data-deck-stack] [data-slide]::after {
   content: "";
   position: absolute;
-  left: 0;
-  bottom: -4px;
-  width: 100%;
-  height: 2px;
-  background-color: var(--color-accent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.35s var(--ease-out-soft);
-}
-
-[data-nav-link][data-active]::after {
-  transform: scaleX(1);
-}
-
-/* Home logo: accent when hero is in view, no underline */
-[data-nav-home]::after {
-  content: none;
-}
-
-[data-nav-home][data-active] .logo-text {
-  color: var(--color-accent);
-}
-
-/* Hero atmosphere: soft wash behind copy, clean against the portrait */
-#top {
-  background: radial-gradient(ellipse 70% 60% at 18% 42%, #ffffff 0%, var(--color-bg) 70%);
-  transition: background 0.5s var(--ease-out-soft);
-}
-
-html.dark #top {
-  background: radial-gradient(ellipse 70% 60% at 18% 42%, color-mix(in srgb, var(--color-accent) 7%, var(--color-bg)) 0%, var(--color-bg) 70%);
-}
-
-/* Shimmer Button Effect */
-.btn-shimmer {
-  position: relative;
-  overflow: hidden;
-}
-
-.btn-shimmer::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 50%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.25),
-    transparent
-  );
-  transform: skewX(-25deg);
-  transition: none;
+  inset: 0;
+  z-index: 5;
+  border-radius: inherit;
+  background: #000;
+  opacity: calc(var(--cover, 0) * 0.6);
   pointer-events: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .btn-shimmer::before {
-    animation: shimmer 6s infinite ease-in-out;
+/* Landscape phones and very short windows: plain scrolling reads better */
+@media (max-height: 520px) {
+  html {
+    scroll-snap-type: none;
+  }
+
+  .slide {
+    min-height: 0;
+    padding-top: 6rem;
+    padding-bottom: 4rem;
   }
 }
 
-@keyframes shimmer {
-  0% {
-    left: -100%;
-  }
-  15% {
-    left: 200%;
-  }
-  100% {
-    left: 200%;
-  }
+/* ---------- Motion ---------------------------------------------------
+   Pre-animation states apply only under html.motion (set before paint when
+   motion is allowed and JS runs). No-JS and reduced-motion visitors always
+   see final content. */
+
+.motion [data-reveal] {
+  opacity: 0;
+  transform: translateY(10px);
+  filter: blur(4px);
 }
 
-/* Active nav link */
-[data-nav-link][data-active] {
-  color: var(--color-ink);
+.motion [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+  transition:
+    opacity 700ms var(--ease-out),
+    transform 900ms var(--ease-out),
+    filter 700ms var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
 }
 
-/* Respect reduced motion: neutralize transitions/animations and reveal hidden elements */
+/* Screenshot frames unmask from a slight inset */
+.motion [data-unmask] {
+  clip-path: inset(6% 6% 6% 6% round 1rem);
+  transform: scale(1.03);
+}
+
+.motion [data-unmask].is-in {
+  clip-path: inset(0 0 0 0 round 0);
+  transform: none;
+  transition:
+    clip-path 1100ms var(--ease-out),
+    transform 1300ms var(--ease-out);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -258,14 +345,21 @@ html.dark #top {
   *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
+    transition-duration: 150ms !important;
+    transition-delay: 0ms !important;
   }
 
   [data-reveal],
-  [data-hero-item],
-  [data-split-word] {
+  [data-unmask] {
     opacity: 1 !important;
     transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+  }
+
+  /* Copy feedback keeps its crossfade, without movement or blur */
+  .copy-face {
+    transform: none !important;
+    filter: none !important;
   }
 }

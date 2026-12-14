@@ -1,25 +1,27 @@
 ---
 import { getSite } from "../../data/site";
-import SectionLabel from "../atoms/SectionLabel.astro";
 import { getLangFromUrl, useTranslations } from "../../i18n/ui";
 
 const lang = getLangFromUrl(Astro.url);
 const site = getSite(lang);
 const t = useTranslations(lang);
+const words = site.about.split(" ");
 ---
 
-<section id="about" class="section-pad bg-surface/40" data-section-bg="soft">
-  <div class="container-page">
-    <div class="flex max-w-3xl flex-col gap-8">
-      <div data-reveal><SectionLabel index="05">{t("section.about.label")}</SectionLabel></div>
-      <div class="flex flex-col gap-5">
-        <p class="font-display text-headline text-balance leading-tight text-ink" data-reveal>
-          {site.about[0]}
-        </p>
-        {site.about.slice(1).map((line) => (
-          <p class="max-w-2xl text-lg leading-relaxed text-ink-soft" data-reveal>{line}</p>
-        ))}
-      </div>
-    </div>
-  </div>
-</section>
+<div aria-label={t("section.about.label")} role="region">
+  <p data-read-along class="read max-w-[31ch] font-display text-[clamp(1.6rem,3.4vw,2.5rem)] font-medium leading-[1.22] tracking-[-0.03em] text-ink">
+    {words.map((word) => <><span data-read-word>{word}</span>{" "}</>)}
+  </p>
+</div>
+
+<style>
+  .read[data-read-active] [data-read-word] {
+    color: rgb(247 248 248 / 0.22);
+    transition: color 420ms var(--ease-out);
+    transition-delay: calc(var(--w) * 24ms);
+  }
+
+  .read[data-read-done] [data-read-word] {
+    color: var(--color-ink);
+  }
+</style>

@@ -1,6 +1,5 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Button from "../components/atoms/Button.astro";
 import Icon from "../components/atoms/Icon.astro";
 import { getSite } from "../data/site";
 import { getLangFromUrl, useTranslations } from "../i18n/ui";
@@ -14,12 +13,12 @@ const homeHref = lang === "es" ? "/es/" : "/";
 <BaseLayout title={`${t("404.title")} | ${site.shortName}`} description={t("404.description")}>
   <main class="grid min-h-svh place-items-center">
     <div class="container-page flex flex-col items-center gap-6 text-center">
-      <p class="font-display text-display text-ink">404</p>
-      <p class="max-w-md text-lg text-ink-soft">{t("404.body")}</p>
-      <Button href={homeHref} variant="primary" size="lg">
+      <p class="num text-sm text-ink-3">404</p>
+      <h1 class="font-display text-headline font-medium text-ink">{t("404.body")}</h1>
+      <a href={homeHref} class="btn btn-primary mt-2">
         {t("404.cta")}
-        <Icon name="arrow-right" size={18} />
-      </Button>
+        <Icon name="arrow-right" size={16} class="btn-arrow" />
+      </a>
     </div>
   </main>
 </BaseLayout>

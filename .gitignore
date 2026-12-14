@@ -12,3 +12,5 @@ pnpm-debug.log*
 .env.production
 # macOS
 .DS_Store
+# impeccable scratch files
+.impeccable/tmp/

@@ -1,49 +1,115 @@
 ---
 import { getProjects } from "../../data/projects";
-import SectionHeader from "../molecules/SectionHeader.astro";
-import ProjectCard from "../molecules/ProjectCard.astro";
+import ProjectSlide from "../molecules/ProjectSlide.astro";
 import { getLangFromUrl, useTranslations } from "../../i18n/ui";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const { featuredProjects, otherProjects } = getProjects(lang);
+const workTitle = t("section.selectedWork.title");
 ---
 
-<section id="work" class="section-pad" data-section-bg="default">
-  <div class="container-page flex flex-col gap-14 md:gap-16">
-    <SectionHeader
-      index="01"
-      label={t("section.selectedWork.label")}
-      title={t("section.selectedWork.title")}
-      description={t("section.selectedWork.description")}
-    />
+{/* Phones: the projects are one slide you swipe sideways. Large screens: one slide each in the deck. */}
+<section id="work" class="work-deck slide" data-work aria-labelledby="work-title">
+  <header class="container-page mb-5 lg:sr-only">
+    <h2 id="work-title" class="font-display text-headline font-medium text-ink">{workTitle}</h2>
+    <p class="mt-2 text-sm text-ink-2 lg:hidden">{t("section.selectedWork.swipe")}</p>
+  </header>
 
-    <div class="flex flex-col">
-      {featuredProjects.map((project, index) => (
-        <ProjectCard project={project} featured index={index} />
-      ))}
-    </div>
-
+  <div class="work-track" data-work-track>
     {
-      otherProjects.length > 0 && (
-        <div class="flex flex-col gap-8 border-t border-border pt-12 md:gap-10 md:pt-14">
-          <div class="flex flex-col gap-2 md:flex-row md:items-end md:justify-between" data-reveal>
-            <div class="flex flex-col gap-2">
-              <p class="text-xs font-medium uppercase tracking-[0.2em] text-ink-faint">{t("section.selectedWork.alsoBuilding")}</p>
-              <p class="max-w-xl text-base text-ink-soft">
-                {t("section.selectedWork.alsoBuildingDesc")}
-              </p>
-            </div>
-            <p class="text-sm tabular-nums text-ink-faint">{otherProjects.length} {t("section.selectedWork.projects")}</p>
-          </div>
-
-          <div class="rounded-2xl border border-border bg-surface/50 overflow-hidden">
-            {otherProjects.map((project) => (
-              <ProjectCard project={project} compact />
-            ))}
+      featuredProjects.map((project, i) => (
+        <div
+          id={i === 0 ? "work-lead" : `slide-${project.slug}`}
+          class="slide work-slide"
+          data-slide
+          data-spy="#work"
+          data-slide-label={project.title}
+        >
+          <div class="container-page w-full">
+            <ProjectSlide project={project} reverse={i % 2 === 1} index={i + 1} total={featuredProjects.length} />
+            {
+              i === featuredProjects.length - 1 && otherProjects.length > 0 && (
+                <div class="mt-8 border-t border-line pt-5">
+                  <h3 class="text-sm font-medium text-ink-2">{t("section.selectedWork.alsoBuilding")}</h3>
+                  <ul class="mt-4 grid gap-4 text-sm sm:grid-cols-3">
+                    {otherProjects.map((p) => (
+                      <li class="border-l border-line pl-4">
+                        <p class="font-medium text-ink">{p.title}</p>
+                        {p.impact && <p class="mt-1 text-ink-2">{p.impact}</p>}
+                        <p class="mt-1 text-ink-3">{[p.company, p.year].filter(Boolean).join(" · ")}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )
+            }
           </div>
         </div>
-      )
+      ))
     }
   </div>
+
+  <div class="container-page mt-6 flex items-center gap-2 lg:hidden" aria-hidden="true">
+    {featuredProjects.map((_, i) => <span class="pager-dot" data-pager={i} />)}
+  </div>
 </section>
+
+
+<style>
+  /* Phones and tablets: a sideways swipe through the projects */
+  @media (max-width: 1023.98px) {
+    .work-track {
+      display: flex;
+      gap: 0.75rem;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 1.25rem;
+      padding-inline: 1.25rem;
+      scrollbar-width: none;
+    }
+
+    .work-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .work-slide {
+      flex: 0 0 calc(100% - 2rem);
+      min-height: 0 !important;
+      justify-content: flex-start;
+      padding: 1.25rem 0 !important;
+      scroll-snap-align: start !important;
+      border: 1px solid var(--color-line);
+      border-radius: 1.25rem;
+      background: var(--color-surface);
+    }
+
+    .work-slide :global(.container-page) {
+      padding-inline: 1.25rem;
+    }
+
+    .pager-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgb(255 255 255 / 0.22);
+      transition:
+        width 300ms var(--ease-out),
+        background-color 300ms var(--ease-out);
+    }
+
+    .pager-dot[data-on] {
+      width: 18px;
+      background: var(--color-accent);
+    }
+  }
+
+  /* Large screens: the wrapper dissolves so each project is a deck slide */
+  @media (min-width: 1024px) {
+    .work-deck,
+    .work-track {
+      display: contents;
+    }
+  }
+</style>
