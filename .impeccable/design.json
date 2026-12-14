@@ -1,0 +1,454 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T07:34:14.480Z",
+  "title": "Design System: Sergi Rivero",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Ground",
+        "canonical": "#08090a",
+        "tonalRamp": [
+          "#08090a",
+          "#0f1011",
+          "#151618",
+          "#1c1d20",
+          "#2a2c30",
+          "#4a4d53",
+          "#a4a8b0",
+          "#f7f8f8"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "#0f1011",
+        "tonalRamp": [
+          "#08090a",
+          "#0f1011",
+          "#151618",
+          "#1c1d20",
+          "#2a2c30",
+          "#4a4d53",
+          "#a4a8b0",
+          "#f7f8f8"
+        ]
+      },
+      "surface-raised": {
+        "role": "neutral",
+        "displayName": "Surface Raised",
+        "canonical": "#151618",
+        "tonalRamp": [
+          "#08090a",
+          "#0f1011",
+          "#151618",
+          "#1c1d20",
+          "#2a2c30",
+          "#4a4d53",
+          "#a4a8b0",
+          "#f7f8f8"
+        ]
+      },
+      "surface-high": {
+        "role": "neutral",
+        "displayName": "Surface High",
+        "canonical": "#1c1d20",
+        "tonalRamp": [
+          "#08090a",
+          "#0f1011",
+          "#151618",
+          "#1c1d20",
+          "#2a2c30",
+          "#4a4d53",
+          "#a4a8b0",
+          "#f7f8f8"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgb(255 255 255 / 0.07)"
+      },
+      "hairline-strong": {
+        "role": "neutral",
+        "displayName": "Hairline Strong",
+        "canonical": "rgb(255 255 255 / 0.12)"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#f7f8f8",
+        "tonalRamp": [
+          "#1c1d20",
+          "#2a2c30",
+          "#4a4d53",
+          "#7d828a",
+          "#a4a8b0",
+          "#c9ccd1",
+          "#e6e8ea",
+          "#f7f8f8"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "#a4a8b0",
+        "tonalRamp": [
+          "#1c1d20",
+          "#2a2c30",
+          "#4a4d53",
+          "#7d828a",
+          "#a4a8b0",
+          "#c9ccd1",
+          "#e6e8ea",
+          "#f7f8f8"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink 3",
+        "canonical": "#7d828a",
+        "tonalRamp": [
+          "#1c1d20",
+          "#2a2c30",
+          "#4a4d53",
+          "#7d828a",
+          "#a4a8b0",
+          "#c9ccd1",
+          "#e6e8ea",
+          "#f7f8f8"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Periwinkle Outcome",
+        "canonical": "#9aa9ff",
+        "tonalRamp": [
+          "oklch(15% 0.04 275)",
+          "oklch(25% 0.07 275)",
+          "oklch(38% 0.1 275)",
+          "oklch(52% 0.13 275)",
+          "oklch(64% 0.13 275)",
+          "oklch(74.5% 0.12 275)",
+          "oklch(85% 0.07 275)",
+          "oklch(95% 0.03 275)"
+        ]
+      },
+      "accent-strong": {
+        "role": "primary",
+        "displayName": "Periwinkle Highlight",
+        "canonical": "#c2cbff",
+        "tonalRamp": [
+          "oklch(15% 0.04 275)",
+          "oklch(25% 0.07 275)",
+          "oklch(38% 0.1 275)",
+          "oklch(52% 0.13 275)",
+          "oklch(64% 0.13 275)",
+          "oklch(74.5% 0.12 275)",
+          "oklch(85% 0.07 275)",
+          "oklch(95% 0.03 275)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline and closing contact headline only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings via SectionHeading (split or stacked)."
+      },
+      "statement": {
+        "displayName": "Statement",
+        "purpose": "The About read-along paragraph only."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project names."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Hero subcopy, section notes, project impact line (500, accent)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descriptions, summaries, step detail, skills."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Metadata, proof labels, captions, footer."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Dates, years, figures, step numbers, the email. Tabular numerals."
+      }
+    },
+    "shadows": [
+      {
+        "name": "panel-highlight",
+        "value": "inset 0 1px 0 0 rgb(255 255 255 / 0.04)",
+        "purpose": "Top highlight on every panel."
+      },
+      {
+        "name": "indicator-highlight",
+        "value": "inset 0 1px 0 rgb(255 255 255 / 0.05)",
+        "purpose": "Sliding nav indicator."
+      },
+      {
+        "name": "portrait-ambient",
+        "value": "inset 0 1px 0 rgb(255 255 255 / 0.05), 0 40px 80px -40px rgb(0 0 0 / 0.8)",
+        "purpose": "Hero portrait frame only."
+      },
+      {
+        "name": "header-scrim",
+        "value": "background rgb(8 9 10 / 0.72); backdrop-filter saturate(160%) blur(14px)",
+        "purpose": "Header once scrolled."
+      },
+      {
+        "name": "focus-ring",
+        "value": "outline 2px solid #9aa9ff; outline-offset 3px; border-radius 6px",
+        "purpose": "Global :focus-visible."
+      },
+      {
+        "name": "deck-slide",
+        "value": "0 -40px 80px -30px rgb(0 0 0 / 0.85)",
+        "purpose": "Separates overlapping slides."
+      },
+      {
+        "name": "deck-hud",
+        "value": "0 16px 40px -20px rgb(0 0 0 / 0.8)",
+        "purpose": "Lifts the fixed slide controls."
+      },
+      {
+        "name": "project-screenshot",
+        "value": "0 40px 90px -40px rgb(0 0 0 / 0.9)",
+        "purpose": "Ambient depth beneath the project screenshot."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Every UI transition and reveal."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(0.65, 0, 0.35, 1)",
+        "purpose": "Declared token for symmetric movement."
+      },
+      {
+        "name": "portrait-enter",
+        "value": "650ms ease-out from opacity 0.65 and translateY(6px)",
+        "purpose": "Portrait entrance. Hero copy and actions start fully visible."
+      },
+      {
+        "name": "reveal",
+        "value": "opacity 700ms, translateY(10px) 900ms, blur(4px) 700ms; sibling stagger 70ms capped at 4",
+        "purpose": "Section heads, cards, rows; once via IntersectionObserver (-12% bottom margin)."
+      },
+      {
+        "name": "unmask",
+        "value": "clip-path inset(6% round 1rem) -> 0 over 1100ms, scale 1.03 -> 1 over 1300ms",
+        "purpose": "Project screenshots."
+      },
+      {
+        "name": "press",
+        "value": "scale(0.97) 120ms",
+        "purpose": "Buttons :active."
+      },
+      {
+        "name": "nav-indicator",
+        "value": "transform and width 380ms",
+        "purpose": "Sliding active pill."
+      },
+      {
+        "name": "disclosure",
+        "value": "block-size 420ms, opacity 300ms via ::details-content",
+        "purpose": "Case study open/close."
+      },
+      {
+        "name": "copy-feedback",
+        "value": "face crossfade 200ms with 6px lift and 3px blur; check draws 400ms after 80ms",
+        "purpose": "Copy email."
+      },
+      {
+        "name": "live-ring",
+        "value": "2.4s loop, only while visible and motion allowed",
+        "purpose": "The single continuous loop."
+      },
+      {
+        "name": "deck-cover",
+        "value": "scale 1 to 0.94; radius 0 to 1.75rem; black veil opacity 0 to 0.6",
+        "purpose": "Scroll-driven cover as the next sticky slide enters."
+      },
+      {
+        "name": "deck-progress",
+        "value": "scaleX(0) to scaleX(1)",
+        "purpose": "Fixed 2px progress bar driven by page scroll."
+      },
+      {
+        "name": "deck-hud-exit",
+        "value": "opacity 0 and translateY(8px) over 300ms",
+        "purpose": "Hides the slide controls when the footer comes into view."
+      },
+      {
+        "name": "project-count-up",
+        "value": "1100ms, quartic ease-out",
+        "purpose": "Counts to the project result once when shown."
+      },
+      {
+        "name": "process-rail",
+        "value": "1500ms ease-in-out; node delays 120ms + 360ms per step",
+        "purpose": "Draws the rail and lights each node once."
+      },
+      {
+        "name": "about-read-along",
+        "value": "staggered word color transition",
+        "purpose": "Brightens the paragraph once when its slide is shown."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "no sticky cover, count-up or staggered reading effects; slide controls remain available",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "deck-min-height",
+        "value": "600px",
+        "purpose": "Minimum height for desktop slide controls and sticky stacking."
+      },
+      {
+        "name": "snap-short-height",
+        "value": "520px",
+        "purpose": "Maximum height at which snapping is disabled."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink pill for the main action of a block.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">View work <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"ds-arrow\"><path d=\"M5 12h14M13 18l6-6M13 6l6 6\"/></svg></a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;height:2.75rem;padding:0 1.25rem;border-radius:999px;font:500 .9375rem/1 'Geist Variable',ui-sans-serif,system-ui,sans-serif;letter-spacing:-.01em;text-decoration:none;border:1px solid transparent;transition:background-color 200ms cubic-bezier(.16,1,.3,1),border-color 200ms cubic-bezier(.16,1,.3,1),transform 120ms cubic-bezier(.16,1,.3,1)}.ds-btn-primary{background:#f7f8f8;color:#08090a}.ds-btn-primary:hover{background:#fff}.ds-btn:active{transform:scale(.97)}.ds-btn:focus-visible{outline:2px solid #9aa9ff;outline-offset:3px}.ds-arrow{transition:transform 220ms cubic-bezier(.16,1,.3,1)}.ds-btn:hover .ds-arrow{transform:translateX(2px)}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Hairline pill for secondary and external actions.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">LinkedIn <svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#a4a8b0\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 7L7 17M8 7h9v9\"/></svg></a>",
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;gap:.5rem;height:2.75rem;padding:0 1.25rem;border-radius:999px;font:500 .9375rem/1 'Geist Variable',ui-sans-serif,system-ui,sans-serif;letter-spacing:-.01em;color:#f7f8f8;text-decoration:none;background:rgb(255 255 255 / .03);border:1px solid rgb(255 255 255 / .12);transition:background-color 200ms cubic-bezier(.16,1,.3,1),border-color 200ms cubic-bezier(.16,1,.3,1),transform 120ms cubic-bezier(.16,1,.3,1)}.ds-btn-ghost:hover{background:rgb(255 255 255 / .07);border-color:rgb(255 255 255 / .18)}.ds-btn-ghost:active{transform:scale(.97)}.ds-btn-ghost:focus-visible{outline:2px solid #9aa9ff;outline-offset:3px}"
+    },
+    {
+      "name": "Nav Pill",
+      "kind": "nav",
+      "refersTo": "nav-pill",
+      "description": "Floating centred nav with a sliding active indicator.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link ds-active\" href=\"#\">Work</a><a class=\"ds-nav-link\" href=\"#\">Process</a><a class=\"ds-nav-link\" href=\"#\">Experience</a></nav>",
+      "css": ".ds-nav{display:inline-flex;padding:4px;border-radius:999px;border:1px solid rgb(255 255 255 / .07);background:rgb(255 255 255 / .025)}.ds-nav-link{display:inline-flex;align-items:center;height:2rem;padding:0 .875rem;border-radius:999px;font:400 .875rem 'Geist Variable',ui-sans-serif,system-ui,sans-serif;color:#a4a8b0;text-decoration:none;transition:color 200ms cubic-bezier(.16,1,.3,1),background-color 380ms cubic-bezier(.16,1,.3,1)}.ds-nav-link:hover{color:#f7f8f8}.ds-nav-link.ds-active{color:#f7f8f8;background:rgb(255 255 255 / .07);box-shadow:inset 0 1px 0 rgb(255 255 255 / .05)}.ds-nav-link:focus-visible{outline:2px solid #9aa9ff;outline-offset:3px}"
+    },
+    {
+      "name": "Deck HUD",
+      "kind": "nav",
+      "description": "Desktop slide counter, current label and previous/next controls.",
+      "html": "<nav class=\"ds-hud\" aria-label=\"Slides\"><span class=\"ds-hud-count\">03<span class=\"ds-hud-total\"> / 07</span></span><span class=\"ds-hud-label\">Bohemi40</span><div class=\"ds-hud-actions\"><button type=\"button\" class=\"ds-hud-btn\" aria-label=\"Previous slide\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 15l6-6 6 6\"></path></svg></button><button type=\"button\" class=\"ds-hud-btn\" aria-label=\"Next slide\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 9l6 6 6-6\"></path></svg></button></div></nav>",
+      "css": ".ds-hud{display:inline-flex;align-items:center;gap:.875rem;padding:.375rem .375rem .375rem 1rem;border:1px solid rgb(255 255 255 / .07);border-radius:999px;background:rgb(15 16 17 / .82);backdrop-filter:blur(12px);box-shadow:0 16px 40px -20px rgb(0 0 0 / .8);color:#f7f8f8}.ds-hud-count{font: .75rem \"Geist Mono Variable\",monospace}.ds-hud-total{color:#7d828a}.ds-hud-label{font:.8125rem \"Geist Variable\",system-ui,sans-serif;color:#a4a8b0}.ds-hud-actions{display:flex;gap:.25rem}.ds-hud-btn{display:grid;place-items:center;width:2rem;height:2rem;border:0;border-radius:999px;color:#a4a8b0;background:transparent;cursor:pointer}.ds-hud-btn:hover{background:rgb(255 255 255 / .07);color:#f7f8f8}.ds-hud-btn:active{transform:scale(.92)}.ds-hud-btn:disabled{opacity:.35;pointer-events:none}.ds-hud-btn:focus-visible{outline:2px solid #9aa9ff;outline-offset:3px}"
+    },
+    {
+      "name": "Project Slide",
+      "kind": "card",
+      "refersTo": "screenshot-frame",
+      "description": "Product name, one contribution, short result and a case disclosure beside the screenshot.",
+      "html": "<article class=\"ds-project\"><div class=\"ds-project-shot\" aria-hidden=\"true\"></div><div><h3 class=\"ds-project-title\">Bohemi40</h3><p class=\"ds-project-meta\">Booking and fleet management for car rental.</p><strong class=\"ds-outcome\">+80%</strong><span class=\"ds-caption\">new customers in the 12 months after launch</span><details class=\"ds-case\"><summary>Read the case</summary><p>Spring Boot and Vue booking platform with fleet visibility.</p></details></div></article>",
+      "css": ".ds-project{display:grid;gap:1.5rem;color:#f7f8f8;font-family:\"Geist Variable\",system-ui,sans-serif}.ds-project-shot{aspect-ratio:2/1;background:#151618;border:1px solid rgb(255 255 255 / .07);border-radius:1rem;box-shadow:0 40px 90px -40px rgb(0 0 0 / .9)}.ds-outcome{display:block;margin-top:1.5rem;color:#9aa9ff;font-size:clamp(3rem,7vw,5.5rem);font-weight:500;line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.ds-caption{display:block;margin-top:.5rem;max-width:32ch;font-size:.9375rem;line-height:1.3}.ds-project-title{margin:0;font-size:clamp(2rem,4vw,3rem);font-weight:500}.ds-project-meta{color:#a4a8b0;font-size:1rem}.ds-case{margin-top:1.5rem;border-top:1px solid rgb(255 255 255 / .07);font-size:.875rem}.ds-case summary{min-height:2.75rem;padding-block:.75rem;box-sizing:border-box;cursor:pointer}.ds-case summary:hover{color:#9aa9ff}.ds-case summary:focus-visible{outline:2px solid #9aa9ff;outline-offset:3px}@media(min-width:1024px){.ds-project{grid-template-columns:5fr 7fr;align-items:center;gap:3rem}.ds-project-shot{order:1;height:min(60vh,32rem);aspect-ratio:auto;border-radius:1.25rem 0 0 1.25rem;border-right:0}}"
+    },
+    {
+      "name": "Ledger Row",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Experience row with a date range, company, role and one contribution.",
+      "html": "<div class=\"ds-row\"><p class=\"ds-period\">Jun 2024 – Oct 2025</p><div><h3>Air Europa <span class=\"ds-role\">· Senior Software Engineer</span></h3><p class=\"ds-summary\">Led the frontend rebuild of a 15-module ERP.</p></div></div>",
+      "css": ".ds-row{display:grid;gap:.25rem;padding:.875rem 0;border-top:1px solid rgb(255 255 255 / .07);font-family:'Geist Variable',system-ui,sans-serif}.ds-period{margin:0;font:400 .75rem/1.6 'Geist Mono Variable',monospace;color:#a4a8b0}.ds-row h3{margin:0;font-size:1rem;font-weight:500;color:#f7f8f8}.ds-role,.ds-summary{font-size:.875rem;font-weight:400;color:#a4a8b0}.ds-summary{margin:.25rem 0 0;line-height:1.625}@media(min-width:640px){.ds-row{grid-template-columns:8.75rem 1fr;column-gap:1.25rem}}"
+    },
+    {
+      "name": "Process Node",
+      "kind": "custom",
+      "refersTo": "process-node",
+      "description": "Mono step ring on the rail; fills accent once reached.",
+      "html": "<div class=\"ds-rail\"><span class=\"ds-node ds-lit\">1</span><span class=\"ds-node ds-lit\">2</span><span class=\"ds-node\">3</span><span class=\"ds-node\">4</span></div>",
+      "css": ".ds-rail{position:relative;display:flex;justify-content:space-between;max-width:28rem;background:linear-gradient(#9aa9ff,#9aa9ff) left center/45% 1px no-repeat,linear-gradient(rgb(255 255 255 / .12),rgb(255 255 255 / .12)) center/100% 1px no-repeat}.ds-node{display:grid;place-items:center;width:1.75rem;height:1.75rem;border-radius:999px;border:1px solid rgb(255 255 255 / .12);background:#08090a;font:400 .75rem 'Geist Mono Variable',ui-monospace,monospace;color:#7d828a;transition:all 300ms cubic-bezier(.16,1,.3,1)}.ds-node.ds-lit{background:#9aa9ff;border-color:#9aa9ff;color:#08090a}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Shipping Ledger",
+    "overview": "**Creative North Star: \"The Shipping Ledger\"**\n\nA dark, precise engineer portfolio played straight and finished hard. The category standard (Linear, rauno.me, emilkowal.ski) is the commitment; distinction comes from finish, not from novelty. Every section is a line in a ledger of shipped work: outcome first, source attached, stack in small type underneath.\n\nThe ground is near-black and quiet. Surfaces are lifted by 1px white-alpha hairlines and a faint inner top highlight rather than shadows. A single cool periwinkle accent marks outcomes, live status and focus, and nothing else. Light enters once, as a soft overhead beam behind the hero portrait, and returns faintly under the closing contact.\n\nThe build refuses template noise: no eyebrow labels or section numbers, no grain overlay, no magnetic or shimmer gimmicks, no big-number hero row, no neon edges.",
+    "keyCharacteristics": [
+      "Near-black ground, hairline-lifted surfaces, no structural shadows.",
+      "One accent, reserved for outcomes, live status, the process rail and focus.",
+      "Geist for everything; Geist Mono only for dates, figures, email and step numbers.",
+      "Pill controls 36 to 44px tall; panels at 20px radius with inner screenshot frames.",
+      "Motion is one focal entrance, one quiet reveal, and short choreographies that play once when a slide is shown (process rail, About paragraph)."
+    ],
+    "rules": [
+      {
+        "name": "The One Accent Rule",
+        "body": "Periwinkle appears only where something was achieved, is live, or has focus. If a periwinkle element is neither an outcome, a status nor a focus state, it is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Hairline Rule",
+        "body": "Depth comes from 1px white-alpha borders and surface steps, never from a darker drop shadow under a card.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "No uppercase tracked labels anywhere. Hierarchy comes from size, weight and ink step.",
+        "section": "typography"
+      },
+      {
+        "name": "The Mono Means Measured Rule",
+        "body": "Mono is for things that are counted or dated. Prose is never mono.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Beam Rule",
+        "body": "Light is a soft radial periwinkle beam from overhead at the hero and a fainter one rising under the contact. No glows on edges, buttons or cards.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** lift surfaces with a 1px rgb(255 255 255 / 0.07) border and an inset top highlight, not a drop shadow.",
+      "**Do** reserve #9aa9ff for outcomes, live status, the process rail and focus.",
+      "**Do** set numbers, dates, years and the email in Geist Mono with tabular numerals.",
+      "**Do** keep every project result with its product and identify estimates in the caption.",
+      "**Do** keep controls as full pills between 2.25rem and 2.75rem tall, pressing to scale 0.97.",
+      "**Do** join stacks, skills and areas as middot text in Small Ink 3.",
+      "**Do** use the `cubic-bezier(0.16, 1, 0.3, 1)` ease-out for every UI transition, and gate pre-animation states behind `html.motion` so no-JS and reduced-motion visitors see final content."
+    ],
+    "donts": [
+      "**Don't** add eyebrow labels, kickers or section numbers above headings.",
+      "**Don't** add grain or noise overlays, neon edge glows, magnetic buttons or shimmer effects.",
+      "**Don't** use the accent on headings, body copy or decorative fills.",
+      "**Don't** render lists of technologies as tag pills or badge clouds.",
+      "**Don't** repeat project numbers on the hero.",
+      "**Don't** run continuous loops beyond the live-dot ring, and stop it when offscreen.",
+      "**Don't** introduce a light theme or a second accent hue."
+    ]
+  }
+}
