@@ -1,7 +1,6 @@
 ---
 import { getProcessSteps } from "../../data/process";
-import SectionLabel from "../atoms/SectionLabel.astro";
-import AnimatedHeading from "../atoms/AnimatedHeading.astro";
+import SectionHeading from "../molecules/SectionHeading.astro";
 import { getLangFromUrl, useTranslations } from "../../i18n/ui";
 
 const lang = getLangFromUrl(Astro.url);
@@ -9,44 +8,19 @@ const t = useTranslations(lang);
 const steps = getProcessSteps(lang);
 ---
 
-<section
-  id="process"
-  class="relative overflow-hidden bg-surface/40 py-[clamp(4.5rem,10vw,7.5rem)]"
-  data-section-bg="soft"
->
-  <div class="container-page relative flex flex-col gap-12 md:gap-14">
-    <header class="flex max-w-2xl flex-col gap-4" data-reveal>
-      <SectionLabel index="02">{t("section.process.label")}</SectionLabel>
-      <AnimatedHeading
-        as="h2"
-        text={t("section.process.title")}
-        class="font-display text-headline text-balance text-ink"
-      />
-      <p class="max-w-lg text-base leading-relaxed text-ink-soft md:text-lg">
-        {t("section.process.description")}
-      </p>
-    </header>
+<section id="process" class="slide border-t border-line" data-slide data-spy="#process" data-slide-label={t("nav.process")} aria-labelledby="process-title">
+  <div class="container-page flex flex-col gap-12 md:gap-20">
+    <SectionHeading layout="stacked" id="process-title" title={t("section.process.title")} description={t("section.process.description")} />
 
-    <ol class="grid gap-10 md:grid-cols-2 md:gap-x-8 md:gap-y-12 lg:grid-cols-4 lg:gap-x-6">
+    <ol data-process class="process relative grid gap-10 md:grid-cols-4 md:gap-6">
+      <span class="rail" aria-hidden="true"><span class="rail-fill"></span></span>
       {
-        steps.map((step, index) => (
-          <li
-            class="group grid grid-cols-[2.5rem_1fr] gap-x-4 md:grid-cols-1 md:gap-y-5"
-            data-reveal
-          >
-            <div class="flex md:mb-1">
-              <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-accent-soft font-display text-xs font-semibold tabular-nums text-accent transition-colors duration-300 group-hover:bg-accent group-hover:text-white">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-            </div>
-
-            <div class="flex min-w-0 flex-col gap-2.5 pt-1.5 md:pt-0">
-              <h3 class="font-display text-[1.0625rem] leading-snug text-ink md:text-lg">
-                {step.title}
-              </h3>
-              <p class="text-sm leading-relaxed text-ink-soft">
-                {step.detail}
-              </p>
+        steps.map((step, i) => (
+          <li data-step class="step relative grid content-start grid-cols-[1.75rem_1fr] gap-x-4 md:grid-cols-1 md:gap-y-6">
+            <span class="node num" aria-hidden="true">{i + 1}</span>
+            <div class="flex flex-col gap-2.5">
+              <h3 class="text-[1.0625rem] font-medium leading-snug tracking-[-0.02em] text-ink">{step.title}</h3>
+              <p class="text-[0.9375rem] leading-relaxed text-ink-2">{step.detail}</p>
             </div>
           </li>
         ))
@@ -54,3 +28,82 @@ const steps = getProcessSteps(lang);
     </ol>
   </div>
 </section>
+
+<style>
+  .process {
+    --progress: 0;
+  }
+
+  /* Vertical rail on mobile, horizontal on desktop */
+  .rail {
+    position: absolute;
+    left: calc(0.875rem - 0.5px);
+    top: 0.875rem;
+    bottom: 0.875rem;
+    width: 1px;
+    background: var(--color-line-strong);
+  }
+
+  .rail-fill {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, var(--color-accent), var(--color-accent-strong));
+    transform-origin: top;
+    transform: scaleY(var(--progress));
+    transition: transform 1500ms var(--ease-in-out);
+  }
+
+  @media (min-width: 768px) {
+    .rail {
+      left: 0.875rem;
+      right: calc(25% - 0.875rem);
+      top: calc(0.875rem - 0.5px);
+      bottom: auto;
+      width: auto;
+      height: 1px;
+    }
+
+    .rail-fill {
+      background: linear-gradient(to right, var(--color-accent), var(--color-accent-strong));
+      transform-origin: left;
+      transform: scaleX(var(--progress));
+    }
+  }
+
+  .node {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-line-strong);
+    background: var(--color-bg);
+    font-size: 0.75rem;
+    color: var(--color-ink-3);
+    transition:
+      color 300ms var(--ease-out),
+      border-color 300ms var(--ease-out),
+      background-color 300ms var(--ease-out);
+  }
+
+  .step h3,
+  .step p {
+    transition: color 400ms var(--ease-out);
+  }
+
+  .process[data-armed] .step:not([data-lit]) h3 {
+    color: var(--color-ink-2);
+  }
+
+  .process[data-armed] .step:not([data-lit]) p {
+    color: var(--color-ink-3);
+  }
+
+  .step[data-lit] .node {
+    color: var(--color-bg);
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+  }
+</style>

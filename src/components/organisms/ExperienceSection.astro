@@ -1,25 +1,53 @@
 ---
 import { getExperience } from "../../data/experience";
-import SectionHeader from "../molecules/SectionHeader.astro";
+import { getSkillGroups } from "../../data/skills";
 import ExperienceItem from "../molecules/ExperienceItem.astro";
 import { getLangFromUrl, useTranslations } from "../../i18n/ui";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
-const experience = getExperience(lang);
+const items = getExperience(lang);
+const groups = getSkillGroups(lang);
 ---
 
-<section id="experience" class="section-pad bg-surface/40" data-section-bg="soft">
-  <div class="container-page flex flex-col gap-14">
-    <SectionHeader
-      index="03"
-      label={t("section.experience.label")}
-      title={t("section.experience.title")}
-      description={t("section.experience.description")}
-    />
-
-    <ol class="flex flex-col">
-      {experience.map((item) => <ExperienceItem item={item} />)}
+{/* One slide: the ledger of roles beside the stack behind them. */}
+<section
+  id="experience"
+  class="slide border-t border-line"
+  data-slide
+  data-spy="#experience"
+  data-slide-label={t("nav.experience")}
+  aria-labelledby="experience-title"
+>
+  <div class="container-page grid gap-x-12 gap-y-6 lg:grid-cols-12">
+    <header class="flex flex-col gap-3 lg:col-span-7 lg:gap-2" data-reveal>
+      <h2 id="experience-title" class="font-display text-headline font-medium text-ink lg:text-[2.5rem]">{t("section.experience.title")}</h2>
+      <p class="max-w-xl text-[1.0625rem] leading-relaxed text-ink-2 lg:text-[0.9375rem]">{t("section.experience.description")}</p>
+    </header>
+    <ol class="order-2 border-b border-line lg:order-3 lg:col-span-7">
+      {items.map((item) => <ExperienceItem item={item} />)}
     </ol>
+
+    <header id="stack" class="order-3 mt-10 flex flex-col gap-3 lg:order-2 lg:col-span-5 lg:mt-0 lg:self-end" data-reveal>
+      <h2 id="stack-title" class="text-title font-medium text-ink">{t("section.stack.title")}</h2>
+      <p class="max-w-md text-[0.9375rem] leading-relaxed text-ink-2">{t("section.stack.description")}</p>
+    </header>
+    <dl class="order-4 border-b border-line lg:col-span-5" aria-labelledby="stack-title">
+      {
+        groups.map((group) => (
+          <div class="grid gap-0.5 border-t border-line py-3 lg:py-2.5" data-reveal>
+            <dt class="text-[0.875rem] font-medium text-ink">
+              {group.area}
+              <span class="font-normal text-ink-3"> · {group.caption}</span>
+            </dt>
+            <dd>
+              <ul class="dot-list text-[0.8125rem] leading-relaxed text-ink-2">
+                {group.skills.map((skill) => <li>{skill}</li>)}
+              </ul>
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
   </div>
 </section>
