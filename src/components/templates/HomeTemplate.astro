@@ -2,8 +2,8 @@
 import Header from "../organisms/Header.astro";
 import HeroSection from "../organisms/HeroSection.astro";
 import SelectedWorkSection from "../organisms/SelectedWorkSection.astro";
-import ProcessSection from "../organisms/ProcessSection.astro";
 import ExperienceSection from "../organisms/ExperienceSection.astro";
+import ProcessSection from "../organisms/ProcessSection.astro";
 import AboutSection from "../organisms/AboutSection.astro";
 import ContactSection from "../organisms/ContactSection.astro";
 import Footer from "../organisms/Footer.astro";
@@ -18,8 +18,8 @@ const t = useTranslations(lang);
 <main id="main" class="deck" data-deck>
   <HeroSection />
   <SelectedWorkSection />
-  <ProcessSection />
   <ExperienceSection />
+  <ProcessSection />
   <section id="about" class="slide closing border-t border-line" data-slide data-spy="#about" data-slide-label={t("nav.about")}>
     <div class="closing-beam" aria-hidden="true"></div>
     <div class="container-page relative flex flex-col gap-14 lg:gap-16">

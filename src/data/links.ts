@@ -1,5 +1,7 @@
 import { getSite } from "./site";
 
+export const cvPath = "/Sergi_Rivero_CV.pdf";
+
 export type IconName =
   | "github"
   | "linkedin"

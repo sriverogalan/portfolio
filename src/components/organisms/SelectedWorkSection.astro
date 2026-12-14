@@ -11,11 +11,9 @@ const workTitle = t("section.selectedWork.title");
 
 {/* Phones: the projects are one slide you swipe sideways. Large screens: one slide each in the deck. */}
 <section id="work" class="work-deck slide" data-work aria-labelledby="work-title">
-  <header class="container-page mb-8 flex items-end justify-between gap-6 lg:hidden">
-    <div class="flex flex-col gap-3">
-      <h2 id="work-title" class="font-display text-headline font-medium text-ink">{workTitle}</h2>
-      <p class="max-w-md text-[0.9375rem] leading-relaxed text-ink-2">{t("section.selectedWork.description")}</p>
-    </div>
+  <header class="container-page mb-5 lg:sr-only">
+    <h2 id="work-title" class="font-display text-headline font-medium text-ink">{workTitle}</h2>
+    <p class="mt-2 text-sm text-ink-2 lg:hidden">{t("section.selectedWork.swipe")}</p>
   </header>
 
   <div class="work-track" data-work-track>
@@ -26,21 +24,20 @@ const workTitle = t("section.selectedWork.title");
           class="slide work-slide"
           data-slide
           data-spy="#work"
-          data-slide-label={workTitle}
-          data-slide-sub={project.title}
+          data-slide-label={project.title}
         >
           <div class="container-page w-full">
-            <ProjectSlide project={project} reverse={i % 2 === 1} />
+            <ProjectSlide project={project} reverse={i % 2 === 1} index={i + 1} total={featuredProjects.length} />
             {
               i === featuredProjects.length - 1 && otherProjects.length > 0 && (
-                <div class="also mt-8 hidden border-t border-line pt-5 lg:grid lg:grid-cols-12 lg:gap-12" data-reveal>
-                  <h3 class="text-[0.9375rem] font-medium text-ink lg:col-span-3">{t("section.selectedWork.alsoBuilding")}</h3>
-                  <ul class="grid gap-6 lg:col-span-9 lg:grid-cols-3">
+                <div class="mt-8 border-t border-line pt-5">
+                  <h3 class="text-sm font-medium text-ink-2">{t("section.selectedWork.alsoBuilding")}</h3>
+                  <ul class="mt-4 grid gap-4 text-sm sm:grid-cols-3">
                     {otherProjects.map((p) => (
-                      <li class="flex flex-col gap-1">
-                        <span class="text-[0.9375rem] text-ink">{p.title}</span>
-                        <span class="text-[0.8125rem] leading-snug text-ink-2">{p.shortDescription}</span>
-                        {p.impact && <span class="text-[0.8125rem] text-accent">{p.impact}</span>}
+                      <li class="border-l border-line pl-4">
+                        <p class="font-medium text-ink">{p.title}</p>
+                        {p.impact && <p class="mt-1 text-ink-2">{p.impact}</p>}
+                        <p class="mt-1 text-ink-3">{[p.company, p.year].filter(Boolean).join(" · ")}</p>
                       </li>
                     ))}
                   </ul>
@@ -58,28 +55,6 @@ const workTitle = t("section.selectedWork.title");
   </div>
 </section>
 
-{
-  otherProjects.length > 0 && (
-    <section id="also-building" class="slide border-t border-line lg:hidden" data-slide data-spy="#work" data-slide-label={t("section.selectedWork.alsoBuilding")}>
-      <div class="container-page flex flex-col gap-6">
-        <h3 class="font-display text-headline font-medium text-ink">{t("section.selectedWork.alsoBuilding")}</h3>
-        <p class="max-w-sm text-[0.9375rem] leading-relaxed text-ink-2">{t("section.selectedWork.alsoBuildingDesc")}</p>
-        <ul>
-          {otherProjects.map((project) => (
-            <li class="flex flex-col gap-1.5 border-t border-line py-5 last:border-b">
-              <h4 class="text-base font-medium tracking-[-0.015em] text-ink">{project.title}</h4>
-              <p class="text-[0.9375rem] leading-relaxed text-ink-2">{project.shortDescription}</p>
-              <p class="text-[0.8125rem] text-ink-3">
-                {project.technologies.join(" · ")}
-                {project.impact && <span class="text-accent"> · {project.impact}</span>}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  )
-}
 
 <style>
   /* Phones and tablets: a sideways swipe through the projects */
@@ -102,6 +77,7 @@ const workTitle = t("section.selectedWork.title");
     .work-slide {
       flex: 0 0 calc(100% - 2rem);
       min-height: 0 !important;
+      justify-content: flex-start;
       padding: 1.25rem 0 !important;
       scroll-snap-align: start !important;
       border: 1px solid var(--color-line);
