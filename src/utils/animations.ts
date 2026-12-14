@@ -2,7 +2,6 @@
  * Motion and interface behaviour for the portfolio.
  *
  * Motion grammar:
- * - One focal entrance: the hero headline resolves word by word from blur.
  * - One quiet reveal for section heads and work frames, played once.
  * - Scroll-linked progress only where scroll carries meaning
  *   (the method rail, the about paragraph being read).
@@ -43,21 +42,6 @@ function initReveals(): void {
   );
 
   targets.forEach((el) => observer.observe(el));
-}
-
-/* ------------------------------------------------------------------- hero */
-
-function initHero(): void {
-  const hero = document.querySelector<HTMLElement>("[data-hero]");
-  if (!hero) return;
-  const play = () => requestAnimationFrame(() => hero.classList.add("is-played"));
-  // Wait for the display face so words do not resolve in a fallback font.
-  const fonts = (document as Document & { fonts?: FontFaceSet }).fonts;
-  if (fonts?.ready) {
-    Promise.race([fonts.ready, new Promise((r) => setTimeout(r, 600))]).then(play);
-  } else {
-    play();
-  }
 }
 
 /* ------------------------------------------------- scroll-linked progress */
@@ -214,7 +198,6 @@ function initDeck(): void {
   let slides: HTMLElement[] = [];
   let tops: number[] = [];
   let heights: number[] = [];
-  let marks: HTMLElement[] = [];
   let deckOn = false;
   let current = -1;
 
@@ -255,21 +238,6 @@ function initDeck(): void {
       slides.forEach((el) => {
         el.style.removeProperty("--stick");
         el.style.removeProperty("--cover");
-      });
-    }
-
-    // Snap marks: sticky boxes make poor snap targets, so snapping uses plain markers.
-    marks.forEach((m) => m.remove());
-    marks = [];
-    if (deckOn) {
-      const mainTop = main.getBoundingClientRect().top + window.scrollY;
-      tops.forEach((top) => {
-        const m = document.createElement("span");
-        m.className = "snap-mark";
-        m.setAttribute("aria-hidden", "true");
-        m.style.top = `${top - mainTop}px`;
-        main.appendChild(m);
-        marks.push(m);
       });
     }
 
@@ -320,13 +288,69 @@ function initDeck(): void {
     if (hud && footer) hud.toggleAttribute("data-away", footer.getBoundingClientRect().top < vh - 40);
   };
 
+  // The deck glides with a critically damped spring that chases its target.
+  // A new target mid-glide keeps the current speed, so moves chain without
+  // stopping, restarting or overshooting. Native smooth scrolling can't retarget.
+  const OMEGA = 11; // stiffness: about 0.45s to settle
+  let glideRaf = 0;
+  let gliding = false;
+  let glideTarget = 0;
+  let glidePos = 0;
+  let glideVel = 0;
+  let glideLast = 0;
+  const stopGlide = () => {
+    cancelAnimationFrame(glideRaf);
+    gliding = false;
+    glideVel = 0;
+  };
+  const tick = (now: number) => {
+    let dt = Math.min(0.05, (now - glideLast) / 1000);
+    glideLast = now;
+    // Small fixed steps keep the spring stable at any frame rate.
+    while (dt > 0) {
+      const h = Math.min(dt, 1 / 240);
+      const acc = -OMEGA * OMEGA * (glidePos - glideTarget) - 2 * OMEGA * glideVel;
+      glideVel += acc * h;
+      glidePos += glideVel * h;
+      dt -= h;
+    }
+    if (Math.abs(glidePos - glideTarget) < 3 && Math.abs(glideVel) < 60) {
+      window.scrollTo({ top: glideTarget, behavior: "instant" });
+      stopGlide();
+      return;
+    }
+    window.scrollTo({ top: glidePos, behavior: "instant" });
+    glideRaf = requestAnimationFrame(tick);
+  };
+  const glideTo = (target: number) => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    glideTarget = Math.max(0, Math.min(max, target));
+    if (reduceMotion()) {
+      stopGlide();
+      window.scrollTo({ top: glideTarget, behavior: "instant" });
+      return;
+    }
+    if (gliding) return; // already running: it simply chases the new target
+    glidePos = window.scrollY;
+    glideVel = 0;
+    if (Math.abs(glideTarget - glidePos) < 1) return;
+    gliding = true;
+    glideLast = performance.now();
+    glideRaf = requestAnimationFrame(tick);
+  };
+  window.addEventListener("pointerdown", stopGlide, { passive: true });
+  window.addEventListener("touchstart", stopGlide, { passive: true });
+
   const goTo = (i: number) => {
     const idx = Math.max(0, Math.min(slides.length - 1, i));
-    window.scrollTo({ top: tops[idx], behavior: reduceMotion() ? "auto" : "smooth" });
+    glideTo(tops[idx]);
   };
 
+  // Where the deck is, or where it is already heading, so quick repeats chain.
+  const here = () => (gliding ? glideTarget : window.scrollY);
+
   const step = (dir: 1 | -1) => {
-    const y = window.scrollY;
+    const y = here();
     const vh = window.innerHeight;
     const i = indexAt(y);
     const top = tops[i];
@@ -342,8 +366,110 @@ function initDeck(): void {
     return true;
   };
 
-  prevBtn?.addEventListener("click", () => goTo(current - 1));
-  nextBtn?.addEventListener("click", () => goTo(current + 1));
+  // Resting ranges: each slide from its top until its end meets the bottom
+  // of the screen (tall slides read freely), plus the page end (footer).
+  const restRanges = (): [number, number][] => {
+    const vh = window.innerHeight;
+    const max = document.documentElement.scrollHeight - vh;
+    const rests: [number, number][] = slides.map((_, i) => [tops[i], Math.min(max, tops[i] + Math.max(0, heights[i] - vh))]);
+    rests.push([max, max]);
+    return rests;
+  };
+
+  /** Where one move in `dir` from `y` lands, or null when the page may scroll freely. */
+  const nextStop = (y: number, dir: 1 | -1): number | null => {
+    const rests = restRanges();
+    for (let i = 0; i < rests.length; i++) {
+      const [a, b] = rests[i];
+      if (y >= a - 2 && y <= b + 2) {
+        // Inside a tall slide with room left: let it scroll naturally.
+        if (dir === 1 && y < b - 2) return null;
+        if (dir === -1 && y > a + 2) return null;
+        const n = rests[i + dir];
+        return n ? (dir === 1 ? n[0] : n[1]) : null;
+      }
+      const next = rests[i + 1];
+      if (next && y > b && y < next[0]) return dir === 1 ? next[0] : b;
+    }
+    return null;
+  };
+
+  // Wheel and trackpad: one gesture moves one slide, straight away. Trackpad
+  // inertia keeps sending wheel events after the move starts; those are
+  // swallowed until a new gesture begins (a pause, or a fresh, stronger swipe).
+  // A new gesture mid-glide retargets it from where it is heading.
+  let locked = false;
+  let lastWheel = 0;
+  let peakAbs = 0;
+  let troughAbs = 0;
+  let intent = 0;
+  const INTENT_PX = 12;
+  window.addEventListener(
+    "wheel",
+    (e) => {
+      if (!deckOn || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      const now = performance.now();
+      const abs = Math.abs(e.deltaY);
+      const quiet = now - lastWheel > 120;
+      // A fresh swipe during inertia: the deltas had faded well below their
+      // peak, then climb clearly back up from that low point.
+      const freshSwipe = abs > 12 && troughAbs < peakAbs * 0.5 && abs > troughAbs * 2.5;
+      if (quiet) intent = 0;
+      lastWheel = now;
+      if (quiet || freshSwipe || abs > peakAbs) {
+        peakAbs = abs;
+        troughAbs = abs;
+      } else {
+        troughAbs = Math.min(troughAbs, abs);
+      }
+      if (locked && (quiet || freshSwipe)) locked = false;
+      e.preventDefault();
+      if (locked) return;
+
+      const dir: 1 | -1 = e.deltaY > 0 ? 1 : -1;
+      const base = here();
+      const stop = nextStop(base, dir);
+      if (stop === null) {
+        // Inside a tall slide: scroll smoothly, but never past its end.
+        const room = restRanges().find(([a, b]) => base >= a - 2 && base <= b + 2);
+        if (room) glideTo(Math.max(room[0], Math.min(room[1], base + e.deltaY)));
+        return;
+      }
+      // A brush of the trackpad is not a request to move on.
+      intent = Math.sign(intent) === dir ? intent + e.deltaY : e.deltaY;
+      if (Math.abs(intent) < INTENT_PX) return;
+      intent = 0;
+      locked = true;
+      glideTo(stop);
+    },
+    { passive: false },
+  );
+
+  // Scrollbar drags and touch: if a scroll stops between two slides, finish it
+  // towards wherever it was heading.
+  let settledY = window.scrollY;
+  let settleTimer = 0;
+  const settle = () => {
+    if (!deckOn || gliding || !slides.length) return;
+    const y = window.scrollY;
+    const dir: 1 | -1 = y >= settledY ? 1 : -1;
+    settledY = y;
+    const rests = restRanges();
+    if (rests.some(([a, b]) => y >= a - 2 && y <= b + 2)) return;
+    const stop = nextStop(y, dir);
+    if (stop !== null) glideTo(stop);
+  };
+  window.addEventListener(
+    "scroll",
+    () => {
+      window.clearTimeout(settleTimer);
+      settleTimer = window.setTimeout(settle, 140);
+    },
+    { passive: true },
+  );
+
+  prevBtn?.addEventListener("click", () => goTo(indexAt(here()) - 1));
+  nextBtn?.addEventListener("click", () => goTo(indexAt(here()) + 1));
 
   document.addEventListener("keydown", (e) => {
     if (!deckOn || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
@@ -485,7 +611,6 @@ export function initSite(): void {
   initReadAlong();
 
   if (document.documentElement.classList.contains("motion")) {
-    initHero();
     initReveals();
   }
 
