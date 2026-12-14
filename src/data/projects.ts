@@ -16,6 +16,7 @@ export type Project = {
   shortDescription: string;
   /** Optional longer detail. */
   description?: string;
+  contribution?: string;
   /** Mini case study beats for featured work. */
   caseStudy?: ProjectCaseStudy;
   role: string;
@@ -36,7 +37,8 @@ export type Project = {
 
 const en: Project[] = [
   {
-    title: "Würth | PPE Platform",
+    title: "Würth Gestión de EPIs",
+    contribution: "I co-designed the Java backend for an app that tracks PPE deliveries.",
     slug: "wurth-ppe",
     shortDescription:
       "PPE management product built from zero to MVP, replacing a fully manual warehouse-to-field process.",
@@ -46,14 +48,14 @@ const en: Project[] = [
       problem:
         "Moving PPE from warehouse to field was fully manual: paper, delays and no reliable delivery traceability.",
       approach:
-        "Took it from zero to MVP with DDD and hexagonal Spring Boot, Vue and Capacitor mobile, digital signatures, live traceability and Excel bulk imports.",
-      outcome: "60% higher operational efficiency and 40% faster delivery for the product team.",
+        "We used DDD and hexagonal architecture to keep PPE delivery rules separate from integrations such as Excel bulk imports. The Vue and Capacitor app added digital signatures and live delivery tracking.",
+      outcome: "Our analysis estimated a 60% gain in operational efficiency.",
     },
     role: "Senior Software Engineer",
     year: "2025",
     company: "Next Digital",
     technologies: ["Java 21", "Spring Boot", "DDD", "Vue", "Capacitor"],
-    impact: "+60% ops efficiency, +40% delivery speed",
+    impact: "+60% operational efficiency (estimate)",
     links: [
       { label: "App Store", url: "https://apps.apple.com/es/app/gesti%C3%B3n-de-epis/id6759715115" },
       { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.wurth.gestionepis&hl=es_419" },
@@ -67,7 +69,7 @@ const en: Project[] = [
   {
     title: "Bohemi40",
     slug: "bohemi40",
-    shortDescription: "Rent-a-car booking and fleet platform that grew the customer base by 80%.",
+    shortDescription: "Booking and fleet management platform for a car rental company.",
     caseStudy: {
       problem:
         "Bookings and fleet ops lived in fragmented tools, which meant slow responses and lost demand in peak season.",
@@ -79,7 +81,7 @@ const en: Project[] = [
     year: "2023",
     company: "SolveWe",
     technologies: ["Java", "Spring Boot", "Vue", "MySQL", "Docker"],
-    impact: "+80% new customers in 12 months",
+    impact: "+80% new customers in the 12 months after launch",
     links: [{ label: "bohemi40rentacar.com", url: "https://www.bohemi40rentacar.com" }],
     image: "/assets/work/bohemi40.png",
     imageWidth: 1024,
@@ -91,7 +93,7 @@ const en: Project[] = [
     title: "Better Screenshoot",
     slug: "better-screenshoot",
     shortDescription:
-      "Native macOS screenshot app with annotation editor, capture history and global shortcuts.",
+      "I built a macOS app to capture, annotate and share screenshots.",
     description:
       "Indie product built end to end with Tauri 2 and a Rust capture engine. Lives in the menu bar, annotates on capture, and ships via Homebrew plus a Raycast extension.",
     caseStudy: {
@@ -156,7 +158,8 @@ const en: Project[] = [
 
 const es: Project[] = [
   {
-    title: "Würth | Plataforma EPIs",
+    title: "Würth Gestión de EPIs",
+    contribution: "Codiseñé en Java el backend de la app que registra las entregas de EPIs.",
     slug: "wurth-ppe",
     shortDescription:
       "Producto de gestión de EPIs de cero a MVP, sustituyendo un proceso manual de almacén a campo.",
@@ -166,15 +169,15 @@ const es: Project[] = [
       problem:
         "El flujo de EPIs del almacén al campo era 100% manual: papel, retrasos y sin trazabilidad fiable de entregas.",
       approach:
-        "De cero a MVP con Spring Boot DDD y hexagonal, móvil Vue y Capacitor, firmas digitales, trazabilidad en vivo e importaciones Excel.",
+        "Usamos DDD y arquitectura hexagonal para separar las reglas de entrega de EPIs de integraciones como la importación masiva desde Excel. La app móvil en Vue y Capacitor incorporó firma digital y trazabilidad de entregas en tiempo real.",
       outcome:
-        "60% más eficiencia operativa y 40% más velocidad de entrega para el equipo de producto.",
+        "Nuestro análisis estimó una mejora del 60 % en la eficiencia operativa.",
     },
     role: "Ingeniero de software senior",
     year: "2025",
     company: "Next Digital",
     technologies: ["Java 21", "Spring Boot", "DDD", "Vue", "Capacitor"],
-    impact: "+60% eficiencia operativa, +40% velocidad de entrega",
+    impact: "+60% de eficiencia operativa (estimación)",
     links: [
       { label: "App Store", url: "https://apps.apple.com/es/app/gesti%C3%B3n-de-epis/id6759715115" },
       { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.wurth.gestionepis&hl=es_419" },
@@ -189,7 +192,7 @@ const es: Project[] = [
     title: "Bohemi40",
     slug: "bohemi40",
     shortDescription:
-      "Plataforma de reservas y flota para alquiler de coches que aumentó la base de clientes un 80%.",
+      "Plataforma de reservas y gestión de flota para una empresa de alquiler de coches.",
     caseStudy: {
       problem:
         "Reservas y flota vivían en herramientas fragmentadas, con respuestas lentas y demanda perdida en temporada alta.",
@@ -201,7 +204,7 @@ const es: Project[] = [
     year: "2023",
     company: "SolveWe",
     technologies: ["Java", "Spring Boot", "Vue", "MySQL", "Docker"],
-    impact: "+80% nuevos clientes en 12 meses",
+    impact: "+80% de clientes nuevos en los 12 meses posteriores al lanzamiento",
     links: [{ label: "bohemi40rentacar.com", url: "https://www.bohemi40rentacar.com" }],
     image: "/assets/work/bohemi40.png",
     imageWidth: 1024,
@@ -213,7 +216,7 @@ const es: Project[] = [
     title: "Better Screenshoot",
     slug: "better-screenshoot",
     shortDescription:
-      "App nativa de macOS para capturas de pantalla, con editor de anotaciones, historial y atajos globales.",
+      "Creé una app para capturar, anotar y compartir imágenes en macOS.",
     description:
       "Producto indie construido de principio a fin con Tauri 2 y un motor de captura en Rust. Vive en la barra de menú, anota al capturar y se distribuye por Homebrew y una extensión de Raycast.",
     caseStudy: {

@@ -11,14 +11,11 @@ const linkedIn = getSocialLinks(lang).find((l) => l.icon === "linkedin");
 ---
 
 <div id="contact" class="contact relative" aria-labelledby="contact-title" role="region">
-  <div class="relative grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
+  <div class="relative grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
     <div class="lg:col-span-6">
-    <h2 id="contact-title" class="font-display text-headline font-medium text-ink" data-reveal>
-      {t("section.contact.title")}
-    </h2>
-    <p class="mt-4 max-w-lg text-[1.0625rem] leading-relaxed text-ink-2" data-reveal>
-      {t("section.contact.description")}
-    </p>
+      <h2 id="contact-title" class="font-display text-headline font-medium text-ink" data-reveal>
+        {t("section.contact.title")}
+      </h2>
     </div>
 
     <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:col-span-6 lg:justify-end" data-reveal>
@@ -47,10 +44,6 @@ const linkedIn = getSocialLinks(lang).find((l) => l.icon === "linkedin");
           </a>
         )
       }
-      <a href="/Sergi_Rivero_CV.pdf" download class="btn btn-ghost">
-        {t("contact.cv")}
-        <Icon name="download" size={15} class="text-ink-2" />
-      </a>
     </div>
   </div>
 </div>

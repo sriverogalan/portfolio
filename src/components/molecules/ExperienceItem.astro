@@ -1,38 +1,20 @@
 ---
 import type { Experience } from "../../data/experience";
-import { getLangFromUrl, useTranslations } from "../../i18n/ui";
 
 interface Props {
   item: Experience;
 }
 
 const { item } = Astro.props;
-const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
 ---
 
-<li class="grid gap-2 border-t border-line py-5 sm:grid-cols-[9.5rem_1fr] sm:gap-5 lg:py-3" data-reveal>
-  <div class="flex flex-row flex-wrap items-baseline gap-x-3 gap-y-0.5 sm:flex-col">
-    <p class="num whitespace-nowrap text-[0.75rem] text-ink-2">{item.period}</p>
-    {item.location && <p class="text-[0.8125rem] text-ink-3">{item.location}</p>}
-  </div>
-
-  <div class="flex flex-col gap-1.5 lg:gap-1">
-    <h3 class="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-[1.0625rem] font-medium tracking-[-0.02em] text-ink">
+<li class="grid gap-1 border-t border-line py-3.5 sm:grid-cols-[8.75rem_1fr] sm:gap-x-5 lg:py-3" data-reveal>
+  <p class="num whitespace-nowrap text-xs text-ink-2 sm:pt-1">{item.period}</p>
+  <div>
+    <h3 class="font-medium text-ink">
       {item.company}
-      <span class="text-[0.9375rem] font-normal tracking-normal text-ink-2">· {item.role}</span>
-      {
-        item.current && (
-          <span class="inline-flex items-center gap-1.5 self-center rounded-full border border-line px-2 py-0.5 text-xs font-normal tracking-normal text-ink-2">
-            <span class="size-1.5 rounded-full bg-accent" aria-hidden="true" />
-            {t("experience.current")}
-          </span>
-        )
-      }
+      <span class="text-sm font-normal text-ink-2"> · {item.role}</span>
     </h3>
-    <p class="max-w-[42rem] text-[0.9375rem] leading-relaxed text-ink-2 lg:text-[0.875rem] lg:leading-snug">{item.summary}</p>
-    <ul class="dot-list text-[0.8125rem] leading-relaxed text-ink-3">
-      {item.areas.map((area) => <li>{area}</li>)}
-    </ul>
+    <p class="mt-1 text-sm leading-relaxed text-ink-2">{item.summary}</p>
   </div>
 </li>
