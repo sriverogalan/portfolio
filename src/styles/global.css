@@ -241,24 +241,20 @@ main [id].slide {
    Each slide sticks while the next one slides over it; the covered slide
    sinks back, rounds its corners and dims. --cover (0..1) is set per frame
    by the deck controller; --stick lets slides taller than the screen read
-   to their end before they stick. Snapping uses plain markers because
-   sticky boxes make unreliable snap targets. */
+   to their end before they stick. Wheel, keys and the HUD glide a whole
+   slide at a time; the deck controller owns the motion, so CSS snapping is off. */
 
 main.deck {
   position: relative;
 }
 
-.snap-mark {
-  position: absolute;
-  left: 0;
-  width: 1px;
-  height: 1px;
-  pointer-events: none;
-  scroll-snap-align: start;
-}
-
 html[data-deck-on] [data-slide] {
   scroll-snap-align: none;
+}
+
+/* Large screens: the deck controller settles scrolls between slides */
+html[data-deck-on] {
+  scroll-snap-type: none;
 }
 
 /* Leave room for the deck HUD at the bottom of each slide */
@@ -325,49 +321,6 @@ html[data-deck-stack] [data-slide]::after {
   transition-delay: var(--reveal-delay, 0ms);
 }
 
-/* Hero headline: words resolve from blur to sharp */
-.motion [data-word] {
-  display: inline-block;
-  opacity: 0;
-  filter: blur(10px);
-  transform: translateY(0.18em);
-}
-
-.motion .is-played [data-word] {
-  opacity: 1;
-  filter: blur(0);
-  transform: none;
-  transition:
-    opacity 520ms var(--ease-out),
-    filter 600ms var(--ease-out),
-    transform 650ms var(--ease-out);
-  transition-delay: calc(var(--i) * 34ms);
-}
-
-.motion [data-hero-after] {
-  opacity: 0;
-  transform: translateY(8px);
-}
-
-/* The portrait waits for the headline to resolve and only fades */
-.motion [data-hero-after][data-hero-late] {
-  transform: none;
-}
-
-.motion .is-played [data-hero-after][data-hero-late] {
-  transition: opacity 800ms var(--ease-out);
-  transition-delay: 720ms;
-}
-
-.motion .is-played [data-hero-after] {
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity 700ms var(--ease-out),
-    transform 900ms var(--ease-out);
-  transition-delay: calc(380ms + var(--d, 0) * 70ms);
-}
-
 /* Screenshot frames unmask from a slight inset */
 .motion [data-unmask] {
   clip-path: inset(6% 6% 6% 6% round 1rem);
@@ -397,8 +350,6 @@ html[data-deck-stack] [data-slide]::after {
   }
 
   [data-reveal],
-  [data-word],
-  [data-hero-after],
   [data-unmask] {
     opacity: 1 !important;
     transform: none !important;
