@@ -81,6 +81,11 @@
     color: var(--color-ink);
   }
 
+  /* Targets focused by script (skip link, in-page jumps) need no ring */
+  [tabindex="-1"]:focus {
+    outline: none;
+  }
+
   :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;

@@ -504,6 +504,33 @@ function initDeck(): void {
     e.preventDefault();
     history.replaceState(null, "", `#${id}`);
     goTo(idx);
+    // Move focus with the view, as the browser would for a plain anchor jump
+    // (skip link included). A wrapper laid out with display: contents can't
+    // take focus, so its slide does.
+    const focusEl = getComputedStyle(target).display === "contents" ? slide! : target;
+    if (!focusEl.matches("a[href], button, input, select, textarea, summary, [tabindex]")) focusEl.setAttribute("tabindex", "-1");
+    focusEl.focus({ preventScroll: true });
+  });
+
+  // Keyboard focus: stacked slides cover the ones before them, so the browser
+  // may think a focused control is on screen while it sits under another
+  // slide. Bring its slide up, scrolled so the control shows.
+  document.addEventListener("focusin", (e) => {
+    if (!deckOn) return;
+    const el = e.target as HTMLElement;
+    const slide = el.closest<HTMLElement>("[data-slide]");
+    const idx = slide ? slides.indexOf(slide) : -1;
+    if (idx === -1) return;
+    const vh = window.innerHeight;
+    const lo = tops[idx];
+    const hi = lo + Math.max(0, heights[idx] - vh);
+    const y = here();
+    const r = el.getBoundingClientRect();
+    const onScreen = indexAt(y) === idx && r.top >= 64 && r.bottom <= vh;
+    if (onScreen) return;
+    // Within a tall slide, aim for the control; otherwise land on the slide top.
+    const within = r.top - slide!.getBoundingClientRect().top - vh * 0.35;
+    glideTo(Math.max(lo, Math.min(hi, lo + within)));
   });
 
   // Phones: pager dots follow the sideways swipe.
