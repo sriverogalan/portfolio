@@ -16,10 +16,10 @@ Personal portfolio of Sergi Rivero Galán, Senior Software Engineer (Java, Sprin
 Senior backend engineer with Java and Spring Boot depth and experience across frontend and product delivery. Enjoys collaborating across disciplines and has led initiatives, including the frontend rebuild of Air Europa’s internal ERP. Ships his own products too (Better Screenshoot).
 
 ## Operating Context
-Visitors on desktop (recruiter workflow) and mobile (LinkedIn app). Bilingual: English default at `/`, Spanish at `/es/`. Downloadable CV PDF at `/Sergi_Rivero_CV.pdf`.
+Visitors on desktop (recruiter workflow) and mobile (LinkedIn app). Bilingual: English default at `/`, Spanish at `/es/`.
 
 ## Capabilities and Constraints
-- Astro 7 static site, Tailwind v4, GSAP + Lenis available, TypeScript strict, atomic component structure.
+- Astro 7 static site, Tailwind v4, native scrolling and CSS motion, TypeScript strict, atomic component structure.
 - All copy and data live in `src/data/*` and `src/i18n/ui.ts`; both languages must stay in sync.
 - Must respect `prefers-reduced-motion` and work without JS.
 
@@ -30,9 +30,9 @@ Standing visual preference (2026-12-12): After two rounds of themed directions, 
 
 ## Evidence on Hand
 - Shipped work with metrics: Würth PPE platform (+60% estimated operational efficiency gain based on the team’s analysis; App Store + Google Play), Bohemi40 (+80% new customers in the 12 months after launch), Better Screenshoot (Homebrew + Raycast, GitHub).
-- Secondary work: Construction ERP (4 active clients), Blanca Brand Mallorca e-commerce, AI Voice Agent (in development).
+- Secondary work: Construction ERP (4 active clients), Blanca Brand Mallorca e-commerce.
 - Experience: Next Digital, SolveWe (freelance), Air Europa, Límit Technologies, ClickToTravel.
-- Assets: portrait photos `public/assets/sergi*.jpg`, project screenshots `public/assets/work/`, CV PDF.
+- Assets: portrait photos `public/assets/sergi*.jpg`, project screenshots `public/assets/work/`, printable CV generated from shared data.
 - No testimonials, logos wall, or press. Do not fabricate any.
 
 ## Product Principles

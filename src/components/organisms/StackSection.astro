@@ -1,0 +1,42 @@
+---
+import { getSkillGroups } from "../../data/skills";
+import StackRows from "../molecules/StackRows.astro";
+import SectionHeading from "../molecules/SectionHeading.astro";
+import { getLangFromUrl, useTranslations } from "../../i18n/ui";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const groups = getSkillGroups(lang);
+---
+
+<section
+  id="stack"
+  class="slide border-t border-line"
+  data-slide
+  data-spy="#stack"
+  data-slide-label={t("nav.stack")}
+  aria-labelledby="stack-title"
+>
+  <div class="container-page flex flex-col gap-10 lg:gap-14">
+    <SectionHeading id="stack-title" title={t("section.stack.title")} />
+
+    <div class="border-b border-line">
+      <div class="hidden grid-cols-12 gap-x-8 pb-3 text-xs text-ink-3 lg:grid" aria-hidden="true">
+        <span class="col-span-4">{t("stack.area")}</span>
+        <span class="col-span-5">{t("stack.tools")}</span>
+        <span class="col-span-3">{t("stack.shippedIn")}</span>
+      </div>
+      <StackRows groups={groups.slice(0, 3)} />
+      <details class="group border-t border-line">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-ink-2 hover:text-ink">
+          {t("stack.more")}
+          <span class="text-xl transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+        </summary>
+        <StackRows groups={groups.slice(3)} />
+      </details>
+    </div>
+  </div>
+</section>
+<style>
+  summary::-webkit-details-marker { display: none; }
+</style>

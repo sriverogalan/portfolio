@@ -1,5 +1,6 @@
 ---
 import type { Project } from "../../data/projects";
+import Architecture from "./Architecture.astro";
 import Icon from "../atoms/Icon.astro";
 import { getLangFromUrl, useTranslations } from "../../i18n/ui";
 
@@ -20,6 +21,8 @@ const cs = project.caseStudy;
 const beats = cs
   ? [
       { label: t("caseStudy.problem"), text: cs.problem },
+      { label: t("caseStudy.contribution"), text: cs.responsibility },
+      { label: t("caseStudy.challenge"), text: cs.challenge },
       { label: t("caseStudy.approach"), text: cs.approach },
       { label: t("caseStudy.outcome"), text: cs.outcome },
     ]
@@ -40,7 +43,7 @@ const figure = match
   <div class:list={["flex flex-col lg:col-span-5", reverse ? "lg:order-2 lg:col-start-8" : "lg:order-1"]}>
     {index && total && (
       <p class="mb-4 flex flex-wrap items-baseline gap-x-2 text-sm text-ink-3" data-reveal>
-        <span class="hidden text-accent lg:inline">{t("section.selectedWork.title")}</span>
+        <span class="text-accent">{t("section.selectedWork.title")}</span>
         <span class="num text-ink-2">{pad(index)} / {pad(total)}</span>
         {project.company && <span>· {project.company}</span>}
         {project.year && <span>· <span class="num">{project.year}</span></span>}
@@ -55,10 +58,11 @@ const figure = match
       <p class="outcome mt-6" data-reveal>
         {figure ? (
           <>
-            <span class="outcome-fig num" data-count={figure.value} data-count-prefix={figure.prefix} data-count-suffix={figure.suffix}>
+            <span class="sr-only">{impact}</span>
+            <span class="outcome-fig num" aria-hidden="true" data-count={figure.value} data-count-prefix={figure.prefix} data-count-suffix={figure.suffix}>
               {`${figure.prefix}${figure.value}${figure.suffix}`}
             </span>
-            <span class="outcome-cap">{figure.caption}</span>
+            <span class="outcome-cap" aria-hidden="true">{figure.caption}</span>
           </>
         ) : <span class="outcome-cap text-accent">{impact}</span>}
       </p>
@@ -67,7 +71,15 @@ const figure = match
     {links.length > 0 && (
       <div class="mt-6 flex flex-wrap gap-2" data-reveal>
         {links.map((link) => (
-          <a href={link.url} target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-ghost">
+          <a
+            href={link.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-sm btn-ghost"
+            data-umami-event="project-link"
+            data-umami-event-project={project.slug}
+            data-umami-event-label={link.label}
+          >
             {link.label}
             <Icon name="arrow-up-right" size={14} class="btn-arrow btn-arrow-diag text-ink-2" />
           </a>
@@ -76,7 +88,7 @@ const figure = match
     )}
 
     {beats.length > 0 && (
-      <details class="case mt-6 border-t border-line">
+      <details data-case={project.slug} class="case mt-6 border-t border-line">
         <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-md text-sm font-medium text-ink transition-colors hover:text-accent">
           {t("caseStudy.toggle")}
           <span class="case-plus" aria-hidden="true" />
@@ -90,7 +102,10 @@ const figure = match
               {beats.map((beat) => (
                 <div>
                   <dt class="text-sm font-medium text-ink">{beat.label}</dt>
-                  <dd class="mt-1 text-sm leading-relaxed text-ink-2">{beat.text}</dd>
+                  <dd class="mt-1 text-sm leading-relaxed text-ink-2">
+                    {beat.text}
+                    {beat.label === t("caseStudy.approach") && <Architecture slug={project.slug} />}
+                  </dd>
                 </div>
               ))}
             </dl>
@@ -107,7 +122,7 @@ const figure = match
     <div class="shot-frame" data-unmask>
       <img
         src={project.image}
-        alt=""
+        alt={`${t("work.screenshot")} ${project.title}`}
         width={project.imageWidth}
         height={project.imageHeight}
         sizes="(min-width: 1024px) 60vw, 100vw"

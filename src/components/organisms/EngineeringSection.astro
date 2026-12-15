@@ -1,0 +1,29 @@
+---
+import { notes } from "../../data/engineering";
+import { getLangFromUrl, useTranslations } from "../../i18n/ui";
+import SectionHeading from "../molecules/SectionHeading.astro";
+const lang = getLangFromUrl(Astro.url);
+const title = useTranslations(lang)("section.engineering.title");
+---
+<section id="engineering" data-spy="#engineering" class="slide border-t border-line" aria-labelledby="engineering-title">
+  <div class="container-page flex flex-col gap-10 lg:gap-14">
+    <SectionHeading id="engineering-title" title={title} />
+    <div class="border-b border-line">
+      {notes.map(note => (
+        <details class="group border-t border-line">
+          <summary class="grid cursor-pointer list-none grid-cols-[1fr_auto] items-baseline gap-2 py-6 hover:text-accent sm:grid-cols-[24%_1fr_auto]">
+            <span class="num text-sm text-ink-3">{note.topic}</span>
+            <span class="col-start-1 text-xl font-medium tracking-tight sm:col-start-2 lg:text-2xl">{note[lang].title}</span>
+            <span class="col-start-2 row-start-1 text-xl text-ink-2 transition-transform group-open:rotate-45 sm:col-start-3" aria-hidden="true">+</span>
+          </summary>
+          <article class="grid max-w-[65ch] gap-4 pb-8 leading-relaxed text-ink-2 sm:ml-[25%]">
+            {note[lang].paragraphs.map(text => <p>{text}</p>)}
+          </article>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  summary::-webkit-details-marker { display: none; }
+</style>

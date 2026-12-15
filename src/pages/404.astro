@@ -10,8 +10,8 @@ const t = useTranslations(lang);
 const homeHref = lang === "es" ? "/es/" : "/";
 ---
 
-<BaseLayout title={`${t("404.title")} | ${site.shortName}`} description={t("404.description")}>
-  <main class="grid min-h-svh place-items-center">
+<BaseLayout title={`${t("404.title")} | ${site.shortName}`} description={t("404.description")} noindex>
+  <main id="main" tabindex="-1" class="grid min-h-svh place-items-center">
     <div class="container-page flex flex-col items-center gap-6 text-center">
       <p class="num text-sm text-ink-3">404</p>
       <h1 class="font-display text-headline font-medium text-ink">{t("404.body")}</h1>

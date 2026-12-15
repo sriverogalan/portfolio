@@ -14,3 +14,5 @@ pnpm-debug.log*
 .DS_Store
 # impeccable scratch files
 .impeccable/tmp/
+# private CVs and application docs (kept outside the repo)
+docs/

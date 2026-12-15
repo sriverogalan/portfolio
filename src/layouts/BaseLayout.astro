@@ -3,7 +3,7 @@ import "@fontsource-variable/geist/index.css";
 import "@fontsource-variable/geist-mono/index.css";
 import "../styles/global.css";
 import { getSite } from "../data/site";
-import { absoluteUrl, personSchema } from "../utils/seo";
+import { absoluteUrl, structuredData } from "../utils/seo";
 import { getLangFromUrl, useTranslations } from "../i18n/ui";
 
 const lang = getLangFromUrl(Astro.url);
@@ -14,15 +14,23 @@ interface Props {
   title: string;
   description: string;
   ogImage?: string;
+  /** Keep the page out of search results (e.g. the 404). */
+  noindex?: boolean;
 }
 
-const { title, description, ogImage = siteData.ogImage } = Astro.props;
+const { title, description, ogImage = siteData.ogImage, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
-const isLocaleHome = Astro.url.pathname === "/" || Astro.url.pathname === "/es" || Astro.url.pathname === "/es/";
+const isLocaleHome = !noindex && ["/", "/es", "/es/"].includes(Astro.url.pathname);
 const enHref = new URL("/", Astro.site).toString();
 const esHref = new URL("/es/", Astro.site).toString();
+
+// Cookie-free analytics (Umami). Off unless PUBLIC_UMAMI_WEBSITE_ID is set at build time.
+const umamiId = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID;
+const umamiSrc = import.meta.env.PUBLIC_UMAMI_SRC || "https://cloud.umami.is/script.js";
+const umamiDomains = new URL(siteData.url).hostname;
 const ogImageUrl = absoluteUrl(ogImage, lang);
-const schema = personSchema(lang);
+const ogImageAlt = `${siteData.shortName}, ${siteData.role} · ${t("hero.stack")}`;
+const schema = structuredData(lang);
 ---
 
 <!doctype html>
@@ -35,7 +43,7 @@ const schema = personSchema(lang);
 
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     {isLocaleHome && (
       <>
         <link rel="alternate" hreflang="en" href={enHref} />
@@ -51,10 +59,11 @@ const schema = personSchema(lang);
     <meta property="og:site_name" content={siteData.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {!noindex && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta property="og:locale" content={lang === "es" ? "es_ES" : "en_US"} />
     {lang === "es" ? (
       <meta property="og:locale:alternate" content="en_US" />
@@ -67,17 +76,14 @@ const schema = personSchema(lang);
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
 
     <link rel="sitemap" href="/sitemap-index.xml" />
 
-    <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+    {umamiId && <script is:inline defer src={umamiSrc} data-website-id={umamiId} data-domains={umamiDomains} />}
 
-    <!-- Apply pre-animation states before paint, only when motion is allowed -->
-    <script is:inline>
-      if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
-        document.documentElement.classList.add("motion");
-      }
-    </script>
+    {!noindex && <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />}
+
   </head>
   <body>
     <a

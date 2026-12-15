@@ -9,10 +9,10 @@ const site = getSite(lang);
 const t = useTranslations(lang);
 
 const navItems = [
-  { label: t("nav.work"), href: "#work" },
   { label: t("nav.experience"), href: "#experience" },
+  { label: t("nav.work"), href: "#work" },
   { label: t("nav.stack"), href: "#stack" },
-  { label: t("nav.process"), href: "#process" },
+  { label: t("nav.notes"), href: "#engineering" },
   { label: t("nav.about"), href: "#about" },
 ];
 
@@ -22,14 +22,14 @@ const targetUrl = lang === "en" ? `/es/` : `/`;
 
 <header data-header class="site-header fixed inset-x-0 top-0 z-50">
   <div class="container-page relative z-20 flex h-16 items-center justify-between gap-4">
-    <a href="#top" class="-mx-2 rounded-lg px-2 py-1" aria-label={`${site.name} · ${t("nav.home")}`}>
+    <a href="#top" class="-mx-2 rounded-lg px-2 py-1" aria-label={`SR ${site.name} · ${t("nav.home")}`}>
       <Logo />
     </a>
 
     <nav
       aria-label={t("nav.primary")}
       data-nav
-      class="nav-pill absolute left-1/2 hidden -translate-x-1/2 md:block"
+      class="nav-pill absolute left-1/2 hidden -translate-x-1/2 lg:block"
     >
       <span data-nav-indicator class="nav-indicator" aria-hidden="true"></span>
       <ul class="relative flex items-center">
@@ -51,7 +51,7 @@ const targetUrl = lang === "en" ? `/es/` : `/`;
         hreflang={lang === "en" ? "es" : "en"}
         data-lang-switch
         class="inline-flex size-9 items-center justify-center rounded-full text-[0.75rem] text-ink-2 transition-colors duration-200 hover:bg-white/5 hover:text-ink"
-        aria-label={t("nav.changeLanguage")}
+        aria-label={`${targetLangLabel} · ${t("nav.changeLanguage")}`}
       >
         {targetLangLabel}
       </a>
@@ -60,12 +60,13 @@ const targetUrl = lang === "en" ? `/es/` : `/`;
         {t("hero.getInTouch")}
       </a>
 
+      <a class="btn btn-sm btn-primary sm:hidden" href="#contact" data-mobile-fallback>{t("nav.contact")}</a>
       <button
         type="button"
-        data-mobile-menu-toggle
+        hidden data-mobile-menu-toggle
         data-label-open={t("nav.openMenu")}
         data-label-close={t("nav.closeMenu")}
-        class="menu-toggle inline-flex size-9 items-center justify-center rounded-full border border-line-strong text-ink md:hidden"
+        class="menu-toggle inline-flex size-9 items-center justify-center rounded-full border border-line-strong text-ink lg:hidden"
         aria-expanded="false"
         aria-controls="mobile-nav"
         aria-label={t("nav.openMenu")}
@@ -75,7 +76,7 @@ const targetUrl = lang === "en" ? `/es/` : `/`;
     </div>
   </div>
 
-  <nav id="mobile-nav" data-mobile-nav aria-label={t("nav.mobile")} class="mobile-sheet md:hidden" hidden>
+  <nav id="mobile-nav" data-mobile-nav aria-label={t("nav.mobile")} class="mobile-sheet lg:hidden" hidden>
     <div class="container-page flex min-h-full flex-col pb-10 pt-24">
       <ul class="flex flex-col">
         {
@@ -90,7 +91,7 @@ const targetUrl = lang === "en" ? `/es/` : `/`;
         }
       </ul>
       <div class="mobile-item mt-auto flex flex-col gap-3 pt-10" style="--i: 7">
-        <a href={`mailto:${site.email}`} data-mobile-nav-link class="btn btn-primary w-full">{site.email}</a>
+        <a href={`mailto:${site.email}`} data-umami-event="mail-click" data-umami-event-from="menu" data-mobile-nav-link class="btn btn-primary w-full">{site.email}</a>
       </div>
     </div>
   </nav>
@@ -235,54 +236,3 @@ const targetUrl = lang === "en" ? `/es/` : `/`;
     transform: none;
   }
 </style>
-
-<script>
-  function initMobileNav(): void {
-    const toggle = document.querySelector<HTMLButtonElement>("[data-mobile-menu-toggle]");
-    const nav = document.querySelector<HTMLElement>("[data-mobile-nav]");
-    if (!toggle || !nav) return;
-
-    const setOpen = (open: boolean) => {
-      toggle.setAttribute("aria-expanded", String(open));
-      toggle.setAttribute("aria-label", (open ? toggle.dataset.labelClose : toggle.dataset.labelOpen) ?? "");
-      if (open) {
-        nav.removeAttribute("hidden");
-        void nav.offsetHeight;
-        nav.setAttribute("data-open", "");
-      } else {
-        nav.removeAttribute("data-open");
-        window.setTimeout(() => {
-          if (!nav.hasAttribute("data-open")) nav.setAttribute("hidden", "");
-        }, 280);
-      }
-      document.body.classList.toggle("overflow-hidden", open);
-    };
-
-    toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
-    nav.querySelectorAll("[data-mobile-nav-link]").forEach((link) => link.addEventListener("click", () => setOpen(false)));
-    window.addEventListener("resize", () => {
-      if (window.matchMedia("(min-width: 768px)").matches) setOpen(false);
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
-        setOpen(false);
-        toggle.focus();
-      }
-    });
-  }
-
-  function initLanguageSwitch(): void {
-    const link = document.querySelector<HTMLAnchorElement>("[data-lang-switch]");
-    link?.addEventListener("click", (event) => {
-      const hash = window.location.hash;
-      if (!hash) return;
-      event.preventDefault();
-      const url = new URL(link.href, window.location.origin);
-      url.hash = hash;
-      window.location.assign(url.toString());
-    });
-  }
-
-  initMobileNav();
-  initLanguageSwitch();
-</script>

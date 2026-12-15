@@ -7,27 +7,29 @@ import { getLangFromUrl, useTranslations } from "../../i18n/ui";
 const lang = getLangFromUrl(Astro.url);
 const site = getSite(lang);
 const t = useTranslations(lang);
-const linkedIn = getSocialLinks(lang).find((l) => l.icon === "linkedin");
+const profiles = getSocialLinks(lang).filter(link => link.external);
 ---
 
-<div id="contact" class="contact relative" aria-labelledby="contact-title" role="region">
+<div id="contact" data-spy="#contact" data-slide-label={t("nav.contact")} class="contact relative" aria-labelledby="contact-title" role="region">
   <div class="relative grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
     <div class="lg:col-span-6">
       <h2 id="contact-title" class="font-display text-headline font-medium text-ink" data-reveal>
         {t("section.contact.title")}
       </h2>
+      <p class="mt-4 max-w-md leading-relaxed text-ink-2">{t("contact.invite")}</p>
     </div>
 
     <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:col-span-6 lg:justify-end" data-reveal>
-      <button
+      <a href={`mailto:${site.email}`} class="btn btn-primary num text-sm" data-umami-event="email-click">{site.email}</a>
+      <button hidden data-failed={t("contact.failed")}
         type="button"
-        class="copy btn btn-primary"
+        class="copy btn btn-ghost"
         data-copy={site.email}
         data-copied-label={t("contact.copied")}
         aria-label={`${t("contact.copy")}: ${site.email}`}
       >
         <span class="copy-face copy-default">
-          <span class="num text-[0.875rem]">{site.email}</span>
+          <span>{t("contact.copy")}</span>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"></rect><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"></path></svg>
         </span>
         <span class="copy-face copy-done" aria-hidden="true">
@@ -37,14 +39,16 @@ const linkedIn = getSocialLinks(lang).find((l) => l.icon === "linkedin");
         <span class="sr-only" role="status" data-copy-live></span>
       </button>
       {
-        linkedIn && (
-          <a href={linkedIn.url} target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
-            LinkedIn
+        profiles.map(profile => (
+          <a href={profile.url} data-umami-event={profile.icon + "-click"} data-umami-event-from="contact" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+            {profile.label}
             <Icon name="arrow-up-right" size={15} class="btn-arrow btn-arrow-diag text-ink-2" />
           </a>
-        )
+        ))
       }
+      <div hidden data-print><button type="button" class="btn btn-ghost w-full">{t("contact.print")}</button></div>
     </div>
+    <p class="text-sm text-ink-2 lg:col-span-12 lg:text-right" role="status" data-copy-error></p>
   </div>
 </div>
 
@@ -53,7 +57,7 @@ const linkedIn = getSocialLinks(lang).find((l) => l.icon === "linkedin");
   .copy {
     position: relative;
     display: inline-grid;
-    min-width: 17rem;
+
   }
 
   .copy-face {
