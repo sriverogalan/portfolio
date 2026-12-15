@@ -14,16 +14,13 @@ interface Props {
   title: string;
   description: string;
   ogImage?: string;
-  /** Paths of this page in each language, for hreflang links. */
-  alternates?: { en: string; es: string };
 }
 
-const { title, description, ogImage = siteData.ogImage, alternates } = Astro.props;
+const { title, description, ogImage = siteData.ogImage } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const isLocaleHome = Astro.url.pathname === "/" || Astro.url.pathname === "/es" || Astro.url.pathname === "/es/";
-const alt = alternates ?? (isLocaleHome ? { en: "/", es: "/es/" } : null);
-const enHref = alt && new URL(alt.en, Astro.site).toString();
-const esHref = alt && new URL(alt.es, Astro.site).toString();
+const enHref = new URL("/", Astro.site).toString();
+const esHref = new URL("/es/", Astro.site).toString();
 
 // Cookie-free analytics (Umami). Off unless PUBLIC_UMAMI_WEBSITE_ID is set at build time.
 const umamiId = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID;
@@ -44,7 +41,7 @@ const schema = personSchema(lang);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {alt && (
+    {isLocaleHome && (
       <>
         <link rel="alternate" hreflang="en" href={enHref} />
         <link rel="alternate" hreflang="es" href={esHref} />

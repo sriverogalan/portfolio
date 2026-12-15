@@ -63,12 +63,6 @@ export const ui = {
     "404.description": "Page not found.",
     "404.body": "This page wandered off. Let's get you back.",
     "404.cta": "Back home",
-    "work.fullCase": "Full case",
-    "work.back": "All projects",
-    "work.next": "Next project",
-    "work.detail": "In detail",
-    "work.myPart": "My part",
-    "work.links": "Links",
   },
   es: {
     "nav.work": "Proyectos",
@@ -128,12 +122,6 @@ export const ui = {
     "404.description": "Página no encontrada.",
     "404.body": "Esta página se ha perdido. Volvamos al inicio.",
     "404.cta": "Volver al inicio",
-    "work.fullCase": "Caso completo",
-    "work.back": "Todos los proyectos",
-    "work.next": "Siguiente proyecto",
-    "work.detail": "En detalle",
-    "work.myPart": "Mi parte",
-    "work.links": "Enlaces",
   },
 } as const;
 

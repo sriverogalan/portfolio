@@ -1,5 +1,5 @@
 ---
-import { projectPath, type Project } from "../../data/projects";
+import type { Project } from "../../data/projects";
 import Icon from "../atoms/Icon.astro";
 import { getLangFromUrl, useTranslations } from "../../i18n/ui";
 
@@ -65,14 +65,8 @@ const figure = match
       </p>
     )}
 
-    {(cs || links.length > 0) && (
+    {links.length > 0 && (
       <div class="mt-6 flex flex-wrap gap-2" data-reveal>
-        {cs && (
-          <a href={projectPath(project.slug, lang)} class="btn btn-sm btn-primary" data-umami-event="case-open" data-umami-event-project={project.slug}>
-            {t("work.fullCase")}
-            <Icon name="arrow-right" size={14} class="btn-arrow" />
-          </a>
-        )}
         {links.map((link) => (
           <a
             href={link.url}
