@@ -1,0 +1,48 @@
+---
+import { getExperience, getMentoring } from "../../data/experience";
+import { getProjects } from "../../data/projects";
+import { getSite } from "../../data/site";
+import { getSkillGroups } from "../../data/skills";
+import { getLangFromUrl, useTranslations } from "../../i18n/ui";
+
+const lang = getLangFromUrl(Astro.url);
+const site = getSite(lang);
+const t = useTranslations(lang);
+const { featuredProjects } = getProjects(lang);
+---
+<article class="cv">
+  <h1>{site.name}</h1>
+  <p>{site.role} · {site.location}</p>
+  <p><a href={`mailto:${site.email}`}>{site.email}</a> · <a href={site.url + Astro.url.pathname}>{site.url}</a></p>
+  <h2>{t("section.experience.title")}</h2>
+  <p class="mb-2">{getMentoring(lang)}</p>
+  {getExperience(lang).map(item => (
+    <div>
+      <h3>{item.company} · {item.role} <span>{item.period}</span></h3>
+      <p>{item.summary}</p>
+    </div>
+  ))}
+  <h2>{t("section.selectedWork.title")}</h2>
+  {featuredProjects.map(project => (
+    <div>
+      <h3>{project.title} · {project.year}</h3>
+      <p>{project.contribution ?? project.shortDescription} {project.impact}</p>
+    </div>
+  ))}
+  <h2>{t("section.stack.title")}</h2>
+  {getSkillGroups(lang).map(group => <p><strong>{group.area}</strong> · {group.skills.join(" · ")}</p>)}
+</article>
+<style>
+  .cv { display: none; }
+  @media print {
+    @page { size: A4; margin: 15mm; }
+    :global(html), :global(body) { background: white; color-scheme: light; }
+    :global(body > :not(.cv)) { display: none !important; }
+    .cv { display: block; color: #14171c; font: 10pt/1.28 Arial, sans-serif; }
+    h1 { font-size: 21pt; font-weight: bold; }
+    h2 { font-size: 13pt; margin: 12pt 0 5pt; border-bottom: 1px solid #aaa; }
+    h3 { font-weight: bold; }
+    span { float: right; font-weight: normal; }
+    div { break-inside: avoid; margin-block: 5pt; }
+  }
+</style>

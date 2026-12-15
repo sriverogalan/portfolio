@@ -79,12 +79,6 @@ const schema = personSchema(lang);
 
     <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
 
-    <!-- Apply pre-animation states before paint, only when motion is allowed -->
-    <script is:inline>
-      if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
-        document.documentElement.classList.add("motion");
-      }
-    </script>
   </head>
   <body>
     <a

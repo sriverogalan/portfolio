@@ -1,0 +1,72 @@
+---
+import type { SkillGroup } from "../../data/skills";
+import { getProjects } from "../../data/projects";
+import SkillIcon from "../atoms/SkillIcon.astro";
+import { getLangFromUrl, useTranslations } from "../../i18n/ui";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+interface Props { groups: SkillGroup[] }
+const { groups } = Astro.props;
+const { featuredProjects } = getProjects(lang);
+
+// "Java 8–21" matches "Java 21", "Vue" matches "Vue 3", "REST" matches "REST API".
+const base = (s: string) => s.toLowerCase().replace(/\s+(?:\d[\d.–-]*|api)$/, "");
+
+
+const rows = groups.map((group) => {
+  const keys = group.skills.map(base);
+  const shipped = featuredProjects
+    .map((p) => ({ title: p.title, href: `#work-${p.slug}`, tools: p.technologies.filter((tech) => keys.includes(base(tech))) }))
+    .filter((p) => p.tools.length);
+  return { ...group, shipped };
+});
+---
+
+<dl>
+  {
+    rows.map((row) => (
+      <div class="grid gap-3 border-t border-line py-6 lg:grid-cols-12 lg:items-baseline lg:gap-x-8 lg:py-6" data-reveal>
+        <dt class="font-display text-title font-medium text-ink lg:col-span-4 lg:text-[2rem] lg:leading-[1.05] lg:tracking-[-0.03em]">
+          {row.area}
+        </dt>
+        <dd class="lg:col-span-5">
+          <ul class="flex flex-wrap gap-x-5 gap-y-2 text-base leading-relaxed text-ink-2">
+            {row.skills.map((skill) => <li class="group inline-flex items-center gap-2"><SkillIcon skill={skill} />{skill}</li>)}
+          </ul>
+          {row.context && <p class="mt-2 text-sm leading-relaxed text-ink-3">{row.context}</p>}
+        </dd>
+        {row.shipped.length > 0 && (
+          <dd class="text-sm text-ink-3 lg:col-span-3">
+            <span class="lg:sr-only">{t("stack.shippedIn")}: </span>
+            <ul class="grid gap-2">
+              {row.shipped.map((p) => (
+                <li>
+                  <a href={p.href} class="shipped-link">{p.title}</a><span class="block">{p.tools.join(" · ")}</span>
+                </li>
+              ))}
+            </ul>
+          </dd>
+        )}
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  .shipped-link {
+    color: var(--color-ink-2);
+    text-decoration: underline;
+    text-decoration-color: rgb(255 255 255 / 0.18);
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+    transition:
+      color 200ms var(--ease-out),
+      text-decoration-color 200ms var(--ease-out);
+  }
+
+  .shipped-link:hover {
+    color: var(--color-ink);
+    text-decoration-color: currentColor;
+  }
+</style>

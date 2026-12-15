@@ -1,18 +1,18 @@
 # Portfolio — Sergi Rivero Galán
 
-Personal landing page built as a premium product page (Apple / Cal AI inspired).
+Bilingual portfolio for a senior backend engineer. English lives at `/` and Spanish at `/es/`.
 
 ## Stack
 
 - [Astro](https://astro.build) — static site framework
 - [Tailwind CSS v4](https://tailwindcss.com) — styling (via `@tailwindcss/vite`)
-- [GSAP](https://gsap.com) + [Lenis](https://lenis.darkroom.engineering) — animation & smooth scroll
+- Native scrolling, CSS transitions and IntersectionObserver
 - TypeScript — strict mode
 - Atomic Design component architecture
 
 ## Requirements
 
-- Node 18+
+- Node >=22.23.4 (CI uses Node 24)
 - [pnpm](https://pnpm.io)
 
 ## Commands
@@ -24,17 +24,27 @@ Personal landing page built as a premium product page (Apple / Cal AI inspired).
 | `pnpm build` | Build to `./dist` |
 | `pnpm preview` | Preview the production build |
 | `pnpm lint` | Type-check with `astro check` |
+| `pnpm exec playwright install chromium` | Install the test browser once |
+| `pnpm test:e2e` | Test the current production build with Playwright |
+
+## Content and navigation
+
+Edit shared project metadata, numbers and translations in `src/data/projects.ts`. Preserve the project slug for links such as `/es/#work-bohemi40`. Native links work without scripts. A thin bar tracks scroll progress. Edit the technical notes in `src/data/engineering.ts` and the interactive diagrams in `src/data/architecture.ts`. Company marks come from nextdigital.es, aireuropa.com, limit.es and clicktotravel.es.
+
+Print the page or use the footer action to generate an A4 CV in the current language. It uses the same profile, work and skills as the site.
+
+Set `PUBLIC_UMAMI_WEBSITE_ID` at build time to enable Umami on the production domain. Optionally set `PUBLIC_UMAMI_SRC`. The hero action, project links, case openings and contact actions have separate events. Section views (`experience-view`, `project-view`, `contact-view`) count once per page after 750 ms in the observation area. Project events include the slug. Email copy counts successful writes.
 
 ## Structure
 
 ```
 src/
-  components/   atoms · molecules · organisms · templates · motion
+  components/   atoms · molecules · organisms · templates
   data/         projects · experience · skills · links · site
   layouts/      BaseLayout.astro
   pages/        index.astro
   styles/       global.css (design tokens via @theme)
-  utils/        animations · lenis · seo · cn
+  utils/        animations · navigation · interactions · seo · cn
 ```
 
 ## Deploy
@@ -44,8 +54,6 @@ Static output. Set the production URL in `astro.config.mjs` (`site`) before depl
 ### Pre-deploy checklist
 
 - [ ] Update `site` in `astro.config.mjs` and `src/data/site.ts`
-- [ ] Replace `/public/Sergi_Rivero_CV.pdf` with the latest CV
-- [ ] Add real project screenshots to `/public/assets/work/` (SVG placeholders ship by default)
-- [ ] Run `pnpm lint && pnpm build`
+- [ ] Run `pnpm lint && pnpm build && pnpm test:e2e`
 - [ ] Verify Lighthouse ≥ 95 (Performance, Accessibility, Best Practices, SEO)
 - [ ] Test keyboard navigation, focus states and `prefers-reduced-motion`

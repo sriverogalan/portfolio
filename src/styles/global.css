@@ -49,7 +49,7 @@
   }
 
   html {
-    scroll-snap-type: y proximity;
+    scroll-padding-top: 4.5rem;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -128,11 +128,10 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    min-height: 100vh;
-    min-height: 100svh;
+
     padding-top: calc(4rem + clamp(1rem, 4vh, 3.5rem));
     padding-bottom: clamp(2rem, 6vh, 4.5rem);
-    scroll-snap-align: start;
+
   }
 
   /* Hairline panel: surface lifted by a border and a faint top highlight */
@@ -228,143 +227,34 @@
 }
 
 main [id] {
-  scroll-margin-top: 6rem;
-}
-
-/* ---------- Slides ---------------------------------------------------
-   Every section fills one screen and the page snaps between them.
-   Proximity snapping keeps slides taller than the screen freely
-   scrollable (long lists on phones, short landscape viewports). */
-
-main [id].slide {
-  scroll-margin-top: 0;
+  scroll-margin-top: 0.5rem;
 }
 
 
+[hidden] { display: none !important; }
+.hero { min-height: 100svh; }
+main { overflow-x: clip; }
+main .slide:not(.hero) { padding-block: clamp(3rem, 7vw, 6rem); }
+#contact [data-copy-error]:empty { display: none; }
+#top { scroll-margin-top: 0; }
 
-/* ---------- Deck (large screens) ------------------------------------
-   Each slide sticks while the next one slides over it; the covered slide
-   sinks back, rounds its corners and dims. --cover (0..1) is set per frame
-   by the deck controller; --stick lets slides taller than the screen read
-   to their end before they stick. Wheel, keys and the HUD glide a whole
-   slide at a time; the deck controller owns the motion, so CSS snapping is off. */
-
-main.deck {
-  position: relative;
-}
-
-html[data-deck-on] [data-slide] {
-  scroll-snap-align: none;
-}
-
-/* Large screens: the deck controller settles scrolls between slides */
-html[data-deck-on] {
-  scroll-snap-type: none;
-}
-
-/* Leave room for the deck HUD at the bottom of each slide */
-html[data-deck-on] .slide {
-  padding-top: calc(4rem + clamp(1rem, 3vh, 2.5rem));
-  padding-bottom: 5rem;
-}
-
-html[data-deck-stack] [data-slide] {
-  position: sticky;
-  top: var(--stick, 0px);
-  overflow: clip;
-  background-color: var(--color-bg);
-  transform-origin: 50% 30%;
-  transform: scale(calc(1 - var(--cover, 0) * 0.06));
-  border-radius: calc(var(--cover, 0) * 1.75rem);
-  box-shadow: 0 -40px 80px -30px rgb(0 0 0 / 0.85);
-  will-change: transform;
-}
-
-html[data-deck-stack] [data-slide]::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  border-radius: inherit;
-  background: #000;
-  opacity: calc(var(--cover, 0) * 0.6);
-  pointer-events: none;
-}
-
-/* Landscape phones and very short windows: plain scrolling reads better */
-@media (max-height: 520px) {
-  html {
-    scroll-snap-type: none;
+@media (prefers-reduced-motion: no-preference) {
+  .is-in[data-reveal]:not(:focus-within) {
+    animation: reveal 620ms var(--ease-out) both;
   }
-
-  .slide {
-    min-height: 0;
-    padding-top: 6rem;
-    padding-bottom: 4rem;
+  .is-in[data-unmask] { animation: unmask 1s var(--ease-out); }
+  @keyframes reveal {
+    from { opacity: 0.2; transform: translateY(10px); filter: blur(3px); }
+  }
+  @keyframes unmask {
+    from { clip-path: inset(6% round 1rem); transform: scale(1.03); }
+    to { clip-path: inset(0 round 0); transform: none; }
   }
 }
-
-/* ---------- Motion ---------------------------------------------------
-   Pre-animation states apply only under html.motion (set before paint when
-   motion is allowed and JS runs). No-JS and reduced-motion visitors always
-   see final content. */
-
-.motion [data-reveal] {
-  opacity: 0;
-  transform: translateY(10px);
-  filter: blur(4px);
-}
-
-.motion [data-reveal].is-in {
-  opacity: 1;
-  transform: none;
-  filter: blur(0);
-  transition:
-    opacity 700ms var(--ease-out),
-    transform 900ms var(--ease-out),
-    filter 700ms var(--ease-out);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-
-/* Screenshot frames unmask from a slight inset */
-.motion [data-unmask] {
-  clip-path: inset(6% 6% 6% 6% round 1rem);
-  transform: scale(1.03);
-}
-
-.motion [data-unmask].is-in {
-  clip-path: inset(0 0 0 0 round 0);
-  transform: none;
-  transition:
-    clip-path 1100ms var(--ease-out),
-    transform 1300ms var(--ease-out);
-}
-
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 150ms !important;
-    transition-delay: 0ms !important;
-  }
-
-  [data-reveal],
-  [data-unmask] {
-    opacity: 1 !important;
-    transform: none !important;
-    filter: none !important;
-    clip-path: none !important;
-  }
-
-  /* Copy feedback keeps its crossfade, without movement or blur */
-  .copy-face {
-    transform: none !important;
-    filter: none !important;
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

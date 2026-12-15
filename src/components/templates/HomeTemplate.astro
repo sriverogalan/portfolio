@@ -1,13 +1,15 @@
 ---
+import PrintCv from "./PrintCv.astro";
 import Header from "../organisms/Header.astro";
 import HeroSection from "../organisms/HeroSection.astro";
 import SelectedWorkSection from "../organisms/SelectedWorkSection.astro";
 import ExperienceSection from "../organisms/ExperienceSection.astro";
-import ProcessSection from "../organisms/ProcessSection.astro";
+import StackSection from "../organisms/StackSection.astro";
+import EngineeringSection from "../organisms/EngineeringSection.astro";
 import AboutSection from "../organisms/AboutSection.astro";
 import ContactSection from "../organisms/ContactSection.astro";
 import Footer from "../organisms/Footer.astro";
-import DeckHud from "../organisms/DeckHud.astro";
+import ScrollProgress from "../organisms/ScrollProgress.astro";
 import { getLangFromUrl, useTranslations } from "../../i18n/ui";
 
 const lang = getLangFromUrl(Astro.url);
@@ -15,11 +17,12 @@ const t = useTranslations(lang);
 ---
 
 <Header />
-<main id="main" class="deck" data-deck>
+<main id="main" tabindex="-1">
   <HeroSection />
-  <SelectedWorkSection />
   <ExperienceSection />
-  <ProcessSection />
+  <SelectedWorkSection />
+  <StackSection />
+  <EngineeringSection />
   <section id="about" class="slide closing border-t border-line" data-slide data-spy="#about" data-slide-label={t("nav.about")}>
     <div class="closing-beam" aria-hidden="true"></div>
     <div class="container-page relative flex flex-col gap-14 lg:gap-16">
@@ -31,7 +34,8 @@ const t = useTranslations(lang);
   </section>
 </main>
 <Footer />
-<DeckHud />
+<PrintCv />
+<ScrollProgress />
 
 <style>
   .closing-beam {
@@ -39,6 +43,6 @@ const t = useTranslations(lang);
     inset: auto 0 0 0;
     height: 70%;
     pointer-events: none;
-    background: radial-gradient(45% 60% at 70% 100%, rgb(154 169 255 / 0.12), transparent 70%);
+    background: radial-gradient(60% 85% at 60% 100%, rgb(154 169 255 / 0.18), transparent 70%);
   }
 </style>
