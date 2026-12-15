@@ -8,21 +8,31 @@ const lang = getLangFromUrl(Astro.url);
 const site = getSite(lang);
 const t = useTranslations(lang);
 
+interface Props {
+  /** This page in the other language. Defaults to the other home. */
+  altHref?: string;
+}
+
+// Off the home page, section links point back to the home page.
+const homePath = lang === "es" ? "/es/" : "/";
+const onHome = Astro.url.pathname === homePath || Astro.url.pathname === homePath.replace(/\/$/, "");
+const base = onHome ? "" : homePath;
+
 const navItems = [
-  { label: t("nav.work"), href: "#work" },
-  { label: t("nav.experience"), href: "#experience" },
-  { label: t("nav.stack"), href: "#stack" },
-  { label: t("nav.process"), href: "#process" },
-  { label: t("nav.about"), href: "#about" },
+  { label: t("nav.work"), href: `${base}#work` },
+  { label: t("nav.experience"), href: `${base}#experience` },
+  { label: t("nav.stack"), href: `${base}#stack` },
+  { label: t("nav.process"), href: `${base}#process` },
+  { label: t("nav.about"), href: `${base}#about` },
 ];
 
 const targetLangLabel = lang === "en" ? "ES" : "EN";
-const targetUrl = lang === "en" ? `/es/` : `/`;
+const targetUrl = Astro.props.altHref ?? (lang === "en" ? `/es/` : `/`);
 ---
 
 <header data-header class="site-header fixed inset-x-0 top-0 z-50">
   <div class="container-page relative z-20 flex h-16 items-center justify-between gap-4">
-    <a href="#top" class="-mx-2 rounded-lg px-2 py-1" aria-label={`${site.name} · ${t("nav.home")}`}>
+    <a href={`${base}#top`} class="-mx-2 rounded-lg px-2 py-1" aria-label={`${site.name} · ${t("nav.home")}`}>
       <Logo />
     </a>
 
@@ -56,7 +66,7 @@ const targetUrl = lang === "en" ? `/es/` : `/`;
         {targetLangLabel}
       </a>
 
-      <a href="#contact" data-nav-link class="btn btn-sm btn-primary hidden sm:inline-flex">
+      <a href={`${base}#contact`} data-nav-link class="btn btn-sm btn-primary hidden sm:inline-flex">
         {t("hero.getInTouch")}
       </a>
 
@@ -79,7 +89,7 @@ const targetUrl = lang === "en" ? `/es/` : `/`;
     <div class="container-page flex min-h-full flex-col pb-10 pt-24">
       <ul class="flex flex-col">
         {
-          [...navItems, { label: t("nav.contact"), href: "#contact" }].map((item, i) => (
+          [...navItems, { label: t("nav.contact"), href: `${base}#contact` }].map((item, i) => (
             <li style={`--i: ${i}`} class="mobile-item">
               <a href={item.href} data-nav-link data-mobile-nav-link class="mobile-link">
                 <span>{item.label}</span>
@@ -90,7 +100,7 @@ const targetUrl = lang === "en" ? `/es/` : `/`;
         }
       </ul>
       <div class="mobile-item mt-auto flex flex-col gap-3 pt-10" style="--i: 7">
-        <a href={`mailto:${site.email}`} data-mobile-nav-link class="btn btn-primary w-full">{site.email}</a>
+        <a href={`mailto:${site.email}`} data-umami-event="mail-click" data-umami-event-from="menu" data-mobile-nav-link class="btn btn-primary w-full">{site.email}</a>
       </div>
     </div>
   </nav>

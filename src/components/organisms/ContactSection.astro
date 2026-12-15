@@ -23,6 +23,7 @@ const linkedIn = getSocialLinks(lang).find((l) => l.icon === "linkedin");
         type="button"
         class="copy btn btn-primary"
         data-copy={site.email}
+        data-umami-event="email-copy"
         data-copied-label={t("contact.copied")}
         aria-label={`${t("contact.copy")}: ${site.email}`}
       >
@@ -38,7 +39,7 @@ const linkedIn = getSocialLinks(lang).find((l) => l.icon === "linkedin");
       </button>
       {
         linkedIn && (
-          <a href={linkedIn.url} target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+          <a href={linkedIn.url} data-umami-event="linkedin-click" data-umami-event-from="contact" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
             LinkedIn
             <Icon name="arrow-up-right" size={15} class="btn-arrow btn-arrow-diag text-ink-2" />
           </a>

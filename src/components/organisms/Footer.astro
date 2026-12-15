@@ -22,6 +22,8 @@ const year = new Date().getFullYear();
             <li>
               <a
                 href={link.url}
+                data-umami-event={`${link.icon}-click`}
+                data-umami-event-from="footer"
                 target={link.external ? "_blank" : undefined}
                 rel={link.external ? "noopener noreferrer" : undefined}
                 class="text-ink-2 transition-colors hover:text-ink"

@@ -288,3 +288,8 @@ export function getProjects(lang: string = "en") {
     otherProjects: list.filter((project) => !project.featured),
   };
 }
+
+/** Path of a project's own page. Only featured projects have one. */
+export function projectPath(slug: string, lang: string = "en") {
+  return lang === "es" ? `/es/proyectos/${slug}/` : `/work/${slug}/`;
+}

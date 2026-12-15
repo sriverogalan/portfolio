@@ -1,5 +1,5 @@
 ---
-import type { Project } from "../../data/projects";
+import { projectPath, type Project } from "../../data/projects";
 import Icon from "../atoms/Icon.astro";
 import { getLangFromUrl, useTranslations } from "../../i18n/ui";
 
@@ -55,19 +55,34 @@ const figure = match
       <p class="outcome mt-6" data-reveal>
         {figure ? (
           <>
-            <span class="outcome-fig num" data-count={figure.value} data-count-prefix={figure.prefix} data-count-suffix={figure.suffix}>
+            <span class="sr-only">{impact}</span>
+            <span class="outcome-fig num" aria-hidden="true" data-count={figure.value} data-count-prefix={figure.prefix} data-count-suffix={figure.suffix}>
               {`${figure.prefix}${figure.value}${figure.suffix}`}
             </span>
-            <span class="outcome-cap">{figure.caption}</span>
+            <span class="outcome-cap" aria-hidden="true">{figure.caption}</span>
           </>
         ) : <span class="outcome-cap text-accent">{impact}</span>}
       </p>
     )}
 
-    {links.length > 0 && (
+    {(cs || links.length > 0) && (
       <div class="mt-6 flex flex-wrap gap-2" data-reveal>
+        {cs && (
+          <a href={projectPath(project.slug, lang)} class="btn btn-sm btn-primary" data-umami-event="case-open" data-umami-event-project={project.slug}>
+            {t("work.fullCase")}
+            <Icon name="arrow-right" size={14} class="btn-arrow" />
+          </a>
+        )}
         {links.map((link) => (
-          <a href={link.url} target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-ghost">
+          <a
+            href={link.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-sm btn-ghost"
+            data-umami-event="project-link"
+            data-umami-event-project={project.slug}
+            data-umami-event-label={link.label}
+          >
             {link.label}
             <Icon name="arrow-up-right" size={14} class="btn-arrow btn-arrow-diag text-ink-2" />
           </a>

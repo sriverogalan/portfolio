@@ -14,13 +14,21 @@ interface Props {
   title: string;
   description: string;
   ogImage?: string;
+  /** Paths of this page in each language, for hreflang links. */
+  alternates?: { en: string; es: string };
 }
 
-const { title, description, ogImage = siteData.ogImage } = Astro.props;
+const { title, description, ogImage = siteData.ogImage, alternates } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const isLocaleHome = Astro.url.pathname === "/" || Astro.url.pathname === "/es" || Astro.url.pathname === "/es/";
-const enHref = new URL("/", Astro.site).toString();
-const esHref = new URL("/es/", Astro.site).toString();
+const alt = alternates ?? (isLocaleHome ? { en: "/", es: "/es/" } : null);
+const enHref = alt && new URL(alt.en, Astro.site).toString();
+const esHref = alt && new URL(alt.es, Astro.site).toString();
+
+// Cookie-free analytics (Umami). Off unless PUBLIC_UMAMI_WEBSITE_ID is set at build time.
+const umamiId = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID;
+const umamiSrc = import.meta.env.PUBLIC_UMAMI_SRC || "https://cloud.umami.is/script.js";
+const umamiDomains = new URL(siteData.url).hostname;
 const ogImageUrl = absoluteUrl(ogImage, lang);
 const schema = personSchema(lang);
 ---
@@ -36,7 +44,7 @@ const schema = personSchema(lang);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {isLocaleHome && (
+    {alt && (
       <>
         <link rel="alternate" hreflang="en" href={enHref} />
         <link rel="alternate" hreflang="es" href={esHref} />
@@ -69,6 +77,8 @@ const schema = personSchema(lang);
     <meta name="twitter:image" content={ogImageUrl} />
 
     <link rel="sitemap" href="/sitemap-index.xml" />
+
+    {umamiId && <script is:inline defer src={umamiSrc} data-website-id={umamiId} data-domains={umamiDomains} />}
 
     <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
 

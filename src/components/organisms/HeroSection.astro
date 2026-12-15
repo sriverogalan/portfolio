@@ -28,7 +28,7 @@ const t = useTranslations(lang);
           {t("hero.viewWork")}
           <Icon name="arrow-right" size={16} class="btn-arrow" />
         </a>
-        <a href={cvPath} download class="btn btn-ghost">
+        <a href={cvPath} download class="btn btn-ghost" data-umami-event="cv-download" data-umami-event-from="hero">
           {t("contact.cv")}
           <Icon name="download" size={15} class="text-ink-2" />
         </a>
