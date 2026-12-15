@@ -24,6 +24,8 @@ Bilingual portfolio for a senior backend engineer. English lives at `/` and Span
 | `pnpm build` | Build to `./dist` |
 | `pnpm preview` | Preview the production build |
 | `pnpm lint` | Type-check with `astro check` |
+| `pnpm og` | Regenerate the share image `public/og.png` |
+| `pnpm cv` | Regenerate `public/Sergi_Rivero_CV.pdf` from the printable CV |
 | `pnpm exec playwright install chromium` | Install the test browser once |
 | `pnpm test:e2e` | Test the current production build with Playwright |
 
@@ -31,7 +33,7 @@ Bilingual portfolio for a senior backend engineer. English lives at `/` and Span
 
 Edit shared project metadata, numbers and translations in `src/data/projects.ts`. Preserve the project slug for links such as `/es/#work-bohemi40`. Native links work without scripts. A thin bar tracks scroll progress. Edit the technical notes in `src/data/engineering.ts` and the interactive diagrams in `src/data/architecture.ts`. Company marks come from nextdigital.es, aireuropa.com, limit.es and clicktotravel.es.
 
-Print the page or use the footer action to generate an A4 CV in the current language. It uses the same profile, work and skills as the site.
+Print the page or use the footer action to generate an A4 CV in the current language. It uses the same profile, work and skills as the site. `pnpm cv` saves the English version as `/Sergi_Rivero_CV.pdf`, so older links to that file keep working.
 
 Set `PUBLIC_UMAMI_WEBSITE_ID` at build time to enable Umami on the production domain. Optionally set `PUBLIC_UMAMI_SRC`. The hero action, project links, case openings and contact actions have separate events. Section views (`experience-view`, `project-view`, `contact-view`) count once per page after 750 ms in the observation area. Project events include the slug. Email copy counts successful writes.
 
@@ -54,6 +56,7 @@ Static output. Set the production URL in `astro.config.mjs` (`site`) before depl
 ### Pre-deploy checklist
 
 - [ ] Update `site` in `astro.config.mjs` and `src/data/site.ts`
+- [ ] Run `pnpm cv` after changing profile, work or skills
 - [ ] Run `pnpm lint && pnpm build && pnpm test:e2e`
 - [ ] Verify Lighthouse ≥ 95 (Performance, Accessibility, Best Practices, SEO)
 - [ ] Test keyboard navigation, focus states and `prefers-reduced-motion`

@@ -131,7 +131,7 @@ const projects: Entry[] = [
           responsibility: "I brought bookings and vehicle availability into one application and packaged it with Docker.",
           challenge: "During peak season, staff needed to check the fleet while responding to booking requests."
         },
-        role: "Product & Software Engineer",
+        role: "Product Engineer",
         impact: "+{value}% new customers in the 12 months after launch",
         contribution: "I built a booking and fleet management platform with Spring Boot and Vue."
       },
@@ -212,32 +212,6 @@ const projects: Entry[] = [
     }
   },
   {
-    slug: "ai-voice-agent",
-    year: "2025",
-    company: "SolveWe",
-    technologies: [
-      "Spring Boot",
-      "Twilio",
-      "LLM API",
-      "REST"
-    ],
-    featured: false,
-    content: {
-      en: {
-        title: "AI Voice Agent",
-        shortDescription: "Inbound call automation with an LLM-powered voicebot. Currently in development.",
-        role: "Product & Software Engineer",
-        impact: "In development"
-      },
-      es: {
-        title: "AI Voice Agent",
-        shortDescription: "Automatización de llamadas entrantes con un bot de voz impulsado por LLMs. Actualmente en desarrollo.",
-        role: "Ingeniero de producto",
-        impact: "En desarrollo"
-      }
-    }
-  },
-  {
     slug: "construction-erp",
     metric: 4,
     year: "2024",
@@ -253,7 +227,7 @@ const projects: Entry[] = [
       en: {
         title: "Construction ERP",
         shortDescription: "Back-office digitization now used by {value} active business clients.",
-        role: "Product & Software Engineer",
+        role: "Product Engineer",
         impact: "{value} active business clients"
       },
       es: {
@@ -279,7 +253,7 @@ const projects: Entry[] = [
       en: {
         title: "Blanca Brand Mallorca",
         shortDescription: "Custom e-commerce for a Mallorca fashion brand, designed and launched end to end.",
-        role: "Product & Software Engineer",
+        role: "Product Engineer",
         impact: "Sales within days of launch"
       },
       es: {

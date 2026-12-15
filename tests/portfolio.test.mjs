@@ -97,6 +97,10 @@ test("CV prints on one page in both languages", async t => {
     const pdf = await page.pdf({ preferCSSPageSize: true });
     assert.equal(pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)?.length, 1);
   }
+  // Older applications link to this file.
+  const saved = await page.request.get("/Sergi_Rivero_CV.pdf");
+  assert.equal(saved.headers()["content-type"], "application/pdf");
+  assert.equal((await saved.body()).toString("latin1").match(/\/Type\s*\/Page\b/g)?.length, 1);
 });
 
 test("console greets developers in the page language", async t => {

@@ -1,14 +1,15 @@
 ---
 import { diagrams } from "../../data/architecture";
-import { getLangFromUrl } from "../../i18n/ui";
+import { getLangFromUrl, useTranslations } from "../../i18n/ui";
 interface Props { slug: string }
 const lang = getLangFromUrl(Astro.url);
 const nodes = diagrams[Astro.props.slug]?.[lang];
+const t = useTranslations(lang);
 ---
 {nodes && (
   <figure class="mt-4 rounded-xl border border-line bg-white/[0.02] p-4">
     <figcaption class="mb-3 text-xs text-ink-2">
-      {lang === "es" ? "Flujo simplificado · Abre cada paso para ver su función" : "Simplified flow · Open a step to see its role"}
+      {t("architecture.caption")}
     </figcaption>
     {nodes.map(([label, description], index) => (
       <>

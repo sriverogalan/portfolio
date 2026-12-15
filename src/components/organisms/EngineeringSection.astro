@@ -1,9 +1,9 @@
 ---
 import { notes } from "../../data/engineering";
-import { getLangFromUrl } from "../../i18n/ui";
+import { getLangFromUrl, useTranslations } from "../../i18n/ui";
 import SectionHeading from "../molecules/SectionHeading.astro";
 const lang = getLangFromUrl(Astro.url);
-const title = lang === "es" ? "Notas de ingeniería" : "Engineering notes";
+const title = useTranslations(lang)("section.engineering.title");
 ---
 <section id="engineering" data-spy="#engineering" class="slide border-t border-line" aria-labelledby="engineering-title">
   <div class="container-page flex flex-col gap-10 lg:gap-14">
