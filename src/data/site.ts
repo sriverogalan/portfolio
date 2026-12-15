@@ -2,6 +2,8 @@ export type SiteMeta = {
   name: string;
   shortName: string;
   role: string;
+  /** <title> for search results: name, role and core stack. */
+  title: string;
   tagline: string;
   url: string;
   description: string;
@@ -16,10 +18,11 @@ const en: SiteMeta = {
   name: "Sergi Rivero Galán",
   shortName: "Sergi Rivero",
   role: "Senior Backend Engineer",
+  title: "Sergi Rivero | Senior Backend Engineer, Java & Spring Boot",
   tagline: "I co-designed the backend for Würth’s PPE app, improved Oracle query performance at Air Europa and migrated Acciona Flights services to Java 21.",
   url: "https://sergirivero.dev",
   description:
-    "Sergi Rivero, Senior Backend Engineer. I co-designed the backend for Würth’s PPE app and led the frontend rebuild of a 15-module ERP at Air Europa. Java and Spring Boot.",
+    "Senior Backend Engineer (Java, Spring Boot) in Mallorca. I co-designed the backend for Würth’s PPE app and led the frontend rebuild of Air Europa’s ERP.",
   ogImage: "/og.png",
   email: "sriverogalan@gmail.com",
   location: "Mallorca, Spain",
@@ -31,10 +34,11 @@ const es: SiteMeta = {
   name: "Sergi Rivero Galán",
   shortName: "Sergi Rivero",
   role: "Senior Backend Engineer",
+  title: "Sergi Rivero | Senior Backend Engineer, Java y Spring Boot",
   tagline: "Codiseñé el backend de la app de EPIs de Würth, optimicé consultas en Oracle para Air Europa y migré servicios de Acciona Flights a Java 21.",
   url: "https://sergirivero.dev",
   description:
-    "Sergi Rivero, Senior Backend Engineer. Codiseñé el backend de la app de EPIs de Würth y lideré la renovación del frontend de un ERP de 15 módulos en Air Europa. Java y Spring Boot.",
+    "Senior Backend Engineer (Java, Spring Boot) en Mallorca. Codiseñé el backend de la app de EPIs de Würth y lideré el nuevo frontend del ERP de Air Europa.",
   ogImage: "/og.png",
   email: "sriverogalan@gmail.com",
   location: "Mallorca, España",

@@ -122,7 +122,7 @@ const figure = match
     <div class="shot-frame" data-unmask>
       <img
         src={project.image}
-        alt=""
+        alt={`${t("work.screenshot")} ${project.title}`}
         width={project.imageWidth}
         height={project.imageHeight}
         sizes="(min-width: 1024px) 60vw, 100vw"

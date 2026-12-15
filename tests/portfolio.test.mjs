@@ -99,6 +99,18 @@ test("CV prints on one page in both languages", async t => {
   }
 });
 
+test("console greets developers in the page language", async t => {
+  const page = await visit(t, 1280, 800);
+  for (const [path, greeting] of [["/", "Hi there"], ["/es/", "Hola"]]) {
+    const [message] = await Promise.all([
+      page.waitForEvent("console", m => m.text().includes("github.com/sriverogalan/portfolio")),
+      page.goto(path),
+    ]);
+    assert.ok(message.text().includes(greeting));
+    assert.ok(message.text().includes(await page.getAttribute("[data-copy]", "data-copy")));
+  }
+});
+
 test("analytics distinguishes reading from passing through, copy tracks success", async t => {
   const page = await visit(t, 1366, 768);
   await page.addInitScript(() => {

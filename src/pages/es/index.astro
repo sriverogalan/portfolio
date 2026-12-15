@@ -8,6 +8,6 @@ const lang = getLangFromUrl(Astro.url);
 const siteInfo = getSite(lang);
 ---
 
-<BaseLayout title={`${siteInfo.shortName} | ${siteInfo.role}`} description={siteInfo.description}>
+<BaseLayout title={siteInfo.title} description={siteInfo.description}>
   <HomeTemplate />
 </BaseLayout>
