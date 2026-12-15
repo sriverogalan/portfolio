@@ -35,7 +35,6 @@ src/
   pages/        index.astro
   styles/       global.css (design tokens via @theme)
   utils/        animations · lenis · seo · cn
-docs/           source CVs
 ```
 
 ## Deploy
