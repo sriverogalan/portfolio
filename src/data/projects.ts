@@ -31,6 +31,8 @@ export type Project = {
   imageWidth?: number;
   imageHeight?: number;
   featured?: boolean;
+  /** The project linked from the hero portrait. */
+  highlight?: boolean;
 };
 
 type Copy = Pick<Project, "title" | "role" | "shortDescription" | "contribution" | "caseStudy" | "impact">;
@@ -180,6 +182,7 @@ const projects: Entry[] = [
     imageWidth: 1000,
     imageHeight: 500,
     featured: true,
+    highlight: true,
     content: {
       en: {
         title: "Better Screenshoot",

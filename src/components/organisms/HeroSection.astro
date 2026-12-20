@@ -1,11 +1,13 @@
 ---
 import { getSite } from "../../data/site";
+import { getProjects } from "../../data/projects";
 import Icon from "../atoms/Icon.astro";
 import { getLangFromUrl, useTranslations } from "../../i18n/ui";
 
 const lang = getLangFromUrl(Astro.url);
 const site = getSite(lang);
 const t = useTranslations(lang);
+const highlight = getProjects(lang).featuredProjects.find((project) => project.highlight);
 ---
 
 <section id="top" data-slide data-spy="#top" data-slide-label={t("nav.home")} class="hero slide relative overflow-hidden">
@@ -48,10 +50,12 @@ const t = useTranslations(lang);
         />
         <figcaption class="flex flex-wrap items-center justify-between gap-1 px-1 sm:px-2.5 pb-1 pt-3 text-xs sm:text-[0.8125rem]">
           <span class="font-medium text-ink">{site.name}</span>
-          <a href="#work-better-screenshoot" class="group flex items-center gap-2 text-ink-2 transition-colors hover:text-ink">
-            <span class="live-dot" data-live-dot aria-hidden="true"></span>
-            Better Screenshoot
-          </a>
+          {highlight && (
+            <a href={`#work-${highlight.slug}`} class="group flex items-center gap-2 text-ink-2 transition-colors hover:text-ink">
+              <span class="live-dot" data-live-dot aria-hidden="true"></span>
+              {highlight.title}
+            </a>
+          )}
         </figcaption>
       </figure>
     </div>

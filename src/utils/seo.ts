@@ -16,7 +16,7 @@ export function structuredData(lang: string = "en") {
   const site = getSite(lang);
   const home = absoluteUrl("/", lang);
   const person = `${home}#person`;
-  const employer = getExperience(lang).find((job) => /Present/.test(job.period))?.company;
+  const employer = getExperience(lang).find((job) => job.current)?.company;
   return {
     "@context": "https://schema.org",
     "@graph": [

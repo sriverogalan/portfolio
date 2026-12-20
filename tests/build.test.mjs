@@ -49,3 +49,50 @@ test("the 404 page exists in each language", async () => {
     assert.match(html, /<meta name="robots" content="noindex"/);
   }
 });
+
+const pages = [["index.html", "en"], ["es/index.html", "es"]];
+
+test("every mail link reports one event name and where it was clicked", async () => {
+  for (const [path] of pages) {
+    // The printable CV is paper: its links are never clicked on screen.
+    const html = (await read(path)).replace(/<article class="cv".*?<\/article>/s, "");
+    const links = [...html.matchAll(/<a [^>]*href="mailto:[^"]*"[^>]*>/g)].map(([tag]) => tag);
+    assert.ok(links.length >= 2, `${path} has mail links`);
+    const from = links.map((tag) => {
+      assert.match(tag, /data-umami-event="mail-click"/);
+      return tag.match(/data-umami-event-from="([^"]+)"/)?.[1];
+    });
+    assert.ok(from.every(Boolean), `${path}: every mail link names its origin`);
+    assert.equal(new Set(from).size, from.length, `${path}: origins are distinct`);
+  }
+});
+
+test("current jobs are marked in both languages", async () => {
+  for (const [path, lang] of pages) {
+    const html = await read(path);
+    const label = lang === "es" ? "Actual" : "Current";
+    assert.equal(html.match(new RegExp(`class="current-dot[^"]*" role="img" aria-label="${label}"`, "g"))?.length, 2);
+    const person = jsonLd(html).find((node) => node["@type"] === "Person");
+    assert.deepEqual(person.worksFor, { "@type": "Organization", name: "Next Digital" });
+  }
+});
+
+test("each case study shows its diagram under the approach step", async () => {
+  for (const [path, lang] of pages) {
+    const html = await read(path);
+    const approach = lang === "es" ? "Enfoque" : "Approach";
+    const figures = html.match(/<figure[^>]*data-architecture/g) ?? [];
+    const underApproach = html.match(new RegExp(`<dt[^>]*>${approach}</dt>\\s*<dd[^>]*>(?:(?!</dd>).)*data-architecture`, "gs")) ?? [];
+    assert.ok(figures.length > 0, `${path} has diagrams`);
+    assert.equal(underApproach.length, figures.length);
+  }
+});
+
+test("the hero points to the highlighted project", async () => {
+  for (const [path] of pages) {
+    const html = await read(path);
+    const hero = html.match(/<section id="top".*?<\/section>/s)[0];
+    assert.match(hero, /<a href="#work-better-screenshoot"[^>]*>.*?Better Screenshoot\s*<\/a>/s);
+    assert.ok(html.includes('id="work-better-screenshoot"'));
+  }
+});

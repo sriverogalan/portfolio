@@ -8,7 +8,7 @@ interface Props {
 
 const { item } = Astro.props;
 const t = useTranslations(getLangFromUrl(Astro.url));
-const current = /(Present|Presente)$/.test(item.period);
+const current = item.current === true;
 const logos: Record<string, string> = {
   "Next Digital": "next.png",
   "Air Europa": "air.png",
