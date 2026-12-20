@@ -12,7 +12,7 @@ const dataUrl = async (path, type) =>
 
 const geist = await dataUrl("node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2", "font/woff2");
 const mono = await dataUrl("node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2", "font/woff2");
-const portrait = await dataUrl("public/assets/sergi-hero.jpg", "image/jpeg");
+const portrait = await dataUrl("src/assets/sergi.jpg", "image/jpeg");
 
 const outcomes = [
   ["+60%", "operational efficiency (estimate)"],

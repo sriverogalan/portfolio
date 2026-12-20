@@ -12,7 +12,7 @@ export function absoluteUrl(path: string, lang: string = "en"): string {
  * JSON-LD graph: the WebSite (Google uses its name as the site name in results)
  * and the Person behind it.
  */
-export function structuredData(lang: string = "en") {
+export function structuredData(lang: string = "en", image?: string) {
   const site = getSite(lang);
   const home = absoluteUrl("/", lang);
   const person = `${home}#person`;
@@ -37,7 +37,7 @@ export function structuredData(lang: string = "en") {
         jobTitle: site.role,
         description: site.description,
         url: home,
-        image: absoluteUrl("/assets/sergi@2x.jpg", lang),
+        image: image && absoluteUrl(image, lang),
         email: `mailto:${site.email}`,
         address: {
           "@type": "PostalAddress",

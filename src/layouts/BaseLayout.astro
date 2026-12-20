@@ -1,7 +1,12 @@
 ---
 import "@fontsource-variable/geist/index.css";
-import "@fontsource-variable/geist-mono/index.css";
 import "../styles/global.css";
+import { getImage } from "astro:assets";
+// Preload the Latin face every page renders first, so the text does not swap late.
+import geistLatin from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
+// Geist Mono only sets the figures (.num): its Latin face is all the page needs.
+import geistMonoLatin from "@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2?url";
+import portrait from "../assets/sergi.jpg";
 import { getSite } from "../data/site";
 import { absoluteUrl, structuredData } from "../utils/seo";
 import { getLangFromUrl, useTranslations } from "../i18n/ui";
@@ -30,7 +35,9 @@ const umamiSrc = import.meta.env.PUBLIC_UMAMI_SRC || "https://cloud.umami.is/scr
 const umamiDomains = new URL(siteData.url).hostname;
 const ogImageUrl = absoluteUrl(ogImage, lang);
 const ogImageAlt = `${siteData.shortName}, ${siteData.role} · ${t("hero.stack")}`;
-const schema = structuredData(lang);
+const schemaImage = await getImage({ src: portrait, format: "jpg" });
+const schema = structuredData(lang, schemaImage.src);
+const monoFace = `@font-face{font-family:"Geist Mono Variable";font-style:normal;font-display:swap;font-weight:100 900;src:url(${geistMonoLatin}) format("woff2-variations")}`;
 ---
 
 <!doctype html>
@@ -39,6 +46,8 @@ const schema = structuredData(lang);
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href={geistLatin} as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={monoFace} />
     <meta name="generator" content={Astro.generator} />
 
     <title>{title}</title>

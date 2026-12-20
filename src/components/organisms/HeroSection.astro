@@ -1,5 +1,7 @@
 ---
+import { Picture } from "astro:assets";
 import { getSite } from "../../data/site";
+import portrait from "../../assets/sergi.jpg";
 import { getProjects } from "../../data/projects";
 import Icon from "../atoms/Icon.astro";
 import { getLangFromUrl, useTranslations } from "../../i18n/ui";
@@ -37,14 +39,14 @@ const highlight = getProjects(lang).featuredProjects.find((project) => project.h
 
     <div class="flex justify-center lg:col-span-5 lg:justify-end">
       <figure class="portrait w-[clamp(14rem,70vw,17rem)] sm:w-[20rem] lg:w-[23rem]">
-        <img
-          src="/assets/sergi-hero.jpg"
-          srcset="/assets/sergi.jpg 460w, /assets/sergi-hero.jpg 720w, /assets/sergi@2x.jpg 920w"
+        <Picture
+          src={portrait}
+          formats={["avif", "webp"]}
+          widths={[460, 720, portrait.width]}
           sizes="(min-width: 1024px) 23rem, 20rem"
           alt={site.name}
-          width="720"
-          height="720"
           class="aspect-[4/4.4] w-full rounded-[0.9rem] object-cover object-[center_18%]"
+          loading="eager"
           decoding="async"
           fetchpriority="high"
         />
@@ -76,6 +78,10 @@ const highlight = getProjects(lang).featuredProjects.find((project) => project.h
 
   .portrait {
     isolation: isolate;
+  }
+
+  .portrait picture {
+    display: contents;
   }
 
   .portrait img {

@@ -108,3 +108,34 @@ test("client scripts do not ship the site copy", async () => {
     }
   }
 });
+
+test("photos ship as AVIF and WebP at several widths", async () => {
+  for (const [path] of pages) {
+    const html = await read(path);
+    const pictures = html.match(/<picture[ >].*?<\/picture>/gs) ?? [];
+    const hero = html.match(/<section id="top".*?<\/section>/s)[0];
+    assert.match(hero, /<picture[ >]/, "the portrait is a <picture>");
+    assert.equal(pictures.length, 4, "portrait plus three project screenshots");
+    for (const picture of pictures) {
+      for (const type of ["image/avif", "image/webp"]) {
+        const srcset = picture.match(new RegExp(`<source srcset="([^"]+)" type="${type}"`))?.[1];
+        assert.ok(srcset, `${type} source`);
+        assert.ok(srcset.split(",").length >= 2, `${type} has several widths`);
+      }
+      assert.match(picture, /<img [^>]*sizes="[^"]+"/);
+    }
+  }
+});
+
+test("Geist is preloaded and Geist Mono loads only its Latin face", async () => {
+  const { readdir } = await import("node:fs/promises");
+  const html = await read("index.html");
+  const preload = html.match(/<link rel="preload" href="([^"]+\.woff2)" as="font" type="font\/woff2" crossorigin>/);
+  assert.ok(preload, "a font preload");
+  assert.match(preload[1], /geist-latin-wght-normal/);
+  const styles = (await readdir(new URL("_astro/", dist))).filter((name) => name.endsWith(".css"));
+  const css = (await Promise.all(styles.map((name) => read(`_astro/${name}`)))).join("") + html;
+  assert.ok(css.includes(preload[1]), "the preloaded file is the one the page uses");
+  const monoFaces = css.match(/geist-mono-[a-z-]+-wght-normal/g) ?? [];
+  assert.deepEqual([...new Set(monoFaces)], ["geist-mono-latin-wght-normal"]);
+});

@@ -1,3 +1,8 @@
+import type { ImageMetadata } from "astro";
+import wurthShot from "../assets/work/wurth.jpg";
+import bohemi40Shot from "../assets/work/bohemi40.jpg";
+import betterScreenshootShot from "../assets/work/better-screenshoot.png";
+
 export type ProjectLink = {
   label: string;
   url: string;
@@ -26,10 +31,8 @@ export type Project = {
   /** Headline outcome, e.g. "+80% new customers". */
   impact?: string;
   links?: ProjectLink[];
-  /** Image path under /public, e.g. /assets/work/wurth.png */
-  image?: string;
-  imageWidth?: number;
-  imageHeight?: number;
+  /** Screenshot under src/assets, optimized by Astro at build time. */
+  image?: ImageMetadata;
   featured?: boolean;
   /** The project linked from the hero portrait. */
   highlight?: boolean;
@@ -65,9 +68,7 @@ const projects: Entry[] = [
         url: "https://play.google.com/store/apps/details?id=com.wurth.gestionepis&hl=es_419"
       }
     ],
-    image: "/assets/work/wurth.png",
-    imageWidth: 1024,
-    imageHeight: 827,
+    image: wurthShot,
     featured: true,
     content: {
       en: {
@@ -118,9 +119,7 @@ const projects: Entry[] = [
         url: "https://www.bohemi40rentacar.com"
       }
     ],
-    image: "/assets/work/bohemi40.png",
-    imageWidth: 1024,
-    imageHeight: 556,
+    image: bohemi40Shot,
     featured: true,
     content: {
       en: {
@@ -178,9 +177,7 @@ const projects: Entry[] = [
         url: "https://www.raycast.com/sriverogalan/better-screenshoot"
       }
     ],
-    image: "/assets/work/better-screenshoot-crop.png",
-    imageWidth: 1000,
-    imageHeight: 500,
+    image: betterScreenshootShot,
     featured: true,
     highlight: true,
     content: {
