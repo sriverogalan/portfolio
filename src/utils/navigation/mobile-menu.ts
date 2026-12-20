@@ -8,6 +8,9 @@ export function initMobileMenu() {
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", (open ? toggle.dataset.labelClose : toggle.dataset.labelOpen) ?? "");
     nav.hidden = !open;
+    // Lay out the closed state first; otherwise un-hiding and opening in the
+    // same frame skips the opening transition.
+    if (open) void nav.offsetHeight;
     nav.toggleAttribute("data-open", open);
     document.body.classList.toggle("overflow-hidden", open);
     background.forEach(el => el.inert = open);

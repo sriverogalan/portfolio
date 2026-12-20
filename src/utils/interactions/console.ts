@@ -1,5 +1,3 @@
-import { getSite } from "../../data/site";
-
 const SOURCE = "https://github.com/sriverogalan/portfolio";
 
 const copy = {
@@ -22,16 +20,17 @@ const copy = {
 /** A short note for whoever opens DevTools, in the page language. */
 export function greetConsole() {
   const lang = document.documentElement.lang === "es" ? "es" : "en";
-  const site = getSite(lang);
+  // The page passes these on <body> so the client bundle carries no site copy.
+  const site = document.body.dataset as { ownerName?: string; ownerRole?: string; ownerEmail?: string };
   const text = copy[lang];
   const badge = "background:#f7f8f8;color:#08090a;font-weight:600;padding:2px 6px;border-radius:4px";
   const title = "font-weight:600";
   const body = "font-weight:normal";
   console.log(
-    `%cSR%c ${site.shortName} · ${site.role}%c\n\n` +
+    `%cSR%c ${site.ownerName} · ${site.ownerRole}%c\n\n` +
       `${text.hello}\n${text.detail}\n\n` +
       `${text.stack}\n${text.source}: ${SOURCE}\n\n` +
-      `${text.hiring}: ${site.email}`,
+      `${text.hiring}: ${site.ownerEmail}`,
     badge,
     title,
     body,

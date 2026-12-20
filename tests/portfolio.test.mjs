@@ -48,6 +48,14 @@ test("failed scripts leave the content and mobile contact usable", async t => {
   assert.ok(await page.evaluate(() => [...document.querySelectorAll("[data-reveal]")].every(el => getComputedStyle(el).opacity === "1")));
 });
 
+test("mobile menu animates open", async t => {
+  const page = await visit(t, 390, 844, { reducedMotion: "no-preference" });
+  await page.click("[data-mobile-menu-toggle]");
+  const transitions = await page.evaluate(() =>
+    document.querySelector("[data-mobile-nav]").getAnimations({ subtree: true }).length);
+  assert.ok(transitions > 0, "opening the menu starts its transitions");
+});
+
 test("mobile menu keeps focus and restores it", async t => {
   const page = await visit(t, 390, 844);
   await page.click("[data-mobile-menu-toggle]");

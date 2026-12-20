@@ -96,3 +96,15 @@ test("the hero points to the highlighted project", async () => {
     assert.ok(html.includes('id="work-better-screenshoot"'));
   }
 });
+
+test("client scripts do not ship the site copy", async () => {
+  const { readdir } = await import("node:fs/promises");
+  const scripts = (await readdir(new URL("_astro/", dist))).filter((name) => name.endsWith(".js"));
+  assert.ok(scripts.length > 0);
+  for (const name of scripts) {
+    const js = await read(`_astro/${name}`);
+    for (const copy of ["Codiseñé el backend", "I co-designed the backend", "sriverogalan@gmail.com"]) {
+      assert.ok(!js.includes(copy), `${name} includes "${copy}"`);
+    }
+  }
+});

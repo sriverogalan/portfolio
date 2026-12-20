@@ -85,7 +85,7 @@ const schema = structuredData(lang);
     {!noindex && <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />}
 
   </head>
-  <body>
+  <body data-owner-name={siteData.shortName} data-owner-role={siteData.role} data-owner-email={siteData.email}>
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-bg"
