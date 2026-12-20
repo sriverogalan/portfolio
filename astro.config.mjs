@@ -10,7 +10,16 @@ export default defineConfig({
   // spaces between inline elements (e.g. "Role · Company · Year"). Keep the
   // HTML-aware compression from Astro 6.
   compressHTML: true,
-  integrations: [sitemap()],
+  // Emit src/pages/es/404.astro as es/404.html (not es/404/index.html), so
+  // static hosts that serve the nearest 404.html give Spanish visitors theirs.
+  build: { format: "preserve" },
+  trailingSlash: "always",
+  integrations: [
+    sitemap({
+      // Link each page to its other-language version (hreflang alternates).
+      i18n: { defaultLocale: "en", locales: { en: "en", es: "es" } },
+    }),
+  ],
   i18n: {
     defaultLocale: "en",
     locales: ["en", "es"],
