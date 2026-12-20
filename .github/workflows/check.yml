@@ -9,7 +9,8 @@ permissions:
 # A newer run for the same branch or PR cancels the older one.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # Only pull requests: every commit on main and develop keeps its own result.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   check:
     runs-on: ubuntu-latest

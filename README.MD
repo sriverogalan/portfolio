@@ -61,12 +61,12 @@ The Spanish 404 page builds to `es/404.html`. Hosts that serve the nearest `404.
 /es/*  /es/404.html  404
 ```
 
-Vercel serves only the root `404.html`.
+Vercel serves only the root `404.html`. On Coolify (static build, nginx), paste [`deploy/nginx.conf`](deploy/nginx.conf) into the application's Custom Nginx configuration.
 
 ### Pre-deploy checklist
 
 - [ ] Update `site` in `astro.config.mjs` and `src/data/site.ts`
-- [ ] Run `pnpm cv` after changing profile, work or skills
+- [ ] Run `pnpm og` and `pnpm cv` after changing profile, work or skills, then `pnpm build` again so `dist/` holds the new files
 - [ ] Run `pnpm lint && pnpm build && pnpm test:e2e`
 - [ ] Verify Lighthouse ≥ 95 (Performance, Accessibility, Best Practices, SEO)
 - [ ] Test keyboard navigation, focus states and `prefers-reduced-motion`

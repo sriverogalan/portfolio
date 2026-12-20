@@ -14,9 +14,10 @@ const cards = [
 
 await build({ root, logLevel: "error" });
 const server = await preview({ root, server: { host: "127.0.0.1", port: 4391 }, logLevel: "error" });
-// Prefer the installed Chrome; fall back to Playwright's own Chromium.
-const browser = await chromium.launch({ channel: "chrome" }).catch(() => chromium.launch());
+let browser;
 try {
+  // Prefer the installed Chrome; fall back to Playwright's own Chromium.
+  browser = await chromium.launch({ channel: "chrome" }).catch(() => chromium.launch());
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
   for (const [lang, path] of cards) {
     await page.goto(`http://127.0.0.1:${server.port}/og/${lang}/`, { waitUntil: "load" });
@@ -25,6 +26,6 @@ try {
     console.log(`Generated ${path}`);
   }
 } finally {
-  await browser.close();
+  await browser?.close();
   await server.stop();
 }
