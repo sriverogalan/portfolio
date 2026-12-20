@@ -139,3 +139,25 @@ test("Geist is preloaded and Geist Mono loads only its Latin face", async () => 
   const monoFaces = css.match(/geist-mono-[a-z-]+-wght-normal/g) ?? [];
   assert.deepEqual([...new Set(monoFaces)], ["geist-mono-latin-wght-normal"]);
 });
+
+test("each language shares its own image and CV", async () => {
+  const { access } = await import("node:fs/promises");
+  for (const [path, image] of [["index.html", "og.png"], ["es/index.html", "og-es.png"]]) {
+    const html = await read(path);
+    assert.match(html, new RegExp(`<meta property="og:image" content="${site}/${image}"`));
+    assert.match(html, new RegExp(`<meta name="twitter:image" content="${site}/${image}"`));
+  }
+  for (const file of ["og.png", "og-es.png", "Sergi_Rivero_CV.pdf", "Sergi_Rivero_CV_ES.pdf"]) {
+    await access(new URL(file, dist));
+  }
+});
+
+test("the share-card pages stay out of search", async () => {
+  const sitemap = await read("sitemap-0.xml");
+  assert.doesNotMatch(sitemap, /\/og\//);
+  for (const lang of ["en", "es"]) {
+    const html = await read(`og/${lang}/index.html`);
+    assert.match(html, new RegExp(`<html lang="${lang}"`));
+    assert.match(html, /<meta name="robots" content="noindex"/);
+  }
+});

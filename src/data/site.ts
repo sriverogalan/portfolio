@@ -39,7 +39,7 @@ const es: SiteMeta = {
   url: "https://sergirivero.dev",
   description:
     "Senior Backend Engineer (Java, Spring Boot) en Mallorca. Codiseñé el backend de la app de EPIs de Würth y lideré el nuevo frontend del ERP de Air Europa.",
-  ogImage: "/og.png",
+  ogImage: "/og-es.png",
   email: "sriverogalan@gmail.com",
   location: "Mallorca, España",
   locale: "es",

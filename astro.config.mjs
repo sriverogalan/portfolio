@@ -18,6 +18,8 @@ export default defineConfig({
     sitemap({
       // Link each page to its other-language version (hreflang alternates).
       i18n: { defaultLocale: "en", locales: { en: "en", es: "es" } },
+      // The share-card pages only exist for `pnpm og` to screenshot.
+      filter: (page) => !new URL(page).pathname.startsWith("/og/"),
     }),
   ],
   i18n: {
