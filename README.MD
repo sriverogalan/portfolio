@@ -27,7 +27,7 @@ Bilingual portfolio for a senior backend engineer. English lives at `/` and Span
 | `pnpm og` | Regenerate the share images `public/og.png` (English) and `public/og-es.png` (Spanish) from the site data |
 | `pnpm cv` | Regenerate `public/Sergi_Rivero_CV.pdf` (English) and `public/Sergi_Rivero_CV_ES.pdf` (Spanish) from the printable CV |
 | `pnpm exec playwright install chromium` | Install the test browser once |
-| `pnpm test:e2e` | Test the current production build with Playwright |
+| `pnpm test:e2e` | Test the current production build: static checks on `dist/` (SEO, links, language parity) and browser tests with Playwright and axe |
 
 ## Content and navigation
 
@@ -44,7 +44,7 @@ src/
   components/   atoms · molecules · organisms · templates
   data/         projects · experience · skills · links · site
   layouts/      BaseLayout.astro
-  pages/        index.astro
+  pages/        index.astro · 404.astro · es/ · og/
   styles/       global.css (design tokens via @theme)
   utils/        animations · navigation · interactions · seo · cn
 ```
@@ -52,6 +52,16 @@ src/
 ## Deploy
 
 Static output. Set the production URL in `astro.config.mjs` (`site`) before deploying to any static host (Cloudflare Pages, Vercel, Netlify).
+
+Run `pnpm build && pnpm test:e2e` to test the build output and the site in a browser. The tests read `dist/`, so build first.
+
+The Spanish 404 page builds to `es/404.html`. Hosts that serve the nearest `404.html` (Cloudflare Pages) use it automatically. Netlify needs this `_redirects` rule:
+
+```
+/es/*  /es/404.html  404
+```
+
+Vercel serves only the root `404.html`.
 
 ### Pre-deploy checklist
 

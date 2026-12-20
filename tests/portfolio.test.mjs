@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { chromium } from "playwright";
 import { preview } from "astro";
+import { AxeBuilder } from "@axe-core/playwright";
 
 let server, browser;
 before(async () => {
@@ -145,4 +146,20 @@ test("analytics distinguishes reading from passing through, copy tracks success"
   ]);
   assert.ok(events.some(([event]) => event === "email-copy"));
   assert.equal(await page.evaluate(() => window.copied), await page.getAttribute("[data-copy]", "data-copy"));
+});
+
+test("pages have no serious or critical accessibility violations", async t => {
+  // axe opens helper pages, which needs a browser context of its own.
+  const context = await browser.newContext({ baseURL: "http://127.0.0.1:" + server.port, viewport: { width: 1280, height: 800 }, reducedMotion: "reduce" });
+  t.after(() => context.close());
+  const page = await context.newPage();
+  for (const path of ["/", "/es/", "/404.html", "/es/404.html"]) {
+    await page.goto(path);
+    const { violations, passes } = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+    assert.ok(passes.length > 0, `axe ran on ${path}`);
+    const severe = violations.filter(v => ["serious", "critical"].includes(v.impact))
+      .map(v => `${v.id} (${v.nodes.length})`);
+    assert.deepEqual(severe, [], path);
+  }
 });

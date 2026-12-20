@@ -14,7 +14,7 @@ const t = useTranslations(lang);
     {nodes.map(([label, description], index) => (
       <>
         {index > 0 && <span class="block pl-4 text-accent" aria-hidden="true">↓</span>}
-        <details class="rounded-lg border border-line-strong px-3 open:border-accent/50">
+        <details data-architecture-node class="rounded-lg border border-line-strong px-3 open:border-accent/50">
           <summary class="cursor-pointer py-2 text-sm font-medium text-ink hover:text-accent">{label}</summary>
           <p class="pb-3 text-sm text-ink-2">{description}</p>
         </details>

@@ -161,3 +161,69 @@ test("the share-card pages stay out of search", async () => {
     assert.match(html, /<meta name="robots" content="noindex"/);
   }
 });
+
+const allPages = ["index.html", "es/index.html", "404.html", "es/404.html"];
+
+test("each home names itself as the canonical URL and the 404s stay out of search", async () => {
+  for (const [path, url] of [["index.html", `${site}/`], ["es/index.html", `${site}/es/`]]) {
+    const html = await read(path);
+    assert.deepEqual([...html.matchAll(/<link rel="canonical" href="([^"]+)">/g)].map((m) => m[1]), [url]);
+  }
+  for (const path of ["404.html", "es/404.html"]) {
+    const html = await read(path);
+    assert.doesNotMatch(html, /rel="canonical"/);
+    assert.match(html, /<meta name="robots" content="noindex">/);
+  }
+});
+
+test("both homes list every language version", async () => {
+  for (const [path] of pages) {
+    const html = await read(path);
+    const links = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map(([, lang, href]) => [lang, href]);
+    assert.deepEqual(links, [["en", `${site}/`], ["es", `${site}/es/`], ["x-default", `${site}/`]]);
+  }
+});
+
+test("robots.txt allows crawling and points to the sitemap", async () => {
+  const robots = await read("robots.txt");
+  assert.match(robots, /^User-agent: \*$/m);
+  assert.match(robots, /^Allow: \/$/m);
+  assert.doesNotMatch(robots, /^Disallow: \/\s*$/m);
+  assert.match(robots, new RegExp(`^Sitemap: ${site}/sitemap-index.xml$`, "m"));
+  const index = await read("sitemap-index.xml");
+  assert.deepEqual([...index.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]), [`${site}/sitemap-0.xml`]);
+});
+
+test("every internal link and asset resolves", async () => {
+  const { access } = await import("node:fs/promises");
+  for (const path of allPages) {
+    const html = await read(path);
+    const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+    const missing = [...html.matchAll(/\shref="#([^"]+)"/g)].map((m) => m[1]).filter((id) => !ids.has(id));
+    assert.deepEqual(missing, [], `${path}: anchors without a target`);
+    const targets = [...html.matchAll(/\s(?:href|src)="(\/(?!\/)[^"#?]*)/g)].map((m) => m[1]);
+    assert.ok(targets.length > 0, `${path} has root-relative links`);
+    for (const target of new Set(targets)) {
+      const file = target.endsWith("/") ? `${target.slice(1)}index.html` : target.slice(1);
+      await assert.doesNotReject(access(new URL(decodeURI(file), dist)), `${path}: ${target} is not in dist`);
+    }
+  }
+});
+
+test("English and Spanish show the same entries", async () => {
+  const [en, es] = await Promise.all(pages.map(([path]) => read(path)));
+  const all = (html, pattern) => [...html.matchAll(pattern)].map((m) => m[1]);
+  const nodesPerDiagram = (html) =>
+    (html.match(/<figure[^>]*data-architecture.*?<\/figure>/gs) ?? []).map((figure) => figure.match(/data-architecture-node/g)?.length ?? 0);
+  const views = [
+    ["experience", (html) => all(html, /data-experience="([^"]+)"/g)],
+    ["architecture", nodesPerDiagram],
+    ["engineering", (html) => all(html, /data-note="([^"]+)"/g)],
+    ["projects", (html) => all(html, /\sid="(work-[^"]+)"/g)],
+  ];
+  for (const [name, view] of views) {
+    const english = view(en);
+    assert.ok(english.length > 0, `${name} has entries`);
+    assert.deepEqual(view(es), english, `${name} differs between languages`);
+  }
+});
