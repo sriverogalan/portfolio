@@ -24,16 +24,23 @@ Quoted verbatim from `docs/auditoria-2026-12-19/hallazgos.md` (the audit the use
 
 ## Tasks
 
-- [ ] T1 — S14 — inline — repo hygiene — commit: —
-- [ ] T2 — S1, S7, S3 — inline — SEO: one Person id, sitemap i18n, Spanish 404 — commit: —
-- [ ] T3 — S6, S8, S9, S10 — inline — data-driven current job, case beats, hero project, analytics name — commit: —
-- [ ] T4 — S11, S12 — inline — mobile menu animation, console data attributes — commit: —
-- [ ] T5 — S4, S5 — inline — Astro `<Picture>` and font loading — commit: —
-- [ ] T6 — S2 — inline — per-language OG images and CV PDFs from data — commit: —
-- [ ] T7 — S13 — inline — tests for SEO/404/sitemap/robots/data parity/a11y, CI triggers — commit: —
+- [x] T1 — S14 — inline — repo hygiene — commit: 8bb0e55
+- [x] T2 — S1, S7, S3 — inline — SEO: one Person id, sitemap i18n, Spanish 404 — commit: 941368d
+- [x] T3 — S6, S8, S9, S10 — inline — data-driven current job, case beats, hero project, analytics name — commit: bfc241a
+- [x] T4 — S11, S12 — inline — mobile menu animation, console data attributes — commit: f760d2f
+- [x] T5 — S4, S5 — inline — Astro `<Picture>` and font loading — commit: 5367c89
+- [x] T6 — S2 — gentle-ai-worker — per-language OG images and CV PDFs from data — commit: 3f38881
+- [x] T7 — S13 — inline + gentle-ai-worker — tests for SEO/404/sitemap/robots/data parity/a11y, CI triggers — commits: b38981d, 0bd003d
 
 ## Log
 
 - L1 — User (2026-12-20): "puedes empezar el bloque de prioridad. alta y media y no pares hasta tener ambos" (after listing the audit findings: alta = 1–4, media = 5–14).
 - L2 — No human can answer questions in this session: delivery mode `feature-branch-chain` chosen automatically; branch `feat/audit-high-medium` created from `develop`.
 - L3 — `docs/` is gitignored, so the audit stays local; this document lives in `odd/tasks/`.
+- L4 — S1 evidence: a RED test passed on the base: `absoluteUrl("/", lang)` resolves against `site.url`, so both languages already emitted `https://sergirivero.dev/#person`. The audit finding was a false positive; `tests/build.test.mjs` now pins it.
+- L5 — S3 decision: `build.format: "preserve"` + `trailingSlash: "always"` so `src/pages/es/404.astro` builds to `es/404.html` (Cloudflare Pages serves the nearest 404.html) while URLs keep the trailing slash in canonical and sitemap. Netlify/Vercel need host config (documented in README in T7).
+- L6 — e2e needs Playwright Chromium rev 1259; installed under `$TMPDIR/pw-browsers` (PLAYWRIGHT_BROWSERS_PATH) to avoid writing outside the project.
+- L7 — S6: print-only CV mail link is excluded from the analytics rule (never clicked on screen).
+- L8 — T6 done by gentle-ai-worker (context backstop). OG card is `src/pages/og/[lang]/index.astro` (noindex, filtered from the sitemap); `pnpm og` builds then screenshots. Stack line now reads "Java · Spring Boot" (from `hero.stack`).
+- L9 — T7 CI part committed alone as `b38981d` (risk item 5); native review consent relayed to the user, pending answer.
+- L10 — T7 tests pinned existing behaviour (no RED); full suite 29/29, lint 0 errors. Not done by decision: Lighthouse, and stale og.png/CV detection (OS-dependent rendering makes a CI pixel diff unreliable).
