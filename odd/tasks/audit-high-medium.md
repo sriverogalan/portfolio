@@ -45,6 +45,7 @@ Quoted verbatim from `docs/auditoria-2026-12-19/hallazgos.md` (the audit the use
 - [x] T7 — S13 — inline + gentle-ai-worker — tests for SEO/404/sitemap/robots/data parity/a11y, CI triggers — commits: b38981d, 0bd003d
 - [x] T8 — S15-S23 — inline (two workers stalled before editing) — low-priority findings and review test follow-ups — commits: 58ee8a0, 6831801, fb479f6
 - [x] T9 — S24 (nginx part pending merge) — gentle-ai-worker (orca computer use) — Coolify healthcheck + pre environment (nginx after merge) — commit: none (server config)
+- [x] T10 — S24 (nginx remainder) — gentle-ai-worker (orca computer use) — Spanish 404 nginx config on pre and prod — commit: none (server config)
 
 ## Log
 
@@ -63,3 +64,5 @@ Quoted verbatim from `docs/auditoria-2026-12-19/hallazgos.md` (the audit the use
 - L13 — User chose healthcheck + nginx-after-merge; instead of per-PR previews: "lo de la preview podemos hacer que develop sea pre y que apunte a otra para verlo antes de nada"; domain: sslip.io. GUI note: actions only land with --restore-window (window on another Space); one coordinate click opened Builder selection by mistake (closed, unchanged).
 - L14 — T9 done (except nginx after merge): prod deploys `main` (auto-deploy on push), Railpack static nginx:alpine; prod healthcheck GET localhost:80/ → 200 enabled, pending next prod deploy (not redeployed). Pre env "pre" = clone app fcyz1ytlkxiloutkf763q2jd on branch develop, http://fcyz1ytlkxiloutkf763q2jd.45.134.39.142.sslip.io, auto-deploy on push to develop, healthy, / and /es/ 200.
 - L15 — T8 done inline after two worker stalls (no edits). `languages` kept (used by OG route); `sharp` kept (Picture). data-slide/data-slide-label removed as unread (S19 Engineering item moot). RED observed for S17, S19, S20, S21; S23 og-image exact compare pinned existing behaviour. lint 0 errors, 35/35, home screenshots identical vs 57c72f6 at 1366/390 en+es (reduced motion).
+- L16 — User (2026-12-21): "creo que la puedes pasar a develop y pasarlo a main". PR #6 merged into develop (422f970); pre redeployed and verified; PR #7 develop→main merged (9292d66), prod auto-deploying.
+- L17 — T10 done: Coolify "Generate Default" asks for the account password, so the base config was read from the running container (/etc/nginx/conf.d/default.conf) instead. Saved on pre then prod, both redeployed healthy; prod /es/no-existe/ → 404 "Esta página se ha perdido", /no-existe/ → 404 "This page wandered off". Prod healthcheck now active. `deploy/nginx.conf` synced to the deployed text. Feature closed.
