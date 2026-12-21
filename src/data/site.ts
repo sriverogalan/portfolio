@@ -10,7 +10,6 @@ export type SiteMeta = {
   ogImage: string;
   email: string;
   location: string;
-  locale: string;
   about: string;
 };
 
@@ -26,7 +25,6 @@ const en: SiteMeta = {
   ogImage: "/og.png",
   email: "sriverogalan@gmail.com",
   location: "Mallorca, Spain",
-  locale: "en",
   about: "I start by listening to the people who use the product. With the team, I agree on priorities, share responsibility and review what we learned after each release.",
 };
 
@@ -42,7 +40,6 @@ const es: SiteMeta = {
   ogImage: "/og-es.png",
   email: "sriverogalan@gmail.com",
   location: "Mallorca, España",
-  locale: "es",
   about: "Primero escucho a quienes usan el producto. Con el equipo acuerdo prioridades, comparto responsabilidades y reviso qué podemos mejorar tras cada entrega.",
 };
 
