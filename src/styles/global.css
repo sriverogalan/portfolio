@@ -119,9 +119,6 @@
     }
   }
 
-  .section-pad {
-    padding-block: var(--spacing-section);
-  }
 
   .slide {
     position: relative;
@@ -134,14 +131,6 @@
 
   }
 
-  /* Hairline panel: surface lifted by a border and a faint top highlight */
-  .panel {
-    position: relative;
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-line);
-    border-radius: 1.25rem;
-    box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.04);
-  }
 
   .num {
     font-family: var(--font-mono);
@@ -212,17 +201,6 @@
     transform: translate(1.5px, -1.5px);
   }
 
-  /* Inline list: items never break inside, separators never start a line */
-  .dot-list > li {
-    display: inline-block;
-    white-space: nowrap;
-  }
-
-  .dot-list > li:not(:last-child)::after {
-    content: "·";
-    margin-inline: 0.45em;
-    color: var(--color-ink-3);
-  }
 
 }
 

@@ -1,7 +1,12 @@
 ---
 import "@fontsource-variable/geist/index.css";
-import "@fontsource-variable/geist-mono/index.css";
 import "../styles/global.css";
+import { getImage } from "astro:assets";
+// Preload the Latin face every page renders first, so the text does not swap late.
+import geistLatin from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
+// Geist Mono only sets the figures (.num): its Latin face is all the page needs.
+import geistMonoLatin from "@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2?url";
+import portrait from "../assets/sergi.jpg";
 import { getSite } from "../data/site";
 import { absoluteUrl, structuredData } from "../utils/seo";
 import { getLangFromUrl, useTranslations } from "../i18n/ui";
@@ -27,10 +32,12 @@ const esHref = new URL("/es/", Astro.site).toString();
 // Cookie-free analytics (Umami). Off unless PUBLIC_UMAMI_WEBSITE_ID is set at build time.
 const umamiId = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID;
 const umamiSrc = import.meta.env.PUBLIC_UMAMI_SRC || "https://cloud.umami.is/script.js";
-const umamiDomains = new URL(siteData.url).hostname;
-const ogImageUrl = absoluteUrl(ogImage, lang);
+const umamiDomains = new URL(import.meta.env.SITE).hostname;
+const ogImageUrl = absoluteUrl(ogImage);
 const ogImageAlt = `${siteData.shortName}, ${siteData.role} · ${t("hero.stack")}`;
-const schema = structuredData(lang);
+const schemaImage = await getImage({ src: portrait, format: "jpg" });
+const schema = structuredData(lang, schemaImage.src);
+const monoFace = `@font-face{font-family:"Geist Mono Variable";font-style:normal;font-display:swap;font-weight:100 900;src:url(${geistMonoLatin}) format("woff2-variations")}`;
 ---
 
 <!doctype html>
@@ -39,6 +46,8 @@ const schema = structuredData(lang);
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href={geistLatin} as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={monoFace} />
     <meta name="generator" content={Astro.generator} />
 
     <title>{title}</title>
@@ -85,7 +94,7 @@ const schema = structuredData(lang);
     {!noindex && <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />}
 
   </head>
-  <body>
+  <body data-owner-name={siteData.shortName} data-owner-role={siteData.role} data-owner-email={siteData.email}>
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-bg"

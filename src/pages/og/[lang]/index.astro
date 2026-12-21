@@ -1,0 +1,14 @@
+---
+// Share-card source for `pnpm og` (one per language). Not linked, not indexed,
+// and left out of the sitemap in astro.config.mjs.
+import OgCard from "../../../components/templates/OgCard.astro";
+import { languages } from "../../../i18n/ui";
+
+export function getStaticPaths() {
+  return Object.keys(languages).map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: keyof typeof languages };
+---
+
+<OgCard lang={lang} />

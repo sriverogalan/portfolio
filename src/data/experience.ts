@@ -1,14 +1,18 @@
+import type { Lang } from "../i18n/ui";
+
 export type Experience = {
   company: string;
   role: string;
   /** e.g. "Jun 2024 - Oct 2025" */
   period: string;
+  /** Still working there: shown as current and used as the employer in search data. */
+  current?: boolean;
   /** One line of impact. */
   summary: string;
   detail?: string;
 };
 
-export function getMentoring(lang: string) {
+export function getMentoring(lang: Lang) {
   return lang === "es"
     ? "He mentorizado a unos cinco desarrolladores junior entre Air Europa, Límit y Next Digital."
     : "I’ve mentored around five junior developers across Air Europa, Límit and Next Digital.";
@@ -20,6 +24,7 @@ const en: Experience[] = [
     detail: "I upgraded dependencies and validated each Acciona Flights service with tests before the Google Cloud support deadline. At Würth, I co-designed the Spring Boot backend.",
     role: "Senior Software Engineer",
     period: "Oct 2025 - Present",
+    current: true,
     summary:
       "Migrated existing Acciona Flights microservices to Java 21 in under two weeks.",
   },
@@ -28,6 +33,7 @@ const en: Experience[] = [
     detail: "I also built a construction ERP used by four companies and an online store for a Mallorca fashion brand.",
     role: "Product Engineer",
     period: "2022 - Present",
+    current: true,
     summary:
       "Built Bohemi40, a car rental platform handling around 1,000 bookings a year.",
   },
@@ -62,6 +68,7 @@ const es: Experience[] = [
     detail: "En Acciona Flights actualicé dependencias y validé cada servicio con pruebas antes del fin del soporte en Google Cloud. En Würth codiseñé el backend con Spring Boot.",
     role: "Ingeniero de software senior",
     period: "Oct 2025 - Presente",
+    current: true,
     summary:
       "Migré microservicios de Acciona Flights a Java 21 en menos de dos semanas.",
   },
@@ -70,6 +77,7 @@ const es: Experience[] = [
     detail: "También desarrollé un ERP de construcción que utilizan cuatro empresas y una tienda online para una marca de moda de Mallorca.",
     role: "Ingeniero de producto",
     period: "2022 - Presente",
+    current: true,
     summary:
       "Desarrollé Bohemi40, una plataforma de alquiler de coches que gestiona unas 1.000 reservas al año.",
   },
@@ -98,6 +106,6 @@ const es: Experience[] = [
   },
 ];
 
-export function getExperience(lang: string = "en"): Experience[] {
+export function getExperience(lang: Lang = "en"): Experience[] {
   return lang === "es" ? es : en;
 }

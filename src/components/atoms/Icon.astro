@@ -1,13 +1,13 @@
 ---
-// Tabler outline icons, vendored into src/icons for reliable bundling.
-import github from "../../icons/brand-github.svg?raw";
-import linkedin from "../../icons/brand-linkedin.svg?raw";
-import mail from "../../icons/mail.svg?raw";
-import download from "../../icons/download.svg?raw";
-import arrowUpRight from "../../icons/arrow-up-right.svg?raw";
-import arrowRight from "../../icons/arrow-right.svg?raw";
-import external from "../../icons/external-link.svg?raw";
-import type { IconName } from "../../data/links";
+// Tabler outline icons, imported from @tabler/icons like SkillIcon.
+import arrowUpRight from "@tabler/icons/outline/arrow-up-right.svg?raw";
+import arrowRight from "@tabler/icons/outline/arrow-right.svg?raw";
+
+const icons = {
+  "arrow-up-right": arrowUpRight,
+  "arrow-right": arrowRight,
+};
+type IconName = keyof typeof icons;
 
 interface Props {
   name: IconName;
@@ -17,16 +17,6 @@ interface Props {
 }
 
 const { name, size = 20, class: className, "stroke-width": strokeWidth = 1.75 } = Astro.props;
-
-const icons: Record<IconName, string> = {
-  github,
-  linkedin,
-  mail,
-  download,
-  "arrow-up-right": arrowUpRight,
-  "arrow-right": arrowRight,
-  external,
-};
 
 // Normalize the raw SVG: drop fixed dimensions and let CSS/props control size & stroke.
 const svg = icons[name]

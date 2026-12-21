@@ -1,16 +1,17 @@
 ---
-import icon0 from "@tabler/icons/outline/coffee.svg?raw";
-import icon1 from "@tabler/icons/outline/leaf.svg?raw";
-import icon2 from "@tabler/icons/outline/api.svg?raw";
-import icon3 from "@tabler/icons/outline/components.svg?raw";
-import icon4 from "@tabler/icons/outline/hexagon.svg?raw";
-import icon5 from "@tabler/icons/outline/brand-vue.svg?raw";
-import icon6 from "@tabler/icons/outline/brand-react.svg?raw";
-import icon7 from "@tabler/icons/outline/brand-typescript.svg?raw";
-import icon8 from "@tabler/icons/outline/database.svg?raw";
-import icon9 from "@tabler/icons/outline/brand-mysql.svg?raw";
-import icon10 from "@tabler/icons/outline/stack-2.svg?raw";
-import icon11 from "@tabler/icons/outline/brand-docker.svg?raw";
+import coffee from "@tabler/icons/outline/coffee.svg?raw";
+import leaf from "@tabler/icons/outline/leaf.svg?raw";
+import api from "@tabler/icons/outline/api.svg?raw";
+import components from "@tabler/icons/outline/components.svg?raw";
+import hexagon from "@tabler/icons/outline/hexagon.svg?raw";
+import vue from "@tabler/icons/outline/brand-vue.svg?raw";
+import react from "@tabler/icons/outline/brand-react.svg?raw";
+import typescript from "@tabler/icons/outline/brand-typescript.svg?raw";
+import database from "@tabler/icons/outline/database.svg?raw";
+import mysql from "@tabler/icons/outline/brand-mysql.svg?raw";
+import stack from "@tabler/icons/outline/stack-2.svg?raw";
+import docker from "@tabler/icons/outline/brand-docker.svg?raw";
+import vite from "@tabler/icons/outline/brand-vite.svg?raw";
 import gitlab from "@tabler/icons/outline/brand-gitlab.svg?raw";
 import github from "@tabler/icons/outline/brand-github.svg?raw";
 import shield from "@tabler/icons/outline/shield-check.svg?raw";
@@ -18,37 +19,37 @@ import testing from "@tabler/icons/outline/test-pipe.svg?raw";
 
 interface Props { skill: string }
 const icons: Record<string, [string, string]> = {
-  "Java 8–21": [icon0, "#ff914d"],
-  "Spring Boot": [icon1, "#83c652"],
-  "REST": [icon2, "#9aa9ff"],
-  "DDD": [icon3, "#9aa9ff"],
-  "Hexagonal": [icon4, "#9aa9ff"],
-  "Atomic Design": [icon3, "#9aa9ff"],
-  "Vite": [icon4, "#ac88ff"],
-  "Vue": [icon5, "#42b883"],
-  "React": [icon6, "#61dafb"],
-  "TypeScript": [icon7, "#519def"],
-  "PostgreSQL": [icon8, "#7faed4"],
-  "MySQL": [icon9, "#5fa7d0"],
-  "Redis": [icon10, "#ff594a"],
-  "Docker": [icon11, "#2496ed"],
+  "Java 8–21": [coffee, "#ff914d"],
+  "Spring Boot": [leaf, "#83c652"],
+  "REST": [api, "#9aa9ff"],
+  "DDD": [components, "#9aa9ff"],
+  "Hexagonal": [hexagon, "#9aa9ff"],
+  "Atomic Design": [components, "#9aa9ff"],
+  "Vite": [vite, "#ac88ff"],
+  "Vue": [vue, "#42b883"],
+  "React": [react, "#61dafb"],
+  "TypeScript": [typescript, "#519def"],
+  "PostgreSQL": [database, "#7faed4"],
+  "MySQL": [mysql, "#5fa7d0"],
+  "Redis": [stack, "#ff594a"],
+  "Docker": [docker, "#2496ed"],
   "GitLab CI": [gitlab, "#fc6d26"],
   "GitHub Actions": [github, "#ffffff"],
-  "JPA": [icon8, "#9aa9ff"],
-  "Hibernate": [icon8, "#c8ac72"],
-  "Oracle": [icon8, "#ff665e"],
-  "PL/SQL": [icon8, "#ff665e"],
+  "JPA": [database, "#9aa9ff"],
+  "Hibernate": [database, "#c8ac72"],
+  "Oracle": [database, "#ff665e"],
+  "PL/SQL": [database, "#ff665e"],
   "Spring Security": [shield, "#83c652"],
   "JWT": [shield, "#ef82ba"],
   "Keycloak": [shield, "#53bde7"],
   "JUnit": [testing, "#83c652"],
   "Mockito": [testing, "#83c652"],
-  "Testcontainers": [icon11, "#2496ed"],
+  "Testcontainers": [docker, "#2496ed"],
   "ArchUnit": [testing, "#9aa9ff"],
-  "Monolitos modulares": [icon3, "#9aa9ff"],
-  "Modular monoliths": [icon3, "#9aa9ff"],
+  "Monolitos modulares": [components, "#9aa9ff"],
+  "Modular monoliths": [components, "#9aa9ff"],
 };
-const [svg, color] = icons[Astro.props.skill] ?? [icon2, "#9aa9ff"];
+const [svg, color] = icons[Astro.props.skill] ?? [api, "#9aa9ff"];
 ---
 <span class="icon" aria-hidden="true" style={{ "--brand": color }} set:html={svg} />
 <style>

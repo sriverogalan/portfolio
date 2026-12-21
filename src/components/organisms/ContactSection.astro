@@ -10,7 +10,7 @@ const t = useTranslations(lang);
 const profiles = getSocialLinks(lang).filter(link => link.external);
 ---
 
-<div id="contact" data-spy="#contact" data-slide-label={t("nav.contact")} class="contact relative" aria-labelledby="contact-title" role="region">
+<div id="contact" data-spy="#contact" class="contact relative" aria-labelledby="contact-title" role="region">
   <div class="relative grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
     <div class="lg:col-span-6">
       <h2 id="contact-title" class="font-display text-headline font-medium text-ink" data-reveal>
@@ -20,7 +20,7 @@ const profiles = getSocialLinks(lang).filter(link => link.external);
     </div>
 
     <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:col-span-6 lg:justify-end" data-reveal>
-      <a href={`mailto:${site.email}`} class="btn btn-primary num text-sm" data-umami-event="email-click">{site.email}</a>
+      <a href={`mailto:${site.email}`} class="btn btn-primary num text-sm" data-umami-event="mail-click" data-umami-event-from="contact">{site.email}</a>
       <button hidden data-failed={t("contact.failed")}
         type="button"
         class="copy btn btn-ghost"

@@ -12,9 +12,7 @@ const workTitle = t("section.selectedWork.title");
 <section id="work" class="border-t border-line" aria-labelledby="work-title">
   <h2 id="work-title" class="sr-only">{workTitle}</h2>
   {featuredProjects.map((project, i) => (
-    <div id={`work-${project.slug}`} class="slide work-slide" data-slide data-spy="#work"
-      data-slide-label={project.title} data-project={project.slug}>
-      <span class="absolute top-0" id={i === 0 ? "work-lead" : `slide-${project.slug}`}></span>
+    <div id={`work-${project.slug}`} class="slide work-slide" data-spy="#work" data-project={project.slug}>
       <div class="container-page w-full">
         <ProjectSlide project={project} reverse={i % 2 === 1} index={i + 1} total={featuredProjects.length} />
       </div>

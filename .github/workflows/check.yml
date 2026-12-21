@@ -1,7 +1,16 @@
 name: Portfolio
-on: [push, pull_request]
+# Branch pushes run on the default branches only; pull requests run once.
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
 permissions:
   contents: read
+# A newer run for the same branch or PR cancels the older one.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  # Only pull requests: every commit on main and develop keeps its own result.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   check:
     runs-on: ubuntu-latest

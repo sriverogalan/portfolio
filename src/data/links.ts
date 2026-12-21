@@ -1,3 +1,4 @@
+import type { Lang } from "../i18n/ui";
 import { getSite } from "./site";
 
 export type IconName =
@@ -16,7 +17,7 @@ export type SocialLink = {
   external?: boolean;
 };
 
-export function getSocialLinks(lang: string = "en"): SocialLink[] {
+export function getSocialLinks(lang: Lang = "en"): SocialLink[] {
   const site = getSite(lang);
   return [
     {

@@ -10,7 +10,7 @@ const title = useTranslations(lang)("section.engineering.title");
     <SectionHeading id="engineering-title" title={title} />
     <div class="border-b border-line">
       {notes.map(note => (
-        <details class="group border-t border-line">
+        <details data-note={note.topic} class="group border-t border-line">
           <summary class="grid cursor-pointer list-none grid-cols-[1fr_auto] items-baseline gap-2 py-6 hover:text-accent sm:grid-cols-[24%_1fr_auto]">
             <span class="num text-sm text-ink-3">{note.topic}</span>
             <span class="col-start-1 text-xl font-medium tracking-tight sm:col-start-2 lg:text-2xl">{note[lang].title}</span>

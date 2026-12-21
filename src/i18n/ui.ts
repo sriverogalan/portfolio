@@ -110,13 +110,15 @@ export const ui = {
   },
 } as const;
 
-export function getLangFromUrl(url: URL) {
+export type Lang = keyof typeof ui;
+
+export function getLangFromUrl(url: URL): Lang {
   const [, lang] = url.pathname.split("/");
-  if (lang in ui) return lang as keyof typeof ui;
+  if (lang in ui) return lang as Lang;
   return defaultLang;
 }
 
-export function useTranslations(lang: keyof typeof ui) {
+export function useTranslations(lang: Lang) {
   return function t(key: keyof typeof ui[typeof defaultLang]) {
     return ui[lang][key] || ui[defaultLang][key];
   };

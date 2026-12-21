@@ -8,7 +8,7 @@ interface Props {
 
 const { item } = Astro.props;
 const t = useTranslations(getLangFromUrl(Astro.url));
-const current = /(Present|Presente)$/.test(item.period);
+const current = item.current === true;
 const logos: Record<string, string> = {
   "Next Digital": "next.png",
   "Air Europa": "air.png",
@@ -20,7 +20,7 @@ const Wrapper = item.detail ? "details" : "div";
 const Row = item.detail ? "summary" : "div";
 ---
 
-<li class="border-t border-line" data-reveal>
+<li class="border-t border-line" data-reveal data-experience={item.company}>
   <Wrapper>
     <Row class="row relative grid list-none gap-2 py-5 pr-8 sm:grid-cols-[9rem_1fr] sm:gap-x-6 lg:grid-cols-12 lg:items-baseline">
       <span class="num relative flex items-center whitespace-nowrap text-xs text-ink-3 lg:col-span-2">
