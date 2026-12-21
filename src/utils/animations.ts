@@ -16,4 +16,8 @@ export function initSite() {
   });
   initReveals();
   initAnalytics();
+  // The build year is only a fallback; show the visitor's current year.
+  document.querySelectorAll<HTMLElement>("[data-year]").forEach(el => {
+    el.textContent = String(new Date().getFullYear());
+  });
 }

@@ -1,14 +1,13 @@
 ---
 import { getSite } from "../../data/site";
-import { getLangFromUrl, useTranslations } from "../../i18n/ui";
+import { getLangFromUrl } from "../../i18n/ui";
 
 const lang = getLangFromUrl(Astro.url);
 const site = getSite(lang);
-const t = useTranslations(lang);
 const words = site.about.split(" ");
 ---
 
-<div aria-label={t("section.about.label")} role="region">
+<div>
   <p data-read-along class="read max-w-[31ch] font-display text-[clamp(1.6rem,3.4vw,2.5rem)] font-medium leading-[1.22] tracking-[-0.03em] text-ink">
     {words.map((word) => <><span data-read-word>{word}</span>{" "}</>)}
   </p>

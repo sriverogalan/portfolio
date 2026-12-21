@@ -144,8 +144,9 @@ test("each language shares its own image and CV", async () => {
   const { access } = await import("node:fs/promises");
   for (const [path, image] of [["index.html", "og.png"], ["es/index.html", "og-es.png"]]) {
     const html = await read(path);
-    assert.match(html, new RegExp(`<meta property="og:image" content="${site}/${image}"`));
-    assert.match(html, new RegExp(`<meta name="twitter:image" content="${site}/${image}"`));
+    const meta = (attr, name) => html.match(new RegExp(`<meta ${attr}="${name}" content="([^"]*)"`))?.[1];
+    assert.equal(meta("property", "og:image"), `${site}/${image}`);
+    assert.equal(meta("name", "twitter:image"), `${site}/${image}`);
   }
   for (const file of ["og.png", "og-es.png", "Sergi_Rivero_CV.pdf", "Sergi_Rivero_CV_ES.pdf"]) {
     await access(new URL(file, dist));
@@ -244,4 +245,29 @@ test("the site URL is written only in astro.config.mjs", async () => {
     if ((await readFile(file, "utf8")).includes("sergirivero.dev")) offenders.push(relative(fileURLToPath(root), file));
   }
   assert.deepEqual(offenders, []);
+});
+
+test("each share card shows one outcome per featured project, with the home page's figures", async () => {
+  for (const [home, card] of [["index.html", "og/en/index.html"], ["es/index.html", "og/es/index.html"]]) {
+    const homeHtml = await read(home);
+    const cardHtml = await read(card);
+    const figures = [...cardHtml.matchAll(/<p class="fig"[^>]*>([^<]*)<\/p>/g)].map(([, fig]) => fig.trim());
+    const projects = homeHtml.match(/<div id="work-[^"]+"/g) ?? [];
+    assert.equal(figures.length, projects.length, `${card}: one figure per featured project`);
+    const homeFigures = [...homeHtml.matchAll(/data-count="(\d+)" data-count-prefix="([^"]*)" data-count-suffix="([^"]*)"/g)]
+      .map(([, value, prefix, suffix]) => `${prefix}${value}${suffix}`);
+    assert.deepEqual(figures.filter((fig) => /\d/.test(fig)), homeFigures);
+  }
+});
+
+test("the About section and the language switch are labelled", async () => {
+  for (const [path, lang, other, about] of [["index.html", "en", "es", "About"], ["es/index.html", "es", "en", "Sobre mí"]]) {
+    const html = await read(path);
+    assert.match(html, new RegExp(`<section id="about"[^>]*aria-label="${about}"`));
+    assert.doesNotMatch(html, /<div aria-label="[^"]*" role="region">/, "no unnamed nested region");
+    const toggle = html.match(/<a [^>]*data-lang-switch[^>]*>/)[0];
+    assert.match(toggle, new RegExp(`\\slang="${other}"`));
+    assert.match(toggle, new RegExp(`hreflang="${other}"`));
+    assert.match(html, new RegExp(`<html lang="${lang}"`));
+  }
 });

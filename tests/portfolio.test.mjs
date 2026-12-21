@@ -92,7 +92,7 @@ test("native scroll updates language and contact", async t => {
   await page.waitForFunction(() => location.hash === "#work-bohemi40");
   assert.equal(await page.locator("[data-lang-switch]").evaluate(a => a.pathname + a.hash), "/#work-bohemi40");
   await page.click('header a[href="#contact"]');
-  await page.waitForSelector('header a[href="#contact"][aria-current]');
+  await page.waitForSelector('header a[href="#contact"][aria-current="location"]');
   assert.ok(await page.evaluate(() => document.querySelector("#contact").getBoundingClientRect().bottom <= innerHeight));
 });
 
@@ -162,4 +162,24 @@ test("pages have no serious or critical accessibility violations", async t => {
       .map(v => `${v.id} (${v.nodes.length})`);
     assert.deepEqual(severe, [], path);
   }
+});
+
+test("counters start at zero instead of flashing their final value", async t => {
+  const page = await visit(t, 1366, 768, { reducedMotion: "no-preference" }, "/");
+  const first = await page.locator("[data-count]").first().textContent();
+  assert.match(first.trim(), /^[+-]?0%?$/);
+});
+
+test("counters show their final value with reduced motion", async t => {
+  const page = await visit(t, 1366, 768, {}, "/");
+  const values = await page.locator("[data-count]").evaluateAll(els => els.map(el => [el.textContent.trim(), el.dataset.countPrefix + el.dataset.count + el.dataset.countSuffix]));
+  for (const [shown, final] of values) assert.equal(shown, final);
+});
+
+test("the footer shows the current year", async t => {
+  const page = await browser.newPage({ baseURL: "http://127.0.0.1:" + server.port });
+  t.after(() => page.close());
+  await page.clock.setFixedTime(new Date("2031-06-01T12:00:00Z"));
+  await page.goto("/");
+  assert.equal((await page.locator("footer [data-year]").textContent()).trim(), "2031");
 });

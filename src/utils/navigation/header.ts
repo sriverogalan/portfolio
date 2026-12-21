@@ -25,7 +25,7 @@ export function initHeader() {
     links.forEach((link) => {
       const on = link.getAttribute("href") === id;
       link.toggleAttribute("data-active", on);
-      if (on) link.setAttribute("aria-current", "true");
+      if (on) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
       if (on && nav?.contains(link)) desktopActive = link;
     });
