@@ -1,3 +1,4 @@
+import type { Lang } from "../i18n/ui";
 import type { ImageMetadata } from "astro";
 import wurthShot from "../assets/work/wurth.jpg";
 import bohemi40Shot from "../assets/work/bohemi40.jpg";
@@ -266,7 +267,7 @@ const projects: Entry[] = [
   }
 ];
 
-export function getProjects(lang = "en") {
+export function getProjects(lang: Lang = "en") {
   const list = projects.map(({ content, metric, ...shared }) => {
     const copy = content[lang === "es" ? "es" : "en"];
     const format = (text: string) => metric === undefined ? text : text.replace("{value}", String(metric));

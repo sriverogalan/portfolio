@@ -32,8 +32,8 @@ const esHref = new URL("/es/", Astro.site).toString();
 // Cookie-free analytics (Umami). Off unless PUBLIC_UMAMI_WEBSITE_ID is set at build time.
 const umamiId = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID;
 const umamiSrc = import.meta.env.PUBLIC_UMAMI_SRC || "https://cloud.umami.is/script.js";
-const umamiDomains = new URL(siteData.url).hostname;
-const ogImageUrl = absoluteUrl(ogImage, lang);
+const umamiDomains = new URL(import.meta.env.SITE).hostname;
+const ogImageUrl = absoluteUrl(ogImage);
 const ogImageAlt = `${siteData.shortName}, ${siteData.role} · ${t("hero.stack")}`;
 const schemaImage = await getImage({ src: portrait, format: "jpg" });
 const schema = structuredData(lang, schemaImage.src);

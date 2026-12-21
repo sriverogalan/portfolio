@@ -1,3 +1,5 @@
+import type { Lang } from "../i18n/ui";
+
 export type Experience = {
   company: string;
   role: string;
@@ -10,7 +12,7 @@ export type Experience = {
   detail?: string;
 };
 
-export function getMentoring(lang: string) {
+export function getMentoring(lang: Lang) {
   return lang === "es"
     ? "He mentorizado a unos cinco desarrolladores junior entre Air Europa, Límit y Next Digital."
     : "I’ve mentored around five junior developers across Air Europa, Límit and Next Digital.";
@@ -104,6 +106,6 @@ const es: Experience[] = [
   },
 ];
 
-export function getExperience(lang: string = "en"): Experience[] {
+export function getExperience(lang: Lang = "en"): Experience[] {
   return lang === "es" ? es : en;
 }

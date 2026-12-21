@@ -13,7 +13,7 @@ const { featuredProjects } = getProjects(lang);
 <article class="cv">
   <h1>{site.name}</h1>
   <p>{site.role} · {site.location}</p>
-  <p><a href={`mailto:${site.email}`}>{site.email}</a> · <a href={site.url + Astro.url.pathname}>{site.url}</a></p>
+  <p><a href={`mailto:${site.email}`}>{site.email}</a> · <a href={new URL(Astro.url.pathname, Astro.site).toString()}>{new URL(import.meta.env.SITE).hostname}</a></p>
   <h2>{t("section.experience.title")}</h2>
   <p class="mb-2">{getMentoring(lang)}</p>
   {getExperience(lang).map(item => (

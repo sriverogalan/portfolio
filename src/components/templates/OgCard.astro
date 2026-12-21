@@ -86,7 +86,7 @@ const fonts = `@font-face{font-family:Geist;src:url(${geist}) format("woff2");fo
       </div>
       <figure class="portrait">
         <img src={portrait.src} alt="" />
-        <figcaption class="url">{new URL(site.url).hostname}</figcaption>
+        <figcaption class="url">{new URL(import.meta.env.SITE).hostname}</figcaption>
       </figure>
     </div>
   </body>

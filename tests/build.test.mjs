@@ -227,3 +227,21 @@ test("English and Spanish show the same entries", async () => {
     assert.deepEqual(view(es), english, `${name} differs between languages`);
   }
 });
+
+test("the site URL is written only in astro.config.mjs", async () => {
+  const { readdir } = await import("node:fs/promises");
+  const root = new URL("../", import.meta.url);
+  const files = [];
+  for (const dir of ["src", "public"]) {
+    for (const entry of await readdir(new URL(`${dir}/`, root), { recursive: true, withFileTypes: true })) {
+      if (entry.isFile() && /\.(astro|ts|mjs|txt|json)$/.test(entry.name)) files.push(`${entry.parentPath}/${entry.name}`);
+    }
+  }
+  const { relative } = await import("node:path");
+  const { fileURLToPath } = await import("node:url");
+  const offenders = [];
+  for (const file of files) {
+    if ((await readFile(file, "utf8")).includes("sergirivero.dev")) offenders.push(relative(fileURLToPath(root), file));
+  }
+  assert.deepEqual(offenders, []);
+});
