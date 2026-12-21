@@ -1,22 +1,22 @@
 import { getSite } from "../data/site";
 import { getSocialLinks } from "../data/links";
 import { getExperience } from "../data/experience";
+import type { Lang } from "../i18n/ui";
 
 /** Build an absolute URL from a site-relative path. */
-export function absoluteUrl(path: string, lang: string = "en"): string {
-  const site = getSite(lang);
-  return new URL(path, site.url).toString();
+export function absoluteUrl(path: string): string {
+  return new URL(path, import.meta.env.SITE).toString();
 }
 
 /**
  * JSON-LD graph: the WebSite (Google uses its name as the site name in results)
  * and the Person behind it.
  */
-export function structuredData(lang: string = "en") {
+export function structuredData(lang: Lang = "en", image?: string) {
   const site = getSite(lang);
-  const home = absoluteUrl("/", lang);
+  const home = absoluteUrl("/");
   const person = `${home}#person`;
-  const employer = getExperience(lang).find((job) => /Present/.test(job.period))?.company;
+  const employer = getExperience(lang).find((job) => job.current)?.company;
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -37,7 +37,7 @@ export function structuredData(lang: string = "en") {
         jobTitle: site.role,
         description: site.description,
         url: home,
-        image: absoluteUrl("/assets/sergi@2x.jpg", lang),
+        image: image && absoluteUrl(image),
         email: `mailto:${site.email}`,
         address: {
           "@type": "PostalAddress",

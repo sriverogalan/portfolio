@@ -12,7 +12,9 @@ pnpm-debug.log*
 .env.production
 # macOS
 .DS_Store
-# impeccable scratch files
-.impeccable/tmp/
+# local tool state and one-off screenshot scripts
+.impeccable/
+.atl/
+.preview/
 # private CVs and application docs (kept outside the repo)
 docs/

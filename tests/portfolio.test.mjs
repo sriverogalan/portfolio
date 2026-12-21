@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { chromium } from "playwright";
 import { preview } from "astro";
+import { AxeBuilder } from "@axe-core/playwright";
 
 let server, browser;
 before(async () => {
@@ -48,6 +49,14 @@ test("failed scripts leave the content and mobile contact usable", async t => {
   assert.ok(await page.evaluate(() => [...document.querySelectorAll("[data-reveal]")].every(el => getComputedStyle(el).opacity === "1")));
 });
 
+test("mobile menu animates open", async t => {
+  const page = await visit(t, 390, 844, { reducedMotion: "no-preference" });
+  await page.click("[data-mobile-menu-toggle]");
+  const transitions = await page.evaluate(() =>
+    document.querySelector("[data-mobile-nav]").getAnimations({ subtree: true }).length);
+  assert.ok(transitions > 0, "opening the menu starts its transitions");
+});
+
 test("mobile menu keeps focus and restores it", async t => {
   const page = await visit(t, 390, 844);
   await page.click("[data-mobile-menu-toggle]");
@@ -83,7 +92,7 @@ test("native scroll updates language and contact", async t => {
   await page.waitForFunction(() => location.hash === "#work-bohemi40");
   assert.equal(await page.locator("[data-lang-switch]").evaluate(a => a.pathname + a.hash), "/#work-bohemi40");
   await page.click('header a[href="#contact"]');
-  await page.waitForSelector('header a[href="#contact"][aria-current]');
+  await page.waitForSelector('header a[href="#contact"][aria-current="location"]');
   assert.ok(await page.evaluate(() => document.querySelector("#contact").getBoundingClientRect().bottom <= innerHeight));
 });
 
@@ -137,4 +146,40 @@ test("analytics distinguishes reading from passing through, copy tracks success"
   ]);
   assert.ok(events.some(([event]) => event === "email-copy"));
   assert.equal(await page.evaluate(() => window.copied), await page.getAttribute("[data-copy]", "data-copy"));
+});
+
+test("pages have no serious or critical accessibility violations", async t => {
+  // axe opens helper pages, which needs a browser context of its own.
+  const context = await browser.newContext({ baseURL: "http://127.0.0.1:" + server.port, viewport: { width: 1280, height: 800 }, reducedMotion: "reduce" });
+  t.after(() => context.close());
+  const page = await context.newPage();
+  for (const path of ["/", "/es/", "/404.html", "/es/404.html"]) {
+    await page.goto(path);
+    const { violations, passes } = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+    assert.ok(passes.length > 0, `axe ran on ${path}`);
+    const severe = violations.filter(v => ["serious", "critical"].includes(v.impact))
+      .map(v => `${v.id} (${v.nodes.length})`);
+    assert.deepEqual(severe, [], path);
+  }
+});
+
+test("counters start at zero instead of flashing their final value", async t => {
+  const page = await visit(t, 1366, 768, { reducedMotion: "no-preference" }, "/");
+  const first = await page.locator("[data-count]").first().textContent();
+  assert.match(first.trim(), /^[+-]?0%?$/);
+});
+
+test("counters show their final value with reduced motion", async t => {
+  const page = await visit(t, 1366, 768, {}, "/");
+  const values = await page.locator("[data-count]").evaluateAll(els => els.map(el => [el.textContent.trim(), el.dataset.countPrefix + el.dataset.count + el.dataset.countSuffix]));
+  for (const [shown, final] of values) assert.equal(shown, final);
+});
+
+test("the footer shows the current year", async t => {
+  const page = await browser.newPage({ baseURL: "http://127.0.0.1:" + server.port });
+  t.after(() => page.close());
+  await page.clock.setFixedTime(new Date("2031-06-01T12:00:00Z"));
+  await page.goto("/");
+  assert.equal((await page.locator("footer [data-year]").textContent()).trim(), "2031");
 });

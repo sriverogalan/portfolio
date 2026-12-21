@@ -1,10 +1,12 @@
+import type { Lang } from "../i18n/ui";
+
 export type SkillGroup = {
   area: string;
   skills: string[];
   context?: string;
 };
 
-export function getSkillGroups(lang = "en"): SkillGroup[] {
+export function getSkillGroups(lang: Lang = "en"): SkillGroup[] {
   const es = lang === "es";
   return [
     { area: "Backend", skills: ["Java 8–21", "Spring Boot", "REST", "JPA", "Hibernate"] },

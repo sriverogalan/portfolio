@@ -31,6 +31,8 @@ function initCounters(): void {
     const to = Number(el.dataset.count ?? 0);
     const pre = el.dataset.countPrefix ?? "";
     const suf = el.dataset.countSuffix ?? "";
+    // Start from zero right away; the final value stays in the HTML for no-JS.
+    el.textContent = `${pre}0${suf}`;
 
     onSlideShown(el, () => {
       const start = performance.now();
